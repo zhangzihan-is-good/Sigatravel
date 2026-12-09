@@ -1,0 +1,22 @@
+{
+  "source": "OpenStreetMap via Overpass API",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "[out:json][timeout:90];\narea[\"ISO3166-1\"=\"SG\"][\"admin_level\"=\"2\"]->.sg;\n(\n nwr(area.sg)[\"name\"][\"amenity\"~\"^(restaurant|cafe|fast_food|food_court)$\"];\n nwr(area.sg)[\"name\"][\"tourism\"~\"^(attraction|museum|gallery|viewpoint|theme_park|zoo)$\"];\n nwr(area.sg)[\"name\"][\"leisure\"=\"park\"];\n nwr(area.sg)[\"name\"][\"historic\"];\n);\nout tags center;",
+  "spatialFilter": "OSM country area ISO3166-1=SG, admin_level=2, plus bbox validity guard",
+  "retrievedStartedAt": "2026-12-09T18:00:57.557500+00:00",
+  "retrievedCompletedAt": "2026-12-09T18:02:18.316407+00:00",
+  "osmBaseTimestamp": "2026-12-09T18:00:39Z",
+  "areaBaseTimestamp": "2026-12-09T11:17:39Z",
+  "copyright": "The data included in this document is from www.openstreetmap.org. The data is made available under ODbL.",
+  "license": "Open Database License (ODbL) 1.0 — OpenStreetMap contributors",
+  "recordCount": 9906,
+  "counts": {
+    "restaurant": 8463,
+    "attraction": 1443
+  },
+  "skipped": {},
+  "fileSizeBytes": 2537646,
+  "remark": null,
+  "entriesWithAddress": 4595,
+  "displayNameSource": "existing OSM addr:housenumber,addr:street,addr:unit,addr:floor,addr:postcode or addr:full tags; no inferred address"
+}

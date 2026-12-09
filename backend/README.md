@@ -31,6 +31,10 @@ Do not commit runtime database contents or source repository credentials. Existi
 
 ## Search usage
 
-The default provider is Photon / OpenStreetMap. Search is initiated only by an explicit user submission, cached for seven days and serialized across instances with a D1 lock plus a cooldown. It is intended for low-volume manual trip planning, not bulk place harvesting. See https://github.com/komoot/photon#demo-server . The optional `GEOCODER_SEARCH_URL` runtime environment variable can switch to a compatible HTTPS Photon instance without a frontend release.
+Name search first checks an embedded Singapore OpenStreetMap catalog. Only searches without a local match may use the Photon / OpenStreetMap backup. External lookup is initiated only by an explicit user submission, cached for seven days and serialized across instances with a D1 lock plus a cooldown. It is intended for low-volume manual trip planning, not bulk place harvesting. See https://github.com/komoot/photon#demo-server . The optional `GEOCODER_SEARCH_URL` runtime environment variable can switch the backup to a compatible HTTPS Photon instance without a frontend release. A local catalog snapshot and its attribution are included in `data/`; the same records are embedded in the Worker so common searches do not depend on an external service.
 
 Recommendations compare geographic distance and insertion detour against the current day routes. They do not assert real traffic times, opening hours or ticket availability. All returned coordinates are WGS-84. Public browser CORS access is restricted to `https://zhangzihan-is-good.github.io` and the API's own origin.
+
+## Updating the catalog
+
+Decompress `data/catalog.json.gz` to JSON, update it from appropriately bounded public OSM data, then run `node tests/embed-catalog.mjs ../trip.json PATH_TO_CATALOG_JSON`. Commit the updated Worker, compressed dataset and snapshot metadata together. The database migrations do not seed or overwrite shared progress.

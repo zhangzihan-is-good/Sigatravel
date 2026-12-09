@@ -79,20 +79,45 @@ try {
     const rec = recommendDay({ lat: 1.3603, lng: 103.9897 }, 'attraction');
     assert.equal(rec.suggestedDay, 19); assert.ok(rec.distanceKm < 1); assert.match(rec.matchReason, /地理位置/);
   });
+  await test('local English and Chinese aliases return the museum without any upstream call', async () => {
+    const english = await api('/api/search?q=National%20Museum&type=attraction');
+    const chinese = await api('/api/search?q=' + encodeURIComponent('国家博物馆') + '&type=attraction');
+    assert.equal(english.status, 200); assert.ok(english.body.results.length > 0); assert.ok(chinese.body.results.length > 0);
+    assert.equal(english.body.source, 'OpenStreetMap 本地地点目录'); assert.equal(geocoderCalls, 0);
+    assert.ok(english.body.results.some(result => result.sourceUrl === testing.PLAN.places.national_museum.sourceUrl));
+    assert.ok(chinese.body.results.some(result => result.sourceUrl === testing.PLAN.places.national_museum.sourceUrl));
+  });
+  await test('local search normalizes punctuation/width and preserves multiple branch candidates', async () => {
+    const records = [
+      { osmType: 'node', osmId: '98765001', name: 'Example Cafe — East', names: ['示例咖啡东店', 'Example Cafe East'], lat: 1.3, lng: 103.85, kind: 'restaurant' },
+      { osmType: 'node', osmId: '98765002', name: 'Example Cafe West', names: ['示例咖啡西店'], lat: 1.31, lng: 103.84, kind: 'restaurant' },
+    ];
+    assert.equal(testing.localSearch('Ｅｘａｍｐｌｅ　Ｃａｆｅ', 'restaurant', records).length, 2);
+    assert.equal(testing.localSearch('示例咖啡', 'restaurant', records).length, 2);
+    assert.equal(testing.localSearch('West Example', 'restaurant', records)[0].osmId, '98765002');
+    assert.equal(testing.localSearch('示例咖啡', 'attraction', records).length, 0);
+  });
+  await test('a local result is a trusted cached result but cannot duplicate a static place', async () => {
+    const result = await api('/api/search?q=National%20Museum&type=attraction');
+    const museum = result.body.results.find(place => place.sourceUrl === testing.PLAN.places.national_museum.sourceUrl);
+    assert.ok(museum.id.startsWith('sr_'));
+    const add = await api('/api/places', { searchResultId: museum.id, kind: 'attraction', dayNumber: museum.suggestedDay, afterPlaceId: museum.afterPlaceId });
+    assert.equal(add.status, 409); assert.equal(add.body.code, 'place_already_in_plan'); assert.equal(geocoderCalls, 0);
+  });
   let attractionResult, restaurantResult;
   await test('manual Photon query is Singapore-bounded, identified, cached and recommended', async () => {
-    const result = await api('/api/search?q=Tiny%20Museum&type=attraction'); assert.equal(result.status, 200);
+    const result = await api('/api/search?q=SigatravelTestMuseum987654&type=attraction'); assert.equal(result.status, 200);
     assert.equal(geocoderCalls, 1); assert.equal(result.body.cached, false); assert.equal(result.body.results.length, 1);
     assert.equal(lastUrl.origin, 'https://photon.komoot.io'); assert.equal(lastUrl.searchParams.get('countrycode'), 'SG'); assert.equal(lastUrl.searchParams.get('limit'), '5');
     assert.equal(lastUrl.searchParams.get('bbox'), '103.55,1.15,104.15,1.50'); assert.equal(lastHeaders['User-Agent'], 'Sigatravel/1.0 (+https://github.com/zhangzihan-is-good/Sigatravel)');
     attractionResult = result.body.results[0]; assert.ok(attractionResult.id.startsWith('sr_')); assert.ok(attractionResult.suggestedDay >= 1 && attractionResult.suggestedDay <= 19);
   });
   await test('cache avoids another upstream request even during cooldown; different query is limited', async () => {
-    const cached = await api('/api/search?q=Tiny%20Museum&type=attraction'); assert.equal(cached.body.cached, true); assert.equal(geocoderCalls, 1);
+    const cached = await api('/api/search?q=SigatravelTestMuseum987654&type=attraction'); assert.equal(cached.body.cached, true); assert.equal(geocoderCalls, 1);
     const limited = await api('/api/search?q=Another%20Museum&type=attraction'); assert.equal(limited.status, 429); assert.equal(limited.headers.get('retry-after'), '2'); assert.equal(geocoderCalls, 1);
   });
   await test('dining search accepts a cafe and shares the same global cooldown', async () => {
-    now += 1200; const result = await api('/api/search?q=Tiny%20Cafe&type=restaurant'); assert.equal(result.status, 200);
+    now += 1200; const result = await api('/api/search?q=SigatravelTestCafe987654&type=restaurant'); assert.equal(result.status, 200);
     assert.equal(lastUrl.searchParams.get('osm_tag'), null); assert.equal(geocoderCalls, 2); restaurantResult = result.body.results[0];
     assert.equal(restaurantResult.kind, 'restaurant');
   });
@@ -125,6 +150,20 @@ try {
     await new Promise(resolve => setTimeout(resolve, 10));
     const second = await api('/api/search?q=Concurrent%20two&type=attraction'); assert.equal(second.status, 429);
     release(); assert.equal((await first).status, 200); assert.equal(geocoderCalls, 3);
+  });
+  await test('slow online fallback ends within 3.5 seconds and releases its global lock', async () => {
+    now += 1200;
+    globalThis.fetch = async (_url, { signal }) => new Promise((_resolve, reject) => signal.addEventListener('abort', () => reject(signal.reason), { once: true }));
+    let timer;
+    try {
+      const result = await Promise.race([
+        api('/api/search?q=NeverMatchingCatalogName123&type=attraction'),
+        new Promise((_resolve, reject) => { timer = setTimeout(() => reject(Error('fallback exceeded 3.5 seconds')), 3500); }),
+      ]);
+      assert.equal(result.status, 200); assert.equal(result.body.fallbackUnavailable, true); assert.deepEqual(result.body.results, []);
+      assert.match(result.body.note, /正式名称/);
+      assert.equal(sqlite.prepare('SELECT lock_token FROM geocoder_throttle WHERE id=1').get().lock_token, null);
+    } finally { clearTimeout(timer); }
   });
   await test('database errors are readable and database-unavailable health is not falsely successful', async () => {
     const result = await worker.fetch(req('/health'), {}); assert.equal(result.status, 503); assert.equal((await result.json()).code, 'database_unavailable');
