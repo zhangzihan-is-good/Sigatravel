@@ -1,0 +1,1 @@
+CREATE TABLE visits (place_id TEXT PRIMARY KEY NOT NULL, visited_at TEXT NOT NULL);
