@@ -9,12 +9,24 @@ const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const ORIGIN = 'https://zhangzihan-is-good.github.io';
 const sqlite = new DatabaseSync(':memory:');
 for (const name of readdirSync(resolve(root, 'drizzle')).filter(name => name.endsWith('.sql')).sort()) sqlite.exec(readFileSync(resolve(root, 'drizzle', name), 'utf8'));
-const db = { prepare(sql) {
+const db = { async batch(statements) {
+  sqlite.exec('BEGIN IMMEDIATE');
+  try {
+    const results = statements.map(statement => statement.batchResult());
+    sqlite.exec('COMMIT');
+    return results;
+  } catch (error) { sqlite.exec('ROLLBACK'); throw error; }
+}, prepare(sql) {
   const statement = sqlite.prepare(sql); let values = [];
   return { bind(...items) { values = items; return this; },
     async all() { return { results: statement.all(...values) }; },
     async first() { return statement.get(...values) || null; },
-    async run() { const result = statement.run(...values); return { success: true, meta: { changes: Number(result.changes) } }; } };
+    async run() { const result = statement.run(...values); return { success: true, meta: { changes: Number(result.changes) } }; },
+    batchResult() {
+      const results = statement.all(...values);
+      const changes = /^\s*SELECT\b/i.test(sql) ? 0 : Number(sqlite.prepare('SELECT changes() AS c').get().c);
+      return { success: true, results, meta: { changes } };
+    } };
 } };
 const environment = { DB: db };
 function req(path, body, origin = ORIGIN, method) {
@@ -41,13 +53,13 @@ globalThis.fetch = async (url, options) => {
   return new Response(JSON.stringify({ type: 'FeatureCollection', features: [feature(dining ? 987654322 : 987654321, lastUrl.searchParams.get('q'), 103.849, 1.296, dining ? 'cafe' : 'museum')] }), { headers: { 'Content-Type': 'application/json' } });
 };
 try {
-  await test('all five real SQLite migrations apply and no rows are seeded', async () => {
-    assert.equal(sqlite.prepare("SELECT COUNT(*) AS c FROM sqlite_master WHERE type='table'").get().c, 5);
+  await test('all six real SQLite migrations apply and no visit rows are seeded', async () => {
+    assert.equal(sqlite.prepare("SELECT COUNT(*) AS c FROM sqlite_master WHERE type='table'").get().c, 6);
     assert.equal(sqlite.prepare('SELECT COUNT(*) AS c FROM visits').get().c, 0);
   });
   await test('initial progress is empty and the static allowlist is exactly 71 places', async () => {
     const result = await api('/api/progress'); assert.equal(result.status, 200); assert.equal(result.body.totalPlaces, 71); assert.deepEqual(result.body.visited, []);
-    assert.equal(result.headers.get('cache-control'), 'no-store');
+    assert.equal(result.headers.get('cache-control'), 'no-store'); assert.equal(result.body.revision, 0);
   });
   let firstTimestamp;
   await test('marking is persisted, idempotent and keeps its first timestamp', async () => {
@@ -60,7 +72,7 @@ try {
     assert.equal((await api('/api/progress', { placeId: 'fort_canning', reset: true })).status, 400);
     assert.equal((await api('/api/progress', 'x'.repeat(3000))).status, 413);
     assert.equal((await api('/api/progress', '{broken')).status, 400);
-    assert.equal((await api('/api/progress', undefined, undefined, 'DELETE')).status, 405);
+    assert.equal((await api('/api/progress', undefined, undefined, 'DELETE')).status, 415);
   });
   await test('CORS allows GitHub origin and self origin, never credentials or an unrelated origin', async () => {
     assert.equal((await api('/api/progress')).headers.get('access-control-allow-origin'), ORIGIN);
@@ -68,6 +80,7 @@ try {
     assert.equal((await api('/api/progress', undefined, 'https://evil.example')).status, 403);
     assert.equal((await api('/api/progress', undefined, 'https://sigatravel-progress.example.test')).status, 200);
     assert.equal((await api('/api/progress', undefined, ORIGIN, 'OPTIONS')).status, 204);
+    assert.match((await api('/api/progress', undefined, ORIGIN, 'OPTIONS')).headers.get('access-control-allow-methods'), /DELETE/);
   });
   await test('Photon parser rejects foreign, malformed and swapped coordinates', async () => {
     assert.equal(testing.normalizePhoton(feature(1, 'foreign', 13.4, 52.5)), null);
@@ -138,6 +151,46 @@ try {
     assert.equal(repeat.body.alreadyAdded, true); assert.equal(repeat.body.place.dayNumber, added.dayNumber);
     const marked = await api('/api/progress', { placeId: added.id }); assert.equal(marked.status, 200);
     const read = await api('/api/progress'); assert.equal(read.body.totalPlaces, 72); assert.equal(read.body.visited.length, 2);
+  });
+  await test('cancelling one static visit preserves other marks and advances the shared revision', async () => {
+    const before = (await api('/api/progress')).body;
+    const cancelled = await api('/api/progress', { placeId: 'fort_canning' }, undefined, 'DELETE');
+    assert.equal(cancelled.status, 200); assert.equal(cancelled.body.visited, false);
+    assert.equal(cancelled.body.visitedAt, null); assert.equal(cancelled.body.alreadyUnvisited, false);
+    assert.ok(cancelled.body.revision > before.revision);
+    const read = (await api('/api/progress')).body;
+    assert.equal(read.revision, cancelled.body.revision);
+    assert.deepEqual(read.visited.map(mark => mark.placeId), [added.id]);
+    const repeated = await api('/api/progress', { placeId: 'fort_canning' }, undefined, 'DELETE');
+    assert.equal(repeated.status, 200); assert.equal(repeated.body.alreadyUnvisited, true);
+    assert.ok(repeated.body.revision > read.revision);
+    const markedAgain = await api('/api/progress', { placeId: 'fort_canning' });
+    assert.equal(markedAgain.body.visited, true); assert.equal(markedAgain.body.alreadyVisited, false);
+    assert.ok(markedAgain.body.revision > repeated.body.revision);
+    assert.equal((await api('/api/progress')).body.visited.length, 2);
+  });
+  await test('custom places can be unmarked and malformed cancellation cannot clear shared progress', async () => {
+    const cancelled = await api('/api/progress', { placeId: added.id }, undefined, 'DELETE');
+    assert.equal(cancelled.status, 200); assert.equal(cancelled.body.visited, false);
+    const before = (await api('/api/progress')).body;
+    assert.deepEqual(before.visited.map(mark => mark.placeId), ['fort_canning']);
+    assert.equal((await api('/api/progress', { placeId: 'made_up' }, undefined, 'DELETE')).status, 404);
+    assert.equal((await api('/api/progress', { placeId: 'fort_canning', reset: true }, undefined, 'DELETE')).status, 400);
+    assert.equal((await api('/api/progress', {}, undefined, 'DELETE')).status, 400);
+    const after = (await api('/api/progress')).body;
+    assert.deepEqual(after.visited, before.visited); assert.equal(after.revision, before.revision);
+  });
+  await test('a failed revision update rolls back the visit mutation atomically', async () => {
+    const before = (await api('/api/progress')).body;
+    sqlite.exec("CREATE TEMP TRIGGER fail_progress_update BEFORE UPDATE ON progress_state BEGIN SELECT RAISE(ABORT, 'simulated database failure'); END");
+    try {
+      const cancelled = await api('/api/progress', { placeId: 'fort_canning' }, undefined, 'DELETE');
+      assert.equal(cancelled.status, 503);
+      const after = (await api('/api/progress')).body;
+      assert.deepEqual(after.visited, before.visited); assert.equal(after.revision, before.revision);
+      const marked = await api('/api/progress', { placeId: added.id }); assert.equal(marked.status, 503);
+      assert.deepEqual((await api('/api/progress')).body.visited, before.visited);
+    } finally { sqlite.exec('DROP TRIGGER fail_progress_update'); }
   });
   await test('query validation rejects empty/oversized/type-invalid searches before upstream calls', async () => {
     assert.equal((await api('/api/search?q=x')).status, 400); assert.equal((await api('/api/search?q=' + 'x'.repeat(101))).status, 400);

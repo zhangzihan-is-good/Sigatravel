@@ -691,7 +691,7 @@ svg.leaflet-image-layer.leaflet-interactive path {
 <header class="topbar"><div class="brand"><span class="brand-mark" aria-hidden="true"></span>SINGAPORE FIELD NOTES</div><button type="button" class="print-button" id="printButton">打印当前视图 ↗</button></header>
 <section class="hero" aria-labelledby="page-title"><div><p class="eyebrow">CITY / RAINFOREST / COAST</p><div class="date-label">日期未定 · Day 1–Day 19</div><h1 id="page-title">新加坡，<br><em>走进城市的另一面。</em></h1><p class="lead">从市政区的旧建筑走到雨林深处，再沿海岸慢慢回来。<br>19天的城市、雨林与海岸，都在这张地图上。</p><div class="stats"><span class="stat"><b>18</b>个游玩日</span><span class="stat"><b>共享</b>已看过的地点</span><span class="stat"><b>7</b>条徒步路线</span><span class="stat">樟宜 · 半日收尾</span></div></div><div class="hero-note"><div class="hero-number">19</div><div class="hero-small">天的漫游提案<br>不用先定出发日<br>先找到喜欢的节奏</div></div></section>
 <details class="todo-panel" id="todoPanel"><summary><span>日期确定后，记得这些小事 <small id="todoCount">相对时间待办 · 可以勾选保存</small></span></summary><div class="todo-inner"><p class="todo-explain">提前天数是核对安排的建议，非官方放票规则；这里不会生成具体日历日期。</p><div id="checklist"></div></div></details>
-<section class="shared-progress" aria-label="大家的共享游览进度"><div class="shared-progress-top"><div><p class="eyebrow">OUR SHARED JOURNEY</p><h2>一起留下已看过的足迹</h2></div><span class="shared-progress-count" id="sharedProgressCount">0 / 0</span></div><div class="shared-progress-track"><span id="sharedProgressBar"></span></div><div class="shared-progress-bottom"><p id="sharedSyncStatus" role="status" aria-live="polite">共享进度尚未连接</p><div class="shared-actions"><button type="button" class="small-button" id="addPlaceButton">添加饭店或景点</button><button type="button" class="small-button" id="retryProgress">重新同步</button></div></div><p class="shared-progress-help">所有访客共用同一份进度。点“标记已看过”后会公开同步；当天全部地点都已看过，日期格会变蓝并显示 ✓。重复出现的同一地点只需标记一次。</p></section><div id="sharedPlacesSummary" class="shared-places-summary" hidden></div><main id="explore"><div class="section-title"><h2>把每天放回地图</h2><small id="exploreCount">选择天次，查看地点与时间轴</small></div>
+<section class="shared-progress" aria-label="大家的共享游览进度"><div class="shared-progress-top"><div><p class="eyebrow">OUR SHARED JOURNEY</p><h2>一起留下已看过的足迹</h2></div><span class="shared-progress-count" id="sharedProgressCount">0 / 0</span></div><div class="shared-progress-track"><span id="sharedProgressBar"></span></div><div class="shared-progress-bottom"><p id="sharedSyncStatus" role="status" aria-live="polite">共享进度尚未连接</p><div class="shared-actions"><button type="button" class="small-button" id="addPlaceButton">添加饭店或景点</button><button type="button" class="small-button" id="retryProgress">重新同步</button></div></div><p class="shared-progress-help">所有访客共用同一份进度。可点“标记已看过”或“取消已看过”，更改会公开同步；当天全部地点都已看过，日期格会变蓝并显示 ✓。重复出现的同一地点只需标记一次。</p></section><div id="sharedPlacesSummary" class="shared-places-summary" hidden></div><main id="explore"><div class="section-title"><h2>把每天放回地图</h2><small id="exploreCount">选择天次，查看地点与时间轴</small></div>
 <div class="controls"><label class="search"><span aria-hidden="true">⌕</span><span class="sr-only">搜索景点或行程</span><input id="searchInput" placeholder="找一个地方，例如 麦里芝、圣淘沙…" autocomplete="off"><button id="clearSearch" type="button" aria-label="清除搜索" hidden>×</button></label><div class="filters" id="categoryFilters" role="group" aria-label="按行程类型筛选"><button class="chip active" data-category="all">全部</button><button class="chip" data-category="hike">徒步</button><button class="chip" data-category="city">城市</button><button class="chip" data-category="wildlife">动物与雨林</button><button class="chip" data-category="themepark">圣淘沙</button></div></div>
 <nav class="daynav" id="dayNav" aria-label="选择游玩日"></nav>
 <div class="explorer"><section class="map-panel" aria-label="新加坡交互地图"><div class="map-toolbar"><div><div class="map-title" id="mapTitle">Day 1 · 历史城区</div><div class="map-sub" id="mapSubtitle">点击点位，定位对应安排</div></div><button class="small-button" id="fitMap">适合全图 ↗</button></div><div class="map-stage"><div id="map" aria-label="可缩放、点击的新加坡景点地图"></div></div><div class="map-note"><span aria-hidden="true">↗</span><span id="mapStatus"><strong>点位顺序示意</strong> · 虚线不是已核验的导航轨迹，公园与建筑可能使用范围参考点。</span></div><div class="map-legend"><label class="route-label" id="routeLabel"><input id="showRoute" type="checkbox" checked>显示当天顺序连线</label><span class="legend-item"><span class="legend-dot" style="--dot:#1c5948"></span>城市</span><span class="legend-item"><span class="legend-dot" style="--dot:#b15d3f"></span>徒步</span><span class="legend-item"><span class="legend-dot" style="--dot:#647b41"></span>动物与雨林</span><span class="legend-item"><span class="legend-dot" style="--dot:#6c718a"></span>圣淘沙</span></div></section><section class="timeline-panel" aria-label="每日时间轴"><div class="timeline-head" id="timelineHead"></div><div class="timeline-body" id="timelineBody" tabindex="-1"></div></section></div>
@@ -975,7 +975,7 @@ const $=id=>document.getElementById(id);
 const dynamicPlaces=new Map();
 const placeSearch={results:[],selected:null,query:'',kind:'restaurant',loading:false,saving:false,serial:0,dayNumber:null};
 let placesLoading=false;
-const progress={visited:new Map(),pending:new Set(),ready:false,loading:false,error:'',placesError:'',lastSync:null,requestSerial:0,apiBase:''};
+const progress={visited:new Map(),pending:new Map(),ready:false,loading:false,error:'',placesError:'',lastSync:null,requestSerial:0,mutationSerial:0,revision:null,snapshotRevision:null,apiBase:''};
 const allPlaceIds=new Set(trip.days.flatMap(d=>d.slots.flatMap(slot=>slot.placeIds||[])));
 
 function validDynamicPlace(p){return p&&typeof p.id==='string'&&p.id.length<=180&&typeof p.name==='string'&&Number.isFinite(p.lat)&&Number.isFinite(p.lng)&&p.lat>=1.15&&p.lat<=1.50&&p.lng>=103.55&&p.lng<=104.15&&Number.isInteger(p.dayNumber)&&p.dayNumber>=1&&p.dayNumber<=19&&['restaurant','attraction'].includes(p.kind)}
@@ -1079,9 +1079,9 @@ function initPlaceAdder(){
 function dayPlaceIds(day){return [...new Set(slotsForDay(day).flatMap(s=>s.placeIds||[]))]}
 function dayProgress(day){const ids=dayPlaceIds(day);const seen=ids.filter(id=>progress.visited.has(id)).length;return {seen,total:ids.length,complete:ids.length>0&&seen===ids.length}}
 function visitButtonHTML(pid){
- const visited=progress.visited.has(pid),pending=progress.pending.has(pid),disabled=visited||pending||!progress.apiBase||!progress.ready;
- const text=visited?'✓ 已看过':pending?'提交中…':!progress.apiBase?'尚未连接':'标记已看过';
- return '<button type="button" class="visit-button '+(visited?'visited':pending?'pending':disabled?'disconnected':'')+'" data-mark-place="'+e(pid)+'" '+(disabled?'disabled':'')+' aria-label="'+e(trip.places[pid].name)+'，'+text+'">'+text+'</button>';
+ const visited=progress.visited.has(pid),pending=progress.pending.has(pid),disabled=pending||!progress.apiBase||!progress.ready;
+ const text=pending?(progress.pending.get(pid)?'提交中…':'取消中…'):!progress.apiBase?'尚未连接':visited?'取消已看过':'标记已看过';
+ return '<button type="button" class="visit-button '+(pending?'pending':visited?'visited':disabled?'disconnected':'')+'" data-mark-place="'+e(pid)+'" '+(disabled?'disabled':'')+' aria-pressed="'+visited+'" aria-label="'+e(trip.places[pid].name)+'，'+text+'">'+text+'</button>';
 }
 function renderProgressStatus(){
  const seen=[...allPlaceIds].filter(id=>progress.visited.has(id)).length,total=allPlaceIds.size;
@@ -1107,32 +1107,65 @@ async function jsonRequest(url,options={}){
   return data;
  }catch(err){if(err.name==='AbortError')throw new Error('连接超时，请重试。');throw err}finally{clearTimeout(timer)}
 }
+function progressRevision(data){
+ if(data.revision==null)return null;
+ if(!Number.isSafeInteger(data.revision)||data.revision<0)throw new Error('共享进度版本不正确，请重试。');
+ return data.revision;
+}
+function applyProgressSnapshot(data,mutationSerial){
+ if(!data||!Array.isArray(data.visited))throw new Error('共享进度格式不正确，请重试。');
+ const revision=progressRevision(data);
+ // A snapshot includes deletions. Never union it with previously seen marks.
+ // Versionless responses are only a deployment fallback before a version is known.
+ if(revision===null){if(progress.revision!==null||mutationSerial!==progress.mutationSerial)return false}
+ else if(progress.revision!==null&&revision<progress.revision)return false;
+ const visited=new Map();
+ for(const item of data.visited){if(item&&typeof item.placeId==='string'&&allPlaceIds.has(item.placeId))visited.set(item.placeId,{visitedAt:item.visitedAt||null})}
+ const changed=visited.size!==progress.visited.size||[...visited].some(([pid,value])=>!progress.visited.has(pid)||progress.visited.get(pid).visitedAt!==value.visitedAt);
+ progress.visited=visited;
+ if(revision!==null){progress.revision=revision;progress.snapshotRevision=revision}
+ return {changed};
+}
+function confirmVisitChange(pid,visited,data){
+ if(!data||data.placeId!==pid||(visited?(data.visited!==undefined&&data.visited!==true):data.visited!==false))throw new Error('服务未确认这个地点的'+(visited?'标记':'取消')+'，请重试。');
+ const revision=progressRevision(data);
+ if(!visited&&revision===null)throw new Error('取消功能暂未连接，请稍后重试。');
+ if(revision===null&&progress.revision!==null)throw new Error('服务响应尚未更新，请重新同步后重试。');
+ progress.mutationSerial++;
+ // An operation is a delta, so an older reply for another place still matters.
+ // Only a full snapshot at the same or newer revision can supersede that delta.
+ if(revision===null||progress.snapshotRevision===null||revision>progress.snapshotRevision){
+  if(visited)progress.visited.set(pid,{visitedAt:data.visitedAt||null});else progress.visited.delete(pid);
+ }
+ if(revision!==null)progress.revision=Math.max(progress.revision??0,revision);
+}
 async function refreshProgress(){
  if(!progress.apiBase||progress.loading){renderProgressStatus();return}
- progress.loading=true;const request=++progress.requestSerial;renderProgressStatus();
+ progress.loading=true;const request=++progress.requestSerial,mutationSerial=progress.mutationSerial;renderProgressStatus();
  try{
   const data=await jsonRequest(progressEndpoint());
-  if(!data||!Array.isArray(data.visited))throw new Error('共享进度格式不正确，请重试。');
   if(request!==progress.requestSerial)return;
-  let changed=false;
-  for(const item of data.visited){if(item&&typeof item.placeId==='string'&&allPlaceIds.has(item.placeId)&&!progress.visited.has(item.placeId)){progress.visited.set(item.placeId,{visitedAt:item.visitedAt||null});changed=true}}
+  const applied=applyProgressSnapshot(data,mutationSerial);
+  if(!applied)return;
   const first=!progress.ready;progress.ready=true;progress.error='';progress.lastSync=new Date();
-  if(changed||first)redrawProgress();
+  if(applied.changed||first)redrawProgress();
  }catch(err){if(request===progress.requestSerial)progress.error=err.message==='Failed to fetch'?'无法连接共享服务，请检查网络。':err.message}
  finally{if(request===progress.requestSerial){progress.loading=false;renderProgressStatus()}}
 }
 async function markVisited(pid){
- if(!allPlaceIds.has(pid)||progress.visited.has(pid)||progress.pending.has(pid)||!progress.apiBase||!progress.ready)return;
- progress.pending.add(pid);redrawProgress();
+ if(!allPlaceIds.has(pid)||progress.pending.has(pid)||!progress.apiBase||!progress.ready)return;
+ const visited=!progress.visited.has(pid);let confirmed=false;
+ progress.pending.set(pid,visited);redrawProgress();
  try{
-  const data=await jsonRequest(progressEndpoint(),{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({placeId:pid})});
-  if(data.placeId!==pid)throw new Error('服务未确认这个地点，请重试。');
-  // Only a confirmed successful server response may change shared completion.
-  progress.visited.set(pid,{visitedAt:data.visitedAt||null});progress.error='';progress.lastSync=new Date();
-  showToast(trip.places[pid].name+'：已同步到大家的共享进度');
- }catch(err){progress.error=err.message==='Failed to fetch'?'提交失败，请检查网络后重试。':err.message;showToast('未能保存标记，请重试。')}
- finally{progress.pending.delete(pid);redrawProgress()}
- if(progress.visited.has(pid))await refreshProgress();
+  const data=await jsonRequest(progressEndpoint(),{method:visited?'POST':'DELETE',headers:{'Content-Type':'application/json'},body:JSON.stringify({placeId:pid})});
+  // Change shared completion only after the server confirms the requested action.
+  confirmVisitChange(pid,visited,data);confirmed=true;progress.error='';progress.lastSync=new Date();
+  showToast(trip.places[pid].name+'：'+(visited?'已标记为已看过':'已取消已看过标记')+'，已同步到共享进度');
+ }catch(err){
+  progress.error=err.message==='Failed to fetch'?'提交失败，请检查网络后重试。':err.message;
+  showToast(visited?'未能保存标记，请重试。':'未能取消标记，请重试。')
+ }finally{progress.pending.delete(pid);redrawProgress()}
+ if(confirmed)await refreshProgress();
 }
 function initSharedProgress(){
  const raw=window.SIGATRAVEL_CONFIG?.progressApiBase;

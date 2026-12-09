@@ -1,14 +1,15 @@
 # Shared backend
 
-Cloudflare Worker ES module + D1. The production deployment uses ChatGPT Sites to provision the D1 binding and apply the five ordered schema migrations.
+Cloudflare Worker ES module + D1. The production deployment uses ChatGPT Sites to provision the D1 binding and apply the six ordered schema migrations.
 
 Production API base is configured in the repository root `config.js`. It is public and contains no credentials. GitHub Pages serves the frontend, while this backend persists shared records.
 
 ## API
 
 - `GET /health`: database connectivity.
-- `GET /api/progress`: shared visited place IDs and UTC timestamps.
-- `POST /api/progress` with `{ "placeId": "ID_FROM_THE_PLAN" }`: idempotently mark a known static or saved custom place. There is no public delete/reset operation.
+- `GET /api/progress`: an authoritative snapshot of shared visited place IDs, UTC timestamps, and a monotonically increasing `revision`.
+- `POST /api/progress` with `{ "placeId": "ID_FROM_THE_PLAN" }`: idempotently mark a known static or saved custom place; returns the updated revision.
+- `DELETE /api/progress` with `{ "placeId": "ID_FROM_THE_PLAN" }`: idempotently cancel that single visit and return the updated revision. Other marks remain unchanged. There is no bulk reset operation.
 - `GET /api/places`: shared custom places.
 - `GET /api/search?q=NAME&type=restaurant|attraction`: manual Singapore place-name lookup; returns named candidates, source links and geographic day recommendations.
 - `POST /api/places` with `{ "searchResultId": "SERVER_RESULT_ID", "kind": "restaurant", "dayNumber": 4, "afterPlaceId": null }`: save a verified lookup result. `afterPlaceId` can anchor it to a place in the selected day; null appends it.
@@ -21,7 +22,7 @@ Requires Node.js with `node:sqlite` (Node 24 in the authoring environment):
 node tests/api.test.mjs
 ```
 
-Tests apply real SQL migrations to an in-memory SQLite database and stub the external search provider. They do not alter production visits.
+Tests apply real SQL migrations to an in-memory SQLite database and stub the external search provider. They cover marking, cancelling, custom places, revision updates and transaction rollback. They do not alter production visits.
 
 ## Deploy / maintain
 
@@ -38,3 +39,7 @@ Recommendations compare geographic distance and insertion detour against the cur
 ## Updating the catalog
 
 Decompress `data/catalog.json.gz` to JSON, update it from appropriately bounded public OSM data, then run `node tests/embed-catalog.mjs ../trip.json PATH_TO_CATALOG_JSON`. Commit the updated Worker, compressed dataset and snapshot metadata together. The database migrations do not seed or overwrite shared progress.
+
+## Shared progress synchronization
+
+Visit mutations and their revision updates commit in a single transaction. The frontend treats progress reads as full snapshots, ignores stale revisions, and refreshes all day completion states after a change. A day is blue only while all its mapped places are marked; cancelling any of them removes the blue state. Saved custom restaurants and attractions both count toward that day’s shared completion.
