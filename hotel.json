@@ -1,0 +1,280 @@
+{
+  "name": "Days Inn by Wyndham Singapore Novena",
+  "shortName": "Days Inn Novena",
+  "address": "592 Balestier Road, Singapore 329901",
+  "lat": 1.3269557,
+  "lng": 103.8427199,
+  "sourceUrl": "https://www.wyndhamhotels.com/days-inn/singapore-singapore/days-inn-singapore-novena",
+  "coordinateSourceUrl": "https://www.openstreetmap.org/node/4302906610",
+  "verifiedAt": "2026-12-10",
+  "distanceMethod": "straight_line",
+  "timeEstimateNote": "交通时间为人工规划估计，未查询实时导航。公共交通含步行、候车与接驳缓冲；出租车按一般交通状况估计，早晚高峰可能超出范围。距离为酒店到首站地图参考点的直线距离，并非道路里程；出发前请按实际入口和当天导航复核。",
+  "transfers": [
+    {
+      "dayNumber": 1,
+      "startPlaceId": "fort_canning",
+      "distanceKm": 3.7,
+      "transitMinutes": [
+        25,
+        45
+      ],
+      "taxiMinutes": [
+        15,
+        25
+      ],
+      "note": ""
+    },
+    {
+      "dayNumber": 2,
+      "startPlaceId": "st_andrews",
+      "distanceKm": 4.0,
+      "transitMinutes": [
+        30,
+        50
+      ],
+      "taxiMinutes": [
+        15,
+        25
+      ],
+      "note": ""
+    },
+    {
+      "dayNumber": 3,
+      "startPlaceId": "jurong_lake_gardens",
+      "distanceKm": 12.8,
+      "transitMinutes": [
+        55,
+        85
+      ],
+      "taxiMinutes": [
+        25,
+        45
+      ],
+      "note": "花园地图点位不是指定入口；出发前选好C2C主线起点。"
+    },
+    {
+      "dayNumber": 4,
+      "startPlaceId": "chinatown",
+      "distanceKm": 5.2,
+      "transitMinutes": [
+        30,
+        50
+      ],
+      "taxiMinutes": [
+        15,
+        25
+      ],
+      "note": ""
+    },
+    {
+      "dayNumber": 5,
+      "startPlaceId": "singapore_zoo",
+      "distanceKm": 10.4,
+      "transitMinutes": [
+        55,
+        85
+      ],
+      "taxiMinutes": [
+        25,
+        40
+      ],
+      "note": "公共交通需计入前往万礼的巴士或园区接驳等候。"
+    },
+    {
+      "dayNumber": 6,
+      "startPlaceId": "botanic_gardens",
+      "distanceKm": 3.3,
+      "transitMinutes": [
+        25,
+        45
+      ],
+      "taxiMinutes": [
+        10,
+        20
+      ],
+      "note": "植物园内步行与入口选择会影响实际抵达时间。"
+    },
+    {
+      "dayNumber": 7,
+      "startPlaceId": "kranji_rail_entry",
+      "distanceKm": 14.2,
+      "transitMinutes": [
+        55,
+        85
+      ],
+      "taxiMinutes": [
+        25,
+        40
+      ],
+      "note": "先到克兰芝一带，再步行至铁路走廊官方入口。"
+    },
+    {
+      "dayNumber": 8,
+      "startPlaceId": "artscience_museum",
+      "distanceKm": 4.9,
+      "transitMinutes": [
+        35,
+        60
+      ],
+      "taxiMinutes": [
+        15,
+        30
+      ],
+      "note": "海湾站或商场至博物馆仍需步行。"
+    },
+    {
+      "dayNumber": 9,
+      "startPlaceId": "rainforest_east",
+      "distanceKm": 10.7,
+      "transitMinutes": [
+        55,
+        85
+      ],
+      "taxiMinutes": [
+        25,
+        40
+      ],
+      "note": "注意EAST与WEST分区；此处是当天首站EAST。"
+    },
+    {
+      "dayNumber": 10,
+      "startPlaceId": "kent_ridge",
+      "distanceKm": 7.5,
+      "transitMinutes": [
+        45,
+        70
+      ],
+      "taxiMinutes": [
+        20,
+        35
+      ],
+      "note": "公园地图点位为参考位置，入口与上坡步行另核对。"
+    },
+    {
+      "dayNumber": 11,
+      "startPlaceId": "universal_studios",
+      "distanceKm": 8.4,
+      "transitMinutes": [
+        50,
+        80
+      ],
+      "taxiMinutes": [
+        25,
+        40
+      ],
+      "note": "公共交通包含港湾转圣淘沙交通及步行；打车以名胜世界落客点附近计。"
+    },
+    {
+      "dayNumber": 12,
+      "startPlaceId": "macritchie_start",
+      "distanceKm": 2.1,
+      "transitMinutes": [
+        15,
+        35
+      ],
+      "taxiMinutes": [
+        10,
+        20
+      ],
+      "note": "此处只到麦里芝水库公园起点，不包含前往树顶吊桥的徒步。"
+    },
+    {
+      "dayNumber": 13,
+      "startPlaceId": "bird_paradise",
+      "distanceKm": 11.1,
+      "transitMinutes": [
+        60,
+        90
+      ],
+      "taxiMinutes": [
+        25,
+        40
+      ],
+      "note": "当天先去万礼WEST的飞禽公园，晚间转Night Safari另计。"
+    },
+    {
+      "dayNumber": 14,
+      "startPlaceId": "haw_par_villa",
+      "distanceKm": 8.2,
+      "transitMinutes": [
+        45,
+        70
+      ],
+      "taxiMinutes": [
+        20,
+        35
+      ],
+      "note": "到虎豹别墅附近后仍需按开放入口步行至Hell’s Museum。"
+    },
+    {
+      "dayNumber": 15,
+      "startPlaceId": "bukit_timah_visitor",
+      "distanceKm": 7.8,
+      "transitMinutes": [
+        40,
+        65
+      ],
+      "taxiMinutes": [
+        20,
+        35
+      ],
+      "note": "此处只到保护区入口附近；登顶徒步另计。"
+    },
+    {
+      "dayNumber": 16,
+      "startPlaceId": "oceanarium",
+      "distanceKm": 8.0,
+      "transitMinutes": [
+        50,
+        80
+      ],
+      "taxiMinutes": [
+        25,
+        40
+      ],
+      "note": "公共交通包含圣淘沙岛内接驳或步行；打车以名胜世界落客点附近计。"
+    },
+    {
+      "dayNumber": 17,
+      "startPlaceId": "bishan",
+      "distanceKm": 3.8,
+      "transitMinutes": [
+        25,
+        45
+      ],
+      "taxiMinutes": [
+        10,
+        20
+      ],
+      "note": "碧山宏茂桥公园较大，实际步道衔接点可能需要额外步行。"
+    },
+    {
+      "dayNumber": 18,
+      "startPlaceId": "east_coast_east_reference",
+      "distanceKm": 14.1,
+      "transitMinutes": [
+        65,
+        100
+      ],
+      "taxiMinutes": [
+        30,
+        45
+      ],
+      "note": "首站为东海岸东侧Zone H参考点，公共交通末段步行可能较长，需核对实际入口。"
+    },
+    {
+      "dayNumber": 19,
+      "startPlaceId": "jewel",
+      "distanceKm": 16.8,
+      "transitMinutes": [
+        65,
+        95
+      ],
+      "taxiMinutes": [
+        25,
+        45
+      ],
+      "note": "包含前往Jewel的航站楼步行缓冲；不含值机、安检或办理入境手续。"
+    }
+  ]
+}

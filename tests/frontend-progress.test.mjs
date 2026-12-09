@@ -6,18 +6,21 @@ import assert from 'node:assert/strict';
 const root=fileURLToPath(new URL('../',import.meta.url)).replace(/\/$/,'');
 const html=fs.readFileSync(root+'/index.html','utf8');
 const originalTrip=JSON.parse(fs.readFileSync(root+'/trip.json','utf8'));
+const originalNotes=JSON.parse(fs.readFileSync(root+'/planning-notes.json','utf8'));
+const hotel=JSON.parse(fs.readFileSync(root+'/hotel.json','utf8'));
 const app=html.slice(html.lastIndexOf('<script>')+8,html.lastIndexOf('</script>'));
 new vm.Script(app,{filename:'Sigatravel/index.html'});
 const shared=app.slice(app.indexOf('const dynamicPlaces='),app.indexOf('function safeUrl('));
 const fn=name=>{const a=app.indexOf('function '+name+'(');assert.ok(a>=0,name);const b=app.indexOf('\nfunction ',a+1);return app.slice(a,b<0?app.length:b)};
-const renderers=['visibleDays','pointsForDay','renderNav','renderTimeline','notesHTML','renderMap'].map(fn).join('\n');
+const renderers=['visibleDays','pointsForDay','renderNav','renderTimeline','hotelTransferForDay','hotelMinutes','hotelDirections','hotelTransferSummaryHTML','hotelTransferCardHTML','planningNotesForDay','dayPlanningNoteHTML','notesHTML','renderMap'].map(fn).join('\n');
 const response=data=>({ok:true,status:200,json:async()=>data});
 const deferred=()=>{let resolve,reject;const promise=new Promise((a,b)=>{resolve=a;reject=b});return {promise,resolve,reject}};
 function harness(){
  const trip=structuredClone(originalTrip),nodes=new Map(),calls=[],markers=[];
  const getNode=id=>{if(!nodes.has(id))nodes.set(id,{textContent:'',innerHTML:'',style:{},disabled:false,scrollTop:0,addEventListener(){},classList:{toggle(){}}});return nodes.get(id)};
+ getNode('planning-notes').textContent=JSON.stringify(originalNotes);
  let reply=async()=>response({visited:[],revision:0});
- const sandbox={trip,console,URL,Intl,Set,Map,Date,AbortController,setTimeout,clearTimeout,setInterval(){},
+ const sandbox={trip,hotel,console,URL,Intl,Set,Map,Date,AbortController,setTimeout,clearTimeout,setInterval(){},
   fetch:(url,options)=>{calls.push({url,options});return reply(url,options)},
   window:{SIGATRAVEL_CONFIG:{progressApiBase:'https://example.test'},addEventListener(){}},
   document:{visibilityState:'visible',addEventListener(){},querySelectorAll(){return []}},location:{href:'https://example.test/'},
