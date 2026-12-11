@@ -2,8 +2,8 @@
 'use strict';
 
 const CACHE_PREFIX = 'sigatravel-app-';
-// Bump this version when publishing shell changes that should offer an app update.
-const CACHE_NAME = `${CACHE_PREFIX}v1`;
+// Bump this version when publishing shell changes that should offer a page update.
+const CACHE_NAME = `${CACHE_PREFIX}v3`;
 const APP_ROOT = new URL('./', self.registration.scope);
 const INDEX_URL = new URL('index.html', APP_ROOT).href;
 const SHELL_FILES = [
@@ -12,11 +12,7 @@ const SHELL_FILES = [
   'config.js',
   'app.css',
   'app.js',
-  'manifest.webmanifest',
   'assets/travel-companions.webp',
-  'assets/app-icon-192.png',
-  'assets/app-icon-512.png',
-  'assets/apple-touch-icon.png',
 ];
 const SHELL_URLS = SHELL_FILES.map(file => new URL(file, APP_ROOT).href);
 const SHELL_PATHS = new Set(SHELL_URLS.map(url => new URL(url).pathname));
@@ -70,7 +66,7 @@ self.addEventListener('fetch', event => {
         const rootPage = await cache.match(APP_ROOT.href);
         if (rootPage) return rootPage;
       }
-      return new Response('当前离线，请联网后重新打开旅行应用。', {
+      return new Response('当前离线，请联网后重新打开旅行页面。', {
         status: 503,
         headers: { 'Content-Type': 'text/plain; charset=utf-8' },
       });

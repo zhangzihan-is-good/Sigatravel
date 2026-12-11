@@ -1,9 +1,9 @@
-/* A small application shell; no visit data or offline mutation queue is stored here. */
+/* Mobile webpage navigation and offline reading; shared edits always use the network. */
 (function () {
   'use strict';
-  function initAppShell() {
+  function initWebShell() {
     const hero = document.querySelector('.hero');
-    if (!hero || document.getElementById('appInstallCard')) return;
+    if (!hero || document.getElementById('offlineReadingCard')) return;
     const make = (tag, className, text) => {
       const node = document.createElement(tag);
       if (className) node.className = className;
@@ -16,9 +16,6 @@
       button.id = id;
       return button;
     };
-    const standaloneMedia = window.matchMedia('(display-mode: standalone)');
-    let installed = standaloneMedia.matches || navigator.standalone === true;
-    let deferredInstall = null;
     let registration = null;
     let cacheReady = false;
     let applyingUpdate = false;
@@ -26,80 +23,34 @@
     let preparationTimedOut = false;
     const serviceWorkerSupported = 'serviceWorker' in navigator && window.isSecureContext;
 
-    const card = make('section', 'app-install-card');
-    card.id = 'appInstallCard';
-    card.setAttribute('aria-labelledby', 'appInstallTitle');
-    const icon = make('img', 'app-install-icon');
+    const card = make('section', 'offline-reading-card');
+    card.id = 'offlineReadingCard';
+    card.setAttribute('aria-labelledby', 'offlineReadingTitle');
+    const icon = make('img', 'offline-reading-icon');
     icon.src = 'assets/travel-companions.webp';
     icon.alt = '';
     icon.width = 48;
     icon.height = 52;
-    const copy = make('div', 'app-install-copy');
-    const title = make('h2', '', '把旅程放进口袋');
-    title.id = 'appInstallTitle';
-    const description = make('p', '', '添加到手机主屏幕，下次点图标就能打开地图与行程。');
+    const copy = make('div', 'offline-reading-copy');
+    const title = make('h2', '', '离线阅读');
+    title.id = 'offlineReadingTitle';
+    const description = make('p', '', '联网打开一次后，可在断网时查看基础文字行程。');
     const connectionStatus = make('p', 'app-connection-status');
     connectionStatus.id = 'appConnectionStatus';
     connectionStatus.setAttribute('role', 'status');
     connectionStatus.setAttribute('aria-live', 'polite');
-    const message = make('p', 'app-install-message');
-    message.id = 'appInstallMessage';
+    const message = make('p', 'offline-reading-message');
+    message.id = 'pageUpdateMessage';
     message.setAttribute('role', 'status');
     copy.append(title, description, connectionStatus, message);
-    const actions = make('div', 'app-install-actions');
-    const installButton = createButton('installAppButton', '添加到主屏幕', 'app-install-primary');
-    const guideButton = createButton('appInstallGuideButton', '安装说明', 'app-install-secondary');
-    const updateButton = createButton('appUpdateButton', '更新应用', 'app-install-primary app-install-update');
+    const actions = make('div', 'offline-reading-actions');
+    actions.hidden = true;
+    const updateButton = createButton('pageUpdateButton', '更新页面', 'offline-reading-update');
     updateButton.hidden = true;
-    actions.append(installButton, guideButton, updateButton);
+    actions.append(updateButton);
     card.append(icon, copy, actions);
     hero.after(card);
 
-    const dialog = make('dialog', 'app-install-dialog');
-    dialog.id = 'appInstallDialog';
-    dialog.setAttribute('aria-labelledby', 'appInstallDialogTitle');
-    const dialogHead = make('div', 'app-install-dialog-head');
-    const dialogTitle = make('h2', '', '安装到安卓手机');
-    dialogTitle.id = 'appInstallDialogTitle';
-    const close = createButton('appInstallDialogClose', '×', 'app-dialog-close');
-    close.setAttribute('aria-label', '关闭安装说明');
-    dialogHead.append(dialogTitle, close);
-    const steps = make('ol');
-    [
-      '用安卓 Chrome 或 Edge 打开这个网页。若从微信等应用内打开，请先选择“在浏览器中打开”。',
-      '点击页面的“安装应用”或“添加到主屏幕”。若没有弹出系统安装窗口，打开浏览器右上角的 ⋮ 菜单，选择“添加到主屏幕”或“安装应用”。',
-      '按手机提示完成后，从桌面点击应用图标即可打开。不同手机的菜单名称可能略有区别。'
-    ].forEach(text => steps.append(make('li', '', text)));
-    const offlineHelp = make('p', '', '首次请联网打开，等页面提示“文字行程已可离线查看”。共享标记、添加地点和地图底图仍需联网；离线时不会代存修改。');
-    const otherHelp = make('p', '', '若在 iPhone 使用，可在 Safari 的分享菜单中选择“添加到主屏幕”。');
-    const appLink = make('a', 'app-install-link');
-    appLink.href = new URL('./', document.baseURI).href;
-    appLink.textContent = '应用网址：' + appLink.href;
-    const done = createButton('appInstallDialogDone', '知道了', 'app-install-primary app-dialog-done');
-    dialog.append(dialogHead, steps, offlineHelp, otherHelp, appLink, done);
-    document.body.append(dialog);
-    function openGuide() {
-      if (dialog.open) return;
-      if (typeof dialog.showModal === 'function') dialog.showModal();
-      else dialog.setAttribute('open', '');
-    }
-    function closeGuide() {
-      if (typeof dialog.close === 'function') dialog.close();
-      else dialog.removeAttribute('open');
-    }
-    close.addEventListener('click', closeGuide);
-    done.addEventListener('click', closeGuide);
-    guideButton.addEventListener('click', openGuide);
-
-    function renderInstalledState() {
-      card.classList.toggle('is-installed', installed);
-      installButton.hidden = installed;
-      title.textContent = installed ? '旅程已在手机桌面' : '把旅程放进口袋';
-      description.textContent = installed
-        ? '地图、每日安排与共享足迹，都在这里。'
-        : '添加到手机主屏幕，下次点图标就能打开地图与行程。';
-      installButton.textContent = deferredInstall ? '安装应用' : '添加到主屏幕';
-    }
     function renderConnection() {
       const online = navigator.onLine !== false;
       connectionStatus.classList.toggle('is-offline', !online);
@@ -124,52 +75,11 @@
     }
     window.addEventListener('online', renderConnection);
     window.addEventListener('offline', renderConnection);
-    window.addEventListener('beforeinstallprompt', event => {
-      event.preventDefault();
-      deferredInstall = event;
-      renderInstalledState();
-    });
-    window.addEventListener('appinstalled', () => {
-      installed = true;
-      deferredInstall = null;
-      message.textContent = '已完成安装，下次可从手机桌面打开。';
-      renderInstalledState();
-    });
-    if (standaloneMedia.addEventListener) {
-      standaloneMedia.addEventListener('change', event => {
-        if (event.matches) installed = true;
-        renderInstalledState();
-      });
-    }
-    installButton.addEventListener('click', async () => {
-      if (!deferredInstall) {
-        openGuide();
-        return;
-      }
-      const promptEvent = deferredInstall;
-      deferredInstall = null;
-      installButton.disabled = true;
-      try {
-        await promptEvent.prompt();
-        const choice = await promptEvent.userChoice;
-        if (choice && choice.outcome === 'accepted') {
-          message.textContent = '已接受安装，请按手机提示完成；完成后可从桌面打开。';
-        } else {
-          message.textContent = '可以稍后通过浏览器菜单添加到主屏幕。';
-        }
-      } catch (_) {
-        message.textContent = '请通过浏览器菜单添加到主屏幕。';
-        openGuide();
-      } finally {
-        installButton.disabled = false;
-        renderInstalledState();
-      }
-    });
-
     function showWaitingUpdate() {
       if (!registration || !registration.waiting) return;
+      actions.hidden = false;
       updateButton.hidden = false;
-      message.textContent = '新版本已准备好；点击“更新应用”后会重新打开当前页面。';
+      message.textContent = '新版本已准备好；点击“更新页面”后会重新打开当前页面。';
     }
     updateButton.addEventListener('click', () => {
       const waiting = registration && registration.waiting;
@@ -177,13 +87,13 @@
       applyingUpdate = true;
       updateButton.disabled = true;
       updateButton.textContent = '正在更新…';
-      message.textContent = '正在应用新版本…';
+      message.textContent = '正在更新页面…';
       waiting.postMessage({ type: 'SKIP_WAITING' });
       window.setTimeout(() => {
         if (reloading) return;
         applyingUpdate = false;
         updateButton.disabled = false;
-        updateButton.textContent = '更新应用';
+        updateButton.textContent = '更新页面';
         message.textContent = '更新尚未完成，可以稍后重试。';
       }, 10000);
     });
@@ -225,7 +135,6 @@
         }
       }, 15000);
     }
-    renderInstalledState();
     renderConnection();
 
     const destinations = [
@@ -236,7 +145,7 @@
     ].map(item => ({ ...item, target: document.querySelector(item.selector) })).filter(item => item.target);
     const bottomNav = make('nav', 'app-bottom-nav');
     bottomNav.id = 'appBottomNav';
-    bottomNav.setAttribute('aria-label', '应用主导航');
+    bottomNav.setAttribute('aria-label', '网页主导航');
     function setActive(key) {
       destinations.forEach(item => {
         const active = item.key === key;
@@ -296,6 +205,6 @@
     window.addEventListener('resize', updateNavFromScroll);
     updateNavFromScroll();
   }
-  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', initAppShell, { once: true });
-  else initAppShell();
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', initWebShell, { once: true });
+  else initWebShell();
 })();
