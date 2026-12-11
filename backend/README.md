@@ -1,6 +1,6 @@
 # Shared backend
 
-Cloudflare Worker ES module + D1. The production deployment uses ChatGPT Sites to provision the D1 binding and apply the six ordered schema migrations.
+Cloudflare Worker ES module + D1. The production deployment uses ChatGPT Sites to provision the D1 binding and apply the seven ordered schema migrations.
 
 Production API base is configured in the repository root `config.js`. It is public and contains no credentials. GitHub Pages serves the frontend, while this backend persists shared records.
 
@@ -38,7 +38,7 @@ Recommendations compare geographic distance and insertion detour against the cur
 
 ## Updating the catalog
 
-Decompress `data/catalog.json.gz` to JSON, update it from appropriately bounded public OSM data, then run `node tests/embed-catalog.mjs ../trip.json PATH_TO_CATALOG_JSON`. Commit the updated Worker, compressed dataset and snapshot metadata together. The database migrations do not seed or overwrite shared progress.
+Decompress `data/catalog.json.gz` to JSON, update it from appropriately bounded public OSM data, then run `node tests/embed-catalog.mjs ../trip.json PATH_TO_CATALOG_JSON`. Commit the updated Worker, compressed dataset and snapshot metadata together. The embedding command also refreshes the route plan and static place aliases from `trip.json`. The database migrations do not seed or overwrite shared progress. Migration `0006_twenty_day_plan.sql` extends saved-place validation to Day 20 and moves existing airport-day additions from Day 19 to Day 20, preserving visit records and progress revisions.
 
 ## Shared progress synchronization
 

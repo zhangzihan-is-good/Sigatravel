@@ -5,14 +5,14 @@
   "startDate": null,
   "colorScheme": "forest-cream-coral",
   "sourceName": "新加坡19天共享旅行计划",
-  "sourceVerifiedAt": "2026-12-10",
+  "sourceVerifiedAt": "2026-12-11",
   "coordinateSystem": "WGS-84",
   "summary": {
-    "totalDays": 19,
-    "activityDays": 18,
+    "totalDays": 20,
+    "activityDays": 19,
     "bufferDays": 0,
     "hikingRoutes": 7,
-    "airportHalfDay": true
+    "airportHalfDay": false
   },
   "preTrip": {
     "weather": {
@@ -92,10 +92,10 @@
       "dayNumber": 1,
       "date": null,
       "weekday": "",
-      "theme": "先了解城市的历史",
+      "theme": "历史城区与Jigger & Pony之夜",
       "region": "历史城区",
       "kind": "city",
-      "effort": "适中",
+      "effort": "适中，晚间安排",
       "distanceNote": "",
       "slots": [
         {
@@ -184,7 +184,7 @@
           "name": "克拉码头与新加坡河畔散步",
           "time": "16:15–18:00",
           "period": "noon",
-          "review": "克拉码头与新加坡河畔散步，结束当天行程。",
+          "review": "克拉码头与新加坡河畔散步；18:00后预留晚餐与前往丹戎巴葛的转场。",
           "mapRole": "poi",
           "placeIds": [
             "clarke_quay"
@@ -195,9 +195,41 @@
           "leadDays": 0,
           "lat": 1.2882413,
           "lng": 103.8464276
+        },
+        {
+          "id": "d1-s7",
+          "name": "晚餐与前往丹戎巴葛",
+          "time": "18:00–19:00",
+          "period": "evening",
+          "review": "留出晚餐及前往Amara Singapore的交通缓冲。",
+          "mapRole": "event",
+          "placeIds": [],
+          "photo": null,
+          "rating": null,
+          "needsBooking": false,
+          "leadDays": 0
+        },
+        {
+          "id": "d1-s8",
+          "name": "Jigger & Pony · 酒吧之夜",
+          "time": "19:00–20:30",
+          "period": "evening",
+          "review": "Jigger & Pony鸡尾酒吧，2026年The 50 Best Bars第18名。建议日期确定后提前订位；计划19:00–20:30，具体以确认时段为准。",
+          "mapRole": "poi",
+          "placeIds": [
+            "jigger_pony"
+          ],
+          "photo": null,
+          "rating": null,
+          "needsBooking": true,
+          "leadDays": 0,
+          "lat": 1.27493,
+          "lng": 103.84355
         }
       ],
-      "tips": [],
+      "tips": [
+        "Jigger & Pony安排在克拉码头之后；翌日10:00才开始，晚上不必为赶早徒步压缩休息。具体日期确定后通过官方入口订位，当前尚未预订。"
+      ],
       "dining": [],
       "mealStatus": "未新增餐厅；保留原稿用餐空档与自备便餐安排。"
     },
@@ -615,7 +647,7 @@
       "dayNumber": 6,
       "date": null,
       "weekday": "",
-      "theme": "植物园与乌节路",
+      "theme": "植物园、乌节路与本土设计",
       "region": "植物园 · 乌节路",
       "kind": "city",
       "effort": "适中",
@@ -657,10 +689,44 @@
         },
         {
           "id": "d6-s3",
-          "name": "乌节路",
-          "time": "14:00–17:00",
+          "name": "乌节路逛街与室内休息",
+          "time": "14:00–15:00",
           "period": "noon",
-          "review": "乌节路，商场、街景与室内休息；不强制购物。",
+          "review": "保留乌节路街景、商场与室内休息时间。",
+          "mapRole": "poi",
+          "placeIds": [
+            "orchard"
+          ],
+          "photo": null,
+          "rating": null,
+          "needsBooking": false,
+          "leadDays": 0,
+          "lat": 1.303807,
+          "lng": 103.8335805
+        },
+        {
+          "id": "d6-s4",
+          "name": "Design Orchard · DORS本土设计集合店",
+          "time": "15:00–16:00",
+          "period": "noon",
+          "review": "前往250 Orchard Road的Design Orchard L1，逛DORS本土设计、服饰与生活方式品牌集合店；免费入店浏览，购物自选。",
+          "mapRole": "poi",
+          "placeIds": [
+            "design_orchard"
+          ],
+          "photo": null,
+          "rating": null,
+          "needsBooking": false,
+          "leadDays": 0,
+          "lat": 1.3020646,
+          "lng": 103.8379316
+        },
+        {
+          "id": "d6-s5",
+          "name": "继续乌节路散步与休息",
+          "time": "16:00–17:00",
+          "period": "noon",
+          "review": "按兴趣继续周边街区或商场，给次日徒步保留体力。",
           "mapRole": "poi",
           "placeIds": [
             "orchard"
@@ -1082,10 +1148,10 @@
       "dayNumber": 12,
       "date": null,
       "weekday": "",
-      "theme": "麦里芝与树顶吊桥",
+      "theme": "麦里芝徒步与Nutmeg & Clove之夜",
       "region": "麦里芝水库",
       "kind": "hike",
-      "effort": "偏累",
+      "effort": "偏累，晚间安排",
       "distanceNote": "官方Route 3约10.3公里环线",
       "slots": [
         {
@@ -1155,10 +1221,41 @@
           "leadDays": 0,
           "lat": 1.343322,
           "lng": 103.8337126
+        },
+        {
+          "id": "d12-s5",
+          "name": "回酒店休息、晚餐与转场",
+          "time": "14:00–19:00",
+          "period": "noon",
+          "review": "下午先回酒店休息；晚餐后再前往Purvis Street，留足公共交通或打车缓冲。",
+          "mapRole": "event",
+          "placeIds": [],
+          "photo": null,
+          "rating": null,
+          "needsBooking": false,
+          "leadDays": 0
+        },
+        {
+          "id": "d12-s6",
+          "name": "Nutmeg & Clove · 酒吧之夜",
+          "time": "19:00–20:30",
+          "period": "evening",
+          "review": "Nutmeg & Clove，2026年The 50 Best Bars第38名。下午先回酒店休息，再前往Purvis Street；建议日期确定后订位，计划19:00–20:30。",
+          "mapRole": "poi",
+          "placeIds": [
+            "nutmeg_clove"
+          ],
+          "photo": null,
+          "rating": null,
+          "needsBooking": true,
+          "leadDays": 0,
+          "lat": 1.29674,
+          "lng": 103.8552
         }
       ],
       "tips": [
-        "完整环线约10.3公里，不能把吊桥250米当成整个项目距离。周一非公假吊桥关闭，这一天须与室内或街区日调换。若需减量，可改Windsor起终点约7公里路线，约3–4小时。"
+        "完整环线约10.3公里，不能把吊桥250米当成整个项目距离。周一非公假吊桥关闭，这一天须与室内或街区日调换。若需减量，可改Windsor起终点约7公里路线，约3–4小时。",
+        "徒步后留整段下午休息，再去Nutmeg & Clove；翌日飞禽公园从13:00开始。本晚约20:30收尾，具体日期确定后再订位。"
       ],
       "dining": [],
       "mealStatus": "未新增餐厅；保留原稿用餐空档与自备便餐安排。"
@@ -1703,18 +1800,65 @@
       "dayNumber": 19,
       "date": null,
       "weekday": "",
-      "theme": "星耀樟宜半天",
-      "region": "星耀樟宜",
+      "theme": "南洋理工大学校园半日",
+      "region": "南洋理工大学·云南校区",
       "kind": "city",
-      "effort": "半天，轻松",
-      "distanceNote": "",
+      "effort": "半天，适中",
+      "distanceNote": "校园外观与公共区域自助散步，另留往返西部交通时间",
       "slots": [
         {
           "id": "d19-s1",
-          "name": "星耀樟宜",
+          "name": "南洋理工大学 · The Hive／UOB Innovation Hub",
+          "time": "10:00–11:30",
+          "period": "morning",
+          "review": "参观NTU标志性蜂巢建筑外观及当天开放公共区域，沿官方校园自助路线散步；教学、实验与受控楼层不默认开放。",
+          "mapRole": "poi",
+          "placeIds": [
+            "ntu_hive"
+          ],
+          "photo": null,
+          "rating": null,
+          "needsBooking": false,
+          "leadDays": 0,
+          "lat": 1.34323345,
+          "lng": 103.6827198
+        },
+        {
+          "id": "d19-s2",
+          "name": "午餐与校园公共空间慢逛",
+          "time": "11:30–13:00",
+          "period": "noon",
+          "review": "留出午餐及休息，按体力选择周边公共道路或云南园一带散步；不影响校园教学。之后从容返程。",
+          "mapRole": "event",
+          "placeIds": [],
+          "photo": null,
+          "rating": null,
+          "needsBooking": false,
+          "leadDays": 0
+        }
+      ],
+      "tips": [
+        "南洋理工大学在西部，单列半天，避免塞进最长徒步日。校园建筑内是否可进入以现场开放范围为准，尊重上课、办公及拍摄限制。"
+      ],
+      "dining": [],
+      "mealStatus": "校内或返程安排午餐，具体餐厅尚未选择。"
+    },
+    {
+      "dayNumber": 20,
+      "date": null,
+      "weekday": "",
+      "theme": "雨漩涡与机场双滑梯",
+      "region": "Jewel·樟宜T3公共区",
+      "kind": "city",
+      "effort": "适中",
+      "distanceNote": "机场公共区大半日；Jewel与T3转场已留30分钟",
+      "slots": [
+        {
+          "id": "d20-s1",
+          "name": "星耀樟宜 · Rain Vortex雨漩涡",
           "time": "10:30–12:00",
           "period": "morning",
-          "review": "Rain Vortex雨漩涡与Shiseido Forest Valley室内森林。",
+          "review": "看Rain Vortex室内瀑布与Shiseido Forest Valley，原机场喷泉项目在此明确列出。",
           "mapRole": "poi",
           "placeIds": [
             "jewel"
@@ -1727,11 +1871,71 @@
           "lng": 103.9896831
         },
         {
-          "id": "d19-s2",
-          "name": "留出用餐、室内散步及购物时间",
-          "time": "12:00–14:00",
+          "id": "d20-s2",
+          "name": "午餐、寄存行李与前往L5",
+          "time": "12:00–12:45",
           "period": "noon",
-          "review": "留出用餐、室内散步及购物时间；未默认购买Canopy Park附加项目。",
+          "review": "留出午餐和上楼时间；滑梯不允许行李箱，先按需要寄存。",
+          "mapRole": "event",
+          "placeIds": [],
+          "photo": null,
+          "rating": null,
+          "needsBooking": false,
+          "leadDays": 0
+        },
+        {
+          "id": "d20-s3",
+          "name": "Jewel L5 · Discovery Slides",
+          "time": "12:45–13:30",
+          "period": "noon",
+          "review": "在Canopy Park体验Discovery Slides，需Canopy Park门票；最低身高110厘米，包脚鞋，行李先寄存。此时间段沿用Jewel建筑范围点，滑梯位于L5。",
+          "mapRole": "poi",
+          "placeIds": [
+            "jewel"
+          ],
+          "photo": null,
+          "rating": null,
+          "needsBooking": true,
+          "leadDays": 0,
+          "lat": 1.3602194,
+          "lng": 103.9896831
+        },
+        {
+          "id": "d20-s4",
+          "name": "Jewel → T3公共区连廊转场",
+          "time": "13:30–14:00",
+          "period": "noon",
+          "review": "按T3／Crowne Plaza连廊指示步行；30分钟含上下楼及找滑梯入口的缓冲，不是纯步行时间。",
+          "mapRole": "event",
+          "placeIds": [],
+          "photo": null,
+          "rating": null,
+          "needsBooking": false,
+          "leadDays": 0
+        },
+        {
+          "id": "d20-s5",
+          "name": "The Slide@T3 · 四层高大滑梯",
+          "time": "14:00–15:00",
+          "period": "noon",
+          "review": "到T3公共区L1主滑梯；需Changi App中的Changi Rewards二维码兑换。穿长裤和包脚鞋，不穿短裤、裙子、凉鞋或Crocs；按身高及现场规则体验。",
+          "mapRole": "poi",
+          "placeIds": [
+            "slide_t3"
+          ],
+          "photo": null,
+          "rating": null,
+          "needsBooking": false,
+          "leadDays": 0,
+          "lat": 1.3545752,
+          "lng": 103.9854051
+        },
+        {
+          "id": "d20-s6",
+          "name": "机场收尾与后续交通缓冲",
+          "time": "15:00–15:30",
+          "period": "noon",
+          "review": "根据后续安排返程或前往航站楼；不把此时间窗口视为已确定的离境或登机安排。",
           "mapRole": "event",
           "placeIds": [],
           "photo": null,
@@ -1741,7 +1945,8 @@
         }
       ],
       "tips": [
-        "这是独立半天窗口，不是已经确认的离境日。若航班够晚，可与离境合并；否则放在前一日或单独前往。Jewel位于公共区域，过关后不能把它视为候机区内景点；前往航站楼、值机与安检时间要另留。要看夜间灯光，可改为傍晚到访并避开实际航班时间。"
+        "两个滑梯不是同一处：Discovery Slides在Jewel L5，The Slide@T3在T3公共区。穿长裤和包脚鞋可兼顾两处，T3明确不接受短裤、裙子或洞洞鞋。",
+        "本日约10:30–15:30，另加酒店往返交通；没有绑定具体航班。若当天乘机，值机、安检和航站楼交通仍需另留，不能把公共区项目当作过关后的候机项目。"
       ],
       "dining": [],
       "mealStatus": "未新增餐厅；保留原稿用餐空档与自备便餐安排。"
@@ -2563,6 +2768,94 @@
       "coordinateNote": "当前封闭Rail Corridor施工段way1531443178的北端节点，位于Henderson Road附近；这是施工边界参考点，不保证为可使用出口，须按现场导向离开，不能进入施工段。",
       "checkedAt": "2026-12-10",
       "accuracy": "area_reference"
+    },
+    "design_orchard": {
+      "name": "Design Orchard · DORS本土设计集合店",
+      "lat": 1.3020646,
+      "lng": 103.8379316,
+      "sourceUrl": "https://www.openstreetmap.org/way/655792110",
+      "sourceType": "OpenStreetMap",
+      "sourceName": "Design Orchard",
+      "accuracy": "area_reference",
+      "coordinateNote": "OSM建筑范围中心参考点，不代表店铺入口。DORS位于Design Orchard L1。",
+      "officialUrl": "https://dors.com.sg/",
+      "address": "250 Orchard Road #01-01, Singapore 238905",
+      "checkedAt": "2026-12-11",
+      "names": [
+        "Design Orchard",
+        "DORS",
+        "新加坡本土设计集合店"
+      ]
+    },
+    "ntu_hive": {
+      "name": "南洋理工大学·The Hive／UOB Innovation Hub",
+      "lat": 1.34323345,
+      "lng": 103.6827198,
+      "sourceUrl": "https://www.openstreetmap.org/way/389084380",
+      "sourceType": "OpenStreetMap",
+      "sourceName": "The Hive",
+      "accuracy": "area_reference",
+      "coordinateNote": "OSM建筑范围参考点；仅表示建筑位置，不保证室内或上层开放。",
+      "officialUrl": "https://www.ntu.edu.sg/life-at-ntu/museum/campus-art-trail",
+      "address": "52 Nanyang Avenue, Singapore 639816",
+      "checkedAt": "2026-12-11",
+      "names": [
+        "NTU",
+        "Nanyang Technological University",
+        "南洋理工大学",
+        "UOB Innovation Hub"
+      ]
+    },
+    "slide_t3": {
+      "name": "T3 大滑梯 The Slide@T3",
+      "lat": 1.3545752,
+      "lng": 103.9854051,
+      "sourceUrl": "https://www.openstreetmap.org/way/173010413",
+      "sourceType": "OpenStreetMap/Nominatim",
+      "sourceName": "Changi Airport Terminal 3",
+      "accuracy": "area_reference",
+      "coordinateNote": "OSM T3 航站楼范围参考点，不代表滑梯入口；请使用官方楼内地图前往 L1 或 B2。",
+      "officialUrl": "https://www.changiairport.com/en/experience/attractions-directory/the-slide-t3.html",
+      "officialMapUrl": "https://www.changiairport.com/en/at-changi/map.html#map/attraction/attr_T3L1_the-slide@t3",
+      "address": "Terminal 3, Level 1 / Basement 2, Public Area, Changi Airport, Singapore",
+      "names": [
+        "The Slide@T3",
+        "T3大滑梯",
+        "机场滑梯"
+      ],
+      "checkedAt": "2026-12-11"
+    },
+    "jigger_pony": {
+      "name": "Jigger & Pony",
+      "lat": 1.27493,
+      "lng": 103.84355,
+      "sourceUrl": "https://www.globalcityintelligence.com/places/singapore/jigger-pony/",
+      "sourceType": "GCI published venue point; secondary geospatial reference",
+      "sourceName": "Jigger & Pony",
+      "coordinateNote": "酒吧所在Amara Singapore一带的场所参考点，约25米精度；不是已经核实的具体门口。",
+      "accuracy": "venue_reference",
+      "checkedAt": "2026-12-11",
+      "officialUrl": "https://www.jiggerandpony.com/",
+      "reservationUrl": "https://www.sevenrooms.com/explore/jiggerandpony/reservations/create/search/",
+      "address": "Amara Singapore, 165 Tanjong Pagar Road, Singapore 088539",
+      "worldRank": 18,
+      "rankYear": 2026
+    },
+    "nutmeg_clove": {
+      "name": "Nutmeg & Clove",
+      "lat": 1.29674,
+      "lng": 103.8552,
+      "sourceUrl": "https://www.globalcityintelligence.com/places/singapore/downtown-core/nutmeg-clove/",
+      "sourceType": "SLA OneMap building point quoted by GCI; secondary retrieval",
+      "sourceName": "Nutmeg & Clove",
+      "coordinateNote": "8 Purvis Street所属建筑的OneMap参考中心点（由GCI引述，约30米精度），不是已核实的具体门口；OSM旧节点显示9 Purvis Street，未采用该旧门牌。",
+      "accuracy": "venue_reference",
+      "checkedAt": "2026-12-11",
+      "officialUrl": "https://www.nutmegclove.com/",
+      "reservationUrl": "https://www.sevenrooms.com/reservations/nutmegandclove",
+      "address": "8 Purvis Street, Singapore 188587",
+      "worldRank": 38,
+      "rankYear": 2026
     }
   },
   "dataSources": [
@@ -2702,10 +2995,42 @@
     {
       "name": "National Kitchen官方餐厅页",
       "url": "https://violetoon.com/national-kitchen-by-violet-oon-national-gallery-singapore/"
+    },
+    {
+      "name": "Jigger & Pony官网",
+      "url": "https://www.jiggerandpony.com/"
+    },
+    {
+      "name": "Jigger & Pony官方订位",
+      "url": "https://www.sevenrooms.com/explore/jiggerandpony/reservations/create/search/"
+    },
+    {
+      "name": "Nutmeg & Clove官网",
+      "url": "https://www.nutmegclove.com/"
+    },
+    {
+      "name": "Nutmeg & Clove官方订位",
+      "url": "https://www.sevenrooms.com/reservations/nutmegandclove"
+    },
+    {
+      "name": "NTU自助校园路线",
+      "url": "https://www.ntu.edu.sg/life-at-ntu/museum/campus-art-trail"
+    },
+    {
+      "name": "DORS at Design Orchard",
+      "url": "https://dors.com.sg/"
+    },
+    {
+      "name": "Discovery Slides",
+      "url": "https://www.jewelchangiairport.com/en/attractions/discovery-slides.html"
+    },
+    {
+      "name": "The Slide@T3",
+      "url": "https://www.changiairport.com/en/experience/attractions-directory/the-slide-t3.html"
     }
   ],
   "progress": {
-    "mode": "shared-public-append-only",
+    "mode": "shared-public",
     "deduplication": "placeId",
     "pollSeconds": 25
   }

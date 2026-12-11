@@ -14,7 +14,15 @@ for (const place of catalog) {
 }
 const path = resolve(root, 'worker/index.js');
 let source = readFileSync(path, 'utf8');
+const usedIds = [...new Set(trip.days.flatMap(day => day.slots.flatMap(slot => slot.placeIds || [])))];
+const plan = {
+  days: trip.days.map(day => ({ dayNumber: day.dayNumber, kind: day.kind, theme: day.theme, placeIds: [...new Set(day.slots.flatMap(slot => slot.placeIds || []))] })),
+  places: Object.fromEntries(usedIds.map(id => { const p = trip.places[id]; if (!p) throw Error('Missing route place: ' + id); return [id, { name: p.name, lat: p.lat, lng: p.lng, sourceUrl: p.sourceUrl }]; })),
+};
+const planStart = source.indexOf('const PLAN = '), planEnd = source.indexOf(';\nconst STATIC_IDS', planStart);
+if (planStart < 0 || planEnd < 0) throw Error('Worker PLAN declaration not found.');
+source = source.slice(0, planStart) + 'const PLAN = ' + JSON.stringify(plan) + source.slice(planEnd);
 source = source.replace(/const LOCAL_CATALOG = [\s\S]*?;\n\/\/ LOCAL_CATALOG_END/, () => 'const LOCAL_CATALOG = ' + JSON.stringify(catalog) + ';\n// LOCAL_CATALOG_END');
 source = source.replace(/const STATIC_ALIASES = [\s\S]*?;\n\/\/ STATIC_ALIASES_END/, () => 'const STATIC_ALIASES = ' + JSON.stringify(aliases) + ';\n// STATIC_ALIASES_END');
 writeFileSync(path, source);
-console.log(JSON.stringify({ catalog: catalog.length, staticAliasEntries: Object.keys(aliases).length, workerBytes: Buffer.byteLength(source) }));
+console.log(JSON.stringify({ days: plan.days.length, staticPlaces: usedIds.length, catalog: catalog.length, staticAliasEntries: Object.keys(aliases).length, workerBytes: Buffer.byteLength(source) }));

@@ -10,7 +10,7 @@ assert.equal(hotel.address,'592 Balestier Road, Singapore 329901');
 assert.ok(hotel.coordinateSourceUrl.endsWith('/4302906610'));
 assert.equal(hotel.distanceMethod,'straight_line');
 assert.match(hotel.timeEstimateNote,/人工规划估计/);assert.match(hotel.timeEstimateNote,/未查询实时导航/);
-assert.equal(hotel.transfers.length,19);assert.equal(new Set(hotel.transfers.map(t=>t.dayNumber)).size,19);
+assert.equal(hotel.transfers.length,trip.days.length);assert.equal(new Set(hotel.transfers.map(t=>t.dayNumber)).size,trip.days.length);
 const app=html.slice(html.lastIndexOf('<script>')+8,html.lastIndexOf('</script>'));
 new vm.Script(app);
 const fn=name=>{const start=app.indexOf('function '+name+'('),end=app.indexOf('\nfunction ',start+1);assert.ok(start>=0);return app.slice(start,end<0?app.length:end)};
@@ -33,6 +33,6 @@ for(const day of trip.days){
  assert.ok(bounds.at(-1).some(p=>p[0]===hotel.lat&&p[1]===hotel.lng));
 }
 context.state.day='all';context.visibleDays=()=>trip.days;context.renderMap();
-assert.equal(markers.filter(m=>m.options.title===hotel.name+' · 已预订酒店').length,1);assert.equal(context.markerIndex.size,71);
+assert.equal(markers.filter(m=>m.options.title===hotel.name+' · 已预订酒店').length,1);assert.equal(context.markerIndex.size,new Set(trip.days.flatMap(day=>day.slots.flatMap(slot=>slot.placeIds))).size);
 assert.deepEqual(trip,JSON.parse(read('trip.json')));assert.ok(!trip.places.hotel);
-console.log(JSON.stringify({passed:true,days:19,hotel:'592 Balestier Road',checks:'first-stop matching, distance rounding, estimate labels, directions URLs, per-day hotel marker and bounds, overview, unchanged attraction progress'},null,2));
+console.log(JSON.stringify({passed:true,days:trip.days.length,hotel:'592 Balestier Road',checks:'first-stop matching, distance rounding, estimate labels, directions URLs, per-day hotel marker and bounds, overview, unchanged attraction progress'},null,2));

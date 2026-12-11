@@ -1,5 +1,5 @@
 {
-  "verifiedAt": "2026-12-10",
+  "verifiedAt": "2026-12-11",
   "booking": [
     {
       "id": "mandai_admission_dates",
@@ -184,6 +184,78 @@
         {
           "label": "时光之翼运营方官方页面",
           "url": "https://mountfaberleisure.com/attraction/wings-of-time-fireworks-symphony/"
+        }
+      ]
+    },
+    {
+      "id": "jigger_pony_reservation",
+      "title": "Jigger & Pony酒吧订位",
+      "placeIds": [
+        "jigger_pony"
+      ],
+      "tag": "建议提前订位",
+      "actionType": "reservation",
+      "note": "通过官网的Reserve a Table进入SevenRooms选择实际日期和时段；当前只是行程安排，尚未订位。 计划时段为19:00–20:30。",
+      "sources": [
+        {
+          "label": "酒吧官网",
+          "url": "https://www.jiggerandpony.com/"
+        },
+        {
+          "label": "官方订位",
+          "url": "https://www.sevenrooms.com/explore/jiggerandpony/reservations/create/search/"
+        }
+      ]
+    },
+    {
+      "id": "nutmeg_clove_reservation",
+      "title": "Nutmeg & Clove酒吧订位",
+      "placeIds": [
+        "nutmeg_clove"
+      ],
+      "tag": "建议提前订位",
+      "actionType": "reservation",
+      "note": "通过官网的Reserve a Table进入SevenRooms选择日期与时段；尚未订位，具体开放和桌位以确认信息为准。 计划时段为19:00–20:30。",
+      "sources": [
+        {
+          "label": "酒吧官网",
+          "url": "https://www.nutmegclove.com/"
+        },
+        {
+          "label": "官方订位",
+          "url": "https://www.sevenrooms.com/reservations/nutmegandclove"
+        }
+      ]
+    },
+    {
+      "id": "discovery_slides_ticket",
+      "title": "Jewel Discovery Slides · Canopy Park门票",
+      "placeIds": [
+        "jewel"
+      ],
+      "tag": "需Canopy Park门票",
+      "actionType": "ticket",
+      "note": "Discovery Slides包含在Canopy Park门票内；只想玩滑梯无需默认购买其他迷宫或弹跳网套票。核对票面日期与入场要求，不另编独立滑梯预约时段。",
+      "sources": [
+        {
+          "label": "Discovery Slides官方票务",
+          "url": "https://www.jewelchangiairport.com/en/attractions/discovery-slides.html"
+        }
+      ]
+    },
+    {
+      "id": "t3_slide_app",
+      "title": "The Slide@T3 · Changi App兑换准备",
+      "placeIds": [
+        "slide_t3"
+      ],
+      "tag": "提前准备App·现场兑换",
+      "actionType": "registration",
+      "note": "L1滑梯在现场扫描Changi App内Changi Rewards会员二维码兑换，每位会员每天最多15次。出发前准备App和会员二维码；当前未实际兑换，不将旧攻略的消费小票规则当成现行要求。",
+      "sources": [
+        {
+          "label": "T3滑梯官方兑换规则",
+          "url": "https://www.changiairport.com/en/experience/attractions-directory/the-slide-t3.html"
         }
       ]
     }
@@ -573,6 +645,116 @@
         {
           "label": "雨漩涡开放时间",
           "url": "https://www.jewelchangiairport.com/en/attractions/rain-vortex.html"
+        }
+      ]
+    },
+    {
+      "id": "jigger_pony_visit",
+      "title": "Jigger & Pony",
+      "placeIds": [
+        "jigger_pony"
+      ],
+      "tag": "营业时间·2026年榜单",
+      "note": "周日、周一、周二18:00–24:00；周三至周六18:00–02:00。 2026年世界50最佳酒吧第18名；接Day 1克拉码头与河畔散步，预留18:00–19:00晚餐及前往丹戎巴葛的时间；Day 2从10:00开始，次晨不需赶早徒步。  官网仅接待18岁以上客人。",
+      "sources": [
+        {
+          "label": "酒吧官方须知",
+          "url": "https://www.jiggerandpony.com/"
+        },
+        {
+          "label": "2026年榜单",
+          "url": "https://www.the50.com/bars/best-in-the-world/the-list/jigger-pony.html"
+        }
+      ]
+    },
+    {
+      "id": "nutmeg_clove_visit",
+      "title": "Nutmeg & Clove",
+      "placeIds": [
+        "nutmeg_clove"
+      ],
+      "tag": "营业时间·2026年榜单",
+      "note": "周一至周日17:00–24:00；最后点单在结束前30分钟。 2026年世界50最佳酒吧第38名；Day 12麦里芝约14:00结束后，下午可回酒店休息；安排19:00–20:30于Purvis Street坐下慢饮，翌日Day 13从13:00开始，不压缩清晨徒步准备。 ",
+      "sources": [
+        {
+          "label": "酒吧官方须知",
+          "url": "https://www.nutmegclove.com/"
+        },
+        {
+          "label": "2026年榜单",
+          "url": "https://www.the50.com/discovery/Establishments/Singapore/Singapore/Nutmeg-and-Clove.html"
+        }
+      ]
+    },
+    {
+      "id": "ntu_public_access",
+      "title": "南洋理工大学公共空间参观",
+      "placeIds": [
+        "ntu_hive"
+      ],
+      "tag": "校园公共区·遵守现场限制",
+      "note": "NTU是开放校园，官网亦提供自助艺术路线。按公共道路、室外地标及当天开放区域参观；教学、办公、实验室和受控楼层不默认开放，不影响上课与学习。Hive官方现称UOB Innovation Hub。",
+      "sources": [
+        {
+          "label": "NTU校园安全政策",
+          "url": "https://www.ntu.edu.sg/life-at-ntu/health-and-safety/campus-security"
+        },
+        {
+          "label": "NTU自助艺术路线",
+          "url": "https://www.ntu.edu.sg/life-at-ntu/museum/campus-art-trail"
+        }
+      ]
+    },
+    {
+      "id": "discovery_slides_requirements",
+      "title": "Discovery Slides滑梯",
+      "placeIds": [
+        "jewel"
+      ],
+      "tag": "付费园区·身高与行李",
+      "note": "位于Jewel L5 Canopy Park，包含在Canopy Park门票内。最低身高110厘米；建议裤装或短裤、包脚鞋，不准带行李和拉杆箱。先寄存行李，再按当日要求游玩。",
+      "sources": [
+        {
+          "label": "Jewel滑梯官方说明",
+          "url": "https://www.jewelchangiairport.com/en/attractions/discovery-slides.html"
+        }
+      ]
+    },
+    {
+      "id": "design_orchard_visit",
+      "title": "Design Orchard · DORS",
+      "placeIds": [
+        "design_orchard"
+      ],
+      "tag": "本土品牌集合店",
+      "note": "DORS位于Design Orchard一楼，250 Orchard Road #01-01，现行每日10:30–21:30。一般入店浏览无需预约，品牌陈列和活动以实际日期为准。",
+      "sources": [
+        {
+          "label": "DORS官方店铺指南",
+          "url": "https://dors.com.sg/blogs/dors-guides/inside-dors-a-guide-to-every-store-zone?constraint=design-orchard"
+        }
+      ]
+    },
+    {
+      "id": "t3_slide_requirements",
+      "title": "The Slide@T3 · 身高与穿着",
+      "placeIds": [
+        "slide_t3"
+      ],
+      "tag": "长裤·包脚鞋·身高",
+      "note": "L1主滑梯最低1.3米，B2最低1.1米，最高2米。官网禁止高跟鞋、凉鞋、Crocs等洞洞鞋、裙子和短裤，必须包脚鞋。每日12:00–22:30；L1 16:00–17:00、B2 17:00–18:00为工作人员休息时段，按当日运营为准。",
+      "sources": [
+        {
+          "label": "T3滑梯官方要求",
+          "url": "https://www.changiairport.com/en/experience/attractions-directory/the-slide-t3.html"
+        },
+        {
+          "label": "L1滑梯官方楼内地图",
+          "url": "https://www.changiairport.com/en/at-changi/map.html#map/attraction/attr_T3L1_the-slide@t3"
+        },
+        {
+          "label": "机场公共区转场",
+          "url": "https://www.changiairport.com/en/at-changi/transport-and-directions/transferring-between-terminals-jewel.html"
         }
       ]
     }

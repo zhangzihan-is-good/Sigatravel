@@ -44,4 +44,4 @@ const escaped=context.planningNoteHTML({id:'x',title:'<img src=x>',tag:'<b>',not
 assert.ok(escaped.includes('&lt;img'));assert.ok(!escaped.includes('<script>'));assert.ok(!escaped.includes('javascript:'));assert.ok(escaped.includes('&lt;link&gt;'));
 node('planning-notes').textContent='{broken';context.renderPlanningNotes();
 assert.equal(node('planningNotesCount').textContent,'0项预订 · 0项注意事项');
-console.log(JSON.stringify({passed:true,booking:notes.booking.length,cautions:notes.cautions.length,dayLinks:'derived from the 19 undated itinerary days',checks:'data parity, removed sections, known places, reused-day mappings, group rendering, navigation, escaping and safe links',network:'none'},null,2));
+console.log(JSON.stringify({passed:true,booking:notes.booking.length,cautions:notes.cautions.length,dayLinks:'derived from the '+trip.days.length+' undated itinerary days',checks:'data parity, removed sections, known places, reused-day mappings, group rendering, navigation, escaping and safe links',network:'none'},null,2));

@@ -8,6 +8,8 @@ const html=fs.readFileSync(root+'/index.html','utf8');
 const originalTrip=JSON.parse(fs.readFileSync(root+'/trip.json','utf8'));
 const originalNotes=JSON.parse(fs.readFileSync(root+'/planning-notes.json','utf8'));
 const hotel=JSON.parse(fs.readFileSync(root+'/hotel.json','utf8'));
+const mappedPlaceIds=new Set(originalTrip.days.flatMap(day=>day.slots.flatMap(slot=>slot.placeIds||[])));
+const originalPlaceIds='adam_road alexandra_arch artscience_museum bird_paradise bishan botanic_gardens buddha_tooth bukit_batok_nature_park bukit_timah_station bukit_timah_summit bukit_timah_visitor buona_vista_rail chijmes chinatown clarke_quay cloud_forest coney_west_entrance east_coast east_coast_east_reference east_coast_west_reference esplanade flower_dome forest_walk fort_canning haji_lane haw_par_villa helix_bridge henderson_rail_exit henderson_waves hillview_truss_bridge hindhede hortpark jewel joo_chiat jurong_lake_gardens kampong_glam katong kent_ridge kent_ridge_canopy kranji_rail_entry labrador little_india luxus_hills macritchie_start marina_bay_sands marine_cove merlion mount_faber national_gallery national_museum night_safari oceanarium old_hill_street_police orchard orchid_garden palawan_beach punggol_waterway rainforest_east rainforest_west river_wonders sengkang_wetland sensoryscape siloso_beach singapore_flyer singapore_zoo st_andrews sultan_mosque supertree_grove treetop_walk universal_studios wings_of_time'.split(' ');
 const app=html.slice(html.lastIndexOf('<script>')+8,html.lastIndexOf('</script>'));
 new vm.Script(app,{filename:'Sigatravel/index.html'});
 const shared=app.slice(app.indexOf('const dynamicPlaces='),app.indexOf('function safeUrl('));
@@ -38,9 +40,11 @@ function harness(){
 const checks=[];
 async function check(name,run){await run();checks.push(name)}
 
-await check('19 undated days, 82 static slots and 71 original places stay intact',()=>{
- const h=harness();assert.equal(h.trip.days.length,19);assert.ok(h.trip.days.every((d,i)=>d.dayNumber===i+1&&d.date===null&&d.kind!=='rest'));
- assert.equal(h.trip.days.flatMap(d=>d.slots).length,82);assert.equal(h.api.allPlaceIds.size,71);
+await check('undated consecutive days preserve the original attractions and keep the airport last',()=>{
+ const h=harness();assert.ok(h.trip.days.every((d,i)=>d.dayNumber===i+1&&d.date===null&&d.kind!=='rest'));
+ assert.deepEqual([...h.api.allPlaceIds].sort(),[...mappedPlaceIds].sort());
+ for(const id of originalPlaceIds)assert.ok(h.api.allPlaceIds.has(id),'original attraction '+id+' stays in the route');
+ assert.ok(h.trip.days.at(-1).slots.some(slot=>slot.placeIds.includes('jewel')));
  assert.ok(html.includes('可点“标记已看过”或“取消已看过”，更改会公开同步'));
 });
 await check('visited button is enabled, reversible and announces its state',()=>{
@@ -150,5 +154,5 @@ await check('invalid revision and failed refresh preserve last confirmed state',
  h.reply(async()=>{throw new Error('Failed to fetch')});await h.api.refreshProgress();assert.equal(h.api.progress.visited.has(pid),true);assert.ok(h.api.progress.placesError);
 });
 
-const result={passed:true,checks:checks.length,network:'mocked only; no production writes',itinerary:{days:19,slots:82,uniqueOriginalPlaces:71},cases:checks};
+const result={passed:true,checks:checks.length,network:'mocked only; no production writes',itinerary:{days:originalTrip.days.length,slots:originalTrip.days.flatMap(day=>day.slots).length,uniqueMappedPlaces:mappedPlaceIds.size},cases:checks};
 console.log(JSON.stringify(result,null,2));

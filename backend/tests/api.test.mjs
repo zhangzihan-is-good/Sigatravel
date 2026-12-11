@@ -7,8 +7,12 @@ import worker, { testing, recommendDay } from '../worker/index.js';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const ORIGIN = 'https://zhangzihan-is-good.github.io';
+const expectedStatic = Object.keys(testing.PLAN.places).length;
+const planDays = new Set(testing.PLAN.days.map(day => day.dayNumber));
+const airportDay = testing.PLAN.days.find(day => day.placeIds.includes('jewel')).dayNumber;
+const migrationNames = readdirSync(resolve(root, 'drizzle')).filter(name => name.endsWith('.sql')).sort();
 const sqlite = new DatabaseSync(':memory:');
-for (const name of readdirSync(resolve(root, 'drizzle')).filter(name => name.endsWith('.sql')).sort()) sqlite.exec(readFileSync(resolve(root, 'drizzle', name), 'utf8'));
+for (const name of migrationNames) sqlite.exec(readFileSync(resolve(root, 'drizzle', name), 'utf8'));
 const db = { async batch(statements) {
   sqlite.exec('BEGIN IMMEDIATE');
   try {
@@ -53,13 +57,51 @@ globalThis.fetch = async (url, options) => {
   return new Response(JSON.stringify({ type: 'FeatureCollection', features: [feature(dining ? 987654322 : 987654321, lastUrl.searchParams.get('q'), 103.849, 1.296, dining ? 'cafe' : 'museum')] }), { headers: { 'Content-Type': 'application/json' } });
 };
 try {
-  await test('all six real SQLite migrations apply and no visit rows are seeded', async () => {
+  await test('all ordered real SQLite migrations apply and no visit rows are seeded', async () => {
     assert.equal(sqlite.prepare("SELECT COUNT(*) AS c FROM sqlite_master WHERE type='table'").get().c, 6);
     assert.equal(sqlite.prepare('SELECT COUNT(*) AS c FROM visits').get().c, 0);
   });
-  await test('initial progress is empty and the static allowlist is exactly 71 places', async () => {
-    const result = await api('/api/progress'); assert.equal(result.status, 200); assert.equal(result.body.totalPlaces, 71); assert.deepEqual(result.body.visited, []);
+  await test('initial progress is empty and the static allowlist matches the current itinerary', async () => {
+    const result = await api('/api/progress'); assert.equal(result.status, 200); assert.equal(result.body.totalPlaces, expectedStatic); assert.deepEqual(result.body.visited, []);
     assert.equal(result.headers.get('cache-control'), 'no-store'); assert.equal(result.body.revision, 0);
+  });
+  await test('the twenty-day migration preserves saved places, visits and revision while moving the old airport day', async () => {
+    const fixture = new DatabaseSync(':memory:');
+    try {
+      const migration = '0006_twenty_day_plan.sql';
+      assert.ok(migrationNames.includes(migration), 'the appended twenty-day migration is present');
+      for (const name of migrationNames.filter(name => name < migration)) fixture.exec(readFileSync(resolve(root, 'drizzle', name), 'utf8'));
+      const insert = fixture.prepare('INSERT INTO custom_places (id, name, lat, lng, kind, day_number, after_place_id, source_url, osm_type, osm_id, added_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)');
+      const timestamp = '2026-12-09T01:02:03.000Z';
+      insert.run('custom_node_81234001', 'Saved airport cafe', 1.36, 103.99, 'restaurant', 19, 'jewel', 'https://www.openstreetmap.org/node/81234001', 'node', '81234001', timestamp);
+      insert.run('custom_node_81234002', 'Saved Orchard cafe', 1.30, 103.83, 'restaurant', 6, 'orchard', 'https://www.openstreetmap.org/node/81234002', 'node', '81234002', timestamp);
+      fixture.prepare('INSERT INTO visits (place_id, visited_at) VALUES (?, ?)').run('fort_canning', timestamp);
+      fixture.prepare('INSERT INTO visits (place_id, visited_at) VALUES (?, ?)').run('custom_node_81234001', timestamp);
+      fixture.prepare('INSERT INTO progress_state (id, revision, updated_at) VALUES (1, ?, ?)').run(17, timestamp);
+      fixture.prepare('INSERT INTO search_cache (cache_key, payload, expires_at) VALUES (?, ?, ?)').run('old_day_cache', '{}', now + 100000);
+      fixture.prepare('INSERT INTO search_results (id, query_key, kind, payload, expires_at, created_at) VALUES (?, ?, ?, ?, ?, ?)').run('old_result', 'old_day_cache', 'restaurant', '{}', now + 100000, timestamp);
+      const saved = fixture.prepare('SELECT * FROM custom_places ORDER BY id').all();
+      const visits = fixture.prepare('SELECT * FROM visits ORDER BY place_id').all();
+      const revision = fixture.prepare('SELECT * FROM progress_state').get();
+      assert.throws(() => insert.run('custom_node_81234003', 'Too early for Day 20', 1.36, 103.99, 'restaurant', 20, 'jewel', 'https://www.openstreetmap.org/node/81234003', 'node', '81234003', timestamp), /CHECK constraint failed/);
+      fixture.exec(readFileSync(resolve(root, 'drizzle', migration), 'utf8'));
+      assert.deepEqual(fixture.prepare('SELECT * FROM custom_places ORDER BY id').all().map(row => ({ ...row })), saved.map(row => ({ ...row, day_number: row.day_number === 19 ? 20 : row.day_number })));
+      assert.deepEqual(fixture.prepare('SELECT * FROM visits ORDER BY place_id').all(), visits);
+      assert.deepEqual(fixture.prepare('SELECT * FROM progress_state').get(), revision);
+      assert.equal(fixture.prepare('SELECT COUNT(*) AS c FROM search_cache').get().c, 0);
+      assert.equal(fixture.prepare('SELECT COUNT(*) AS c FROM search_results').get().c, 0);
+      fixture.prepare('INSERT INTO custom_places (id, name, lat, lng, kind, day_number, after_place_id, source_url, osm_type, osm_id, added_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)').run('custom_node_81234003', 'New Day 20 cafe', 1.36, 103.99, 'restaurant', 20, 'jewel', 'https://www.openstreetmap.org/node/81234003', 'node', '81234003', timestamp);
+      assert.equal(fixture.prepare('SELECT day_number FROM custom_places WHERE id = ?').get('custom_node_81234003').day_number, 20);
+    } finally { fixture.close(); }
+  });
+  await test('new campus, design store and bars can be marked and cancelled as static itinerary places', async () => {
+    for (const placeId of ['ntu_hive', 'design_orchard', 'jigger_pony', 'nutmeg_clove']) {
+      assert.ok(testing.PLAN.places[placeId], placeId + ' is in the current itinerary');
+      const marked = await api('/api/progress', { placeId }); assert.equal(marked.status, 200); assert.equal(marked.body.visited, true);
+      assert.ok((await api('/api/progress')).body.visited.some(mark => mark.placeId === placeId));
+      const cancelled = await api('/api/progress', { placeId }, undefined, 'DELETE'); assert.equal(cancelled.status, 200); assert.equal(cancelled.body.visited, false);
+    }
+    assert.deepEqual((await api('/api/progress')).body.visited, []);
   });
   let firstTimestamp;
   await test('marking is persisted, idempotent and keeps its first timestamp', async () => {
@@ -90,7 +132,7 @@ try {
   });
   await test('geographic recommendation correctly chooses the airport day for a nearby point', async () => {
     const rec = recommendDay({ lat: 1.3603, lng: 103.9897 }, 'attraction');
-    assert.equal(rec.suggestedDay, 19); assert.ok(rec.distanceKm < 1); assert.match(rec.matchReason, /地理位置/);
+    assert.equal(rec.suggestedDay, airportDay); assert.ok(rec.distanceKm < 1); assert.match(rec.matchReason, /地理位置/);
   });
   await test('local English and Chinese aliases return the museum without any upstream call', async () => {
     const english = await api('/api/search?q=National%20Museum&type=attraction');
@@ -123,7 +165,7 @@ try {
     assert.equal(geocoderCalls, 1); assert.equal(result.body.cached, false); assert.equal(result.body.results.length, 1);
     assert.equal(lastUrl.origin, 'https://photon.komoot.io'); assert.equal(lastUrl.searchParams.get('countrycode'), 'SG'); assert.equal(lastUrl.searchParams.get('limit'), '5');
     assert.equal(lastUrl.searchParams.get('bbox'), '103.55,1.15,104.15,1.50'); assert.equal(lastHeaders['User-Agent'], 'Sigatravel/1.0 (+https://github.com/zhangzihan-is-good/Sigatravel)');
-    attractionResult = result.body.results[0]; assert.ok(attractionResult.id.startsWith('sr_')); assert.ok(attractionResult.suggestedDay >= 1 && attractionResult.suggestedDay <= 19);
+    attractionResult = result.body.results[0]; assert.ok(attractionResult.id.startsWith('sr_')); assert.ok(planDays.has(attractionResult.suggestedDay));
   });
   await test('cache avoids another upstream request even during cooldown; different query is limited', async () => {
     const cached = await api('/api/search?q=SigatravelTestMuseum987654&type=attraction'); assert.equal(cached.body.cached, true); assert.equal(geocoderCalls, 1);
@@ -150,7 +192,7 @@ try {
     const repeat = await api('/api/places', { searchResultId: attractionResult.id, kind: 'attraction', dayNumber: 1, afterPlaceId: null });
     assert.equal(repeat.body.alreadyAdded, true); assert.equal(repeat.body.place.dayNumber, added.dayNumber);
     const marked = await api('/api/progress', { placeId: added.id }); assert.equal(marked.status, 200);
-    const read = await api('/api/progress'); assert.equal(read.body.totalPlaces, 72); assert.equal(read.body.visited.length, 2);
+    const read = await api('/api/progress'); assert.equal(read.body.totalPlaces, expectedStatic + 1); assert.equal(read.body.visited.length, 2);
   });
   await test('cancelling one static visit preserves other marks and advances the shared revision', async () => {
     const before = (await api('/api/progress')).body;
@@ -191,6 +233,16 @@ try {
       const marked = await api('/api/progress', { placeId: added.id }); assert.equal(marked.status, 503);
       assert.deepEqual((await api('/api/progress')).body.visited, before.visited);
     } finally { sqlite.exec('DROP TRIGGER fail_progress_update'); }
+  });
+  await test('a verified custom place can be saved to the new Day 20 and marked normally', async () => {
+    assert.ok(planDays.has(20)); assert.equal(airportDay, 20);
+    const result = await api('/api/places', { searchResultId: restaurantResult.id, kind: 'restaurant', dayNumber: 20, afterPlaceId: 'jewel' });
+    assert.equal(result.status, 200); assert.equal(result.body.place.dayNumber, 20); assert.equal(result.body.place.afterPlaceId, 'jewel');
+    const placeId = result.body.place.id;
+    assert.ok((await api('/api/places')).body.places.some(place => place.id === placeId && place.dayNumber === 20));
+    assert.equal((await api('/api/progress', { placeId })).status, 200);
+    assert.equal((await api('/api/progress', { placeId }, undefined, 'DELETE')).status, 200);
+    assert.equal((await api('/api/places', { searchResultId: restaurantResult.id, kind: 'restaurant', dayNumber: 21, afterPlaceId: null })).status, 400);
   });
   await test('query validation rejects empty/oversized/type-invalid searches before upstream calls', async () => {
     assert.equal((await api('/api/search?q=x')).status, 400); assert.equal((await api('/api/search?q=' + 'x'.repeat(101))).status, 400);

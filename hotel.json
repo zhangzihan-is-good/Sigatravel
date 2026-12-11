@@ -6,7 +6,7 @@
   "lng": 103.8427199,
   "sourceUrl": "https://www.wyndhamhotels.com/days-inn/singapore-singapore/days-inn-singapore-novena",
   "coordinateSourceUrl": "https://www.openstreetmap.org/node/4302906610",
-  "verifiedAt": "2026-12-10",
+  "verifiedAt": "2026-12-11",
   "distanceMethod": "straight_line",
   "timeEstimateNote": "交通时间为人工规划估计，未查询实时导航。公共交通含步行、候车与接驳缓冲；出租车按一般交通状况估计，早晚高峰可能超出范围。距离为酒店到首站地图参考点的直线距离，并非道路里程；出发前请按实际入口和当天导航复核。",
   "transfers": [
@@ -264,6 +264,20 @@
     },
     {
       "dayNumber": 19,
+      "startPlaceId": "ntu_hive",
+      "distanceKm": 17.9,
+      "transitMinutes": [
+        75,
+        110
+      ],
+      "taxiMinutes": [
+        30,
+        50
+      ],
+      "note": "前往云南校区需计入地铁转巴士与校内步行；此为人工规划宽区间，非实时查询。"
+    },
+    {
+      "dayNumber": 20,
       "startPlaceId": "jewel",
       "distanceKm": 16.8,
       "transitMinutes": [
