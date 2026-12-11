@@ -10,7 +10,8 @@ const originalNotes=JSON.parse(fs.readFileSync(root+'/planning-notes.json','utf8
 const hotel=JSON.parse(fs.readFileSync(root+'/hotel.json','utf8'));
 const mappedPlaceIds=new Set(originalTrip.days.flatMap(day=>day.slots.flatMap(slot=>slot.placeIds||[])));
 const originalPlaceIds='adam_road alexandra_arch artscience_museum bird_paradise bishan botanic_gardens buddha_tooth bukit_batok_nature_park bukit_timah_station bukit_timah_summit bukit_timah_visitor buona_vista_rail chijmes chinatown clarke_quay cloud_forest coney_west_entrance east_coast east_coast_east_reference east_coast_west_reference esplanade flower_dome forest_walk fort_canning haji_lane haw_par_villa helix_bridge henderson_rail_exit henderson_waves hillview_truss_bridge hindhede hortpark jewel joo_chiat jurong_lake_gardens kampong_glam katong kent_ridge kent_ridge_canopy kranji_rail_entry labrador little_india luxus_hills macritchie_start marina_bay_sands marine_cove merlion mount_faber national_gallery national_museum night_safari oceanarium old_hill_street_police orchard orchid_garden palawan_beach punggol_waterway rainforest_east rainforest_west river_wonders sengkang_wetland sensoryscape siloso_beach singapore_flyer singapore_zoo st_andrews sultan_mosque supertree_grove treetop_walk universal_studios wings_of_time'.split(' ');
-const app=html.slice(html.lastIndexOf('<script>')+8,html.lastIndexOf('</script>'));
+const app=[...html.matchAll(/<script>([\s\S]*?)<\/script>/g)].at(-1)?.[1];
+assert.equal(typeof app,'string','the inline itinerary application is present');
 new vm.Script(app,{filename:'Sigatravel/index.html'});
 const shared=app.slice(app.indexOf('const dynamicPlaces='),app.indexOf('function safeUrl('));
 const fn=name=>{const a=app.indexOf('function '+name+'(');assert.ok(a>=0,name);const b=app.indexOf('\nfunction ',a+1);return app.slice(a,b<0?app.length:b)};

@@ -5,6 +5,13 @@
 <meta name="theme-color" content="#173f35">
 <title>噜噜噜妹之新加坡再出发</title>
 <link rel="icon" type="image/webp" href="assets/travel-companions.webp">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="application-name" content="噜噜噜妹之新加坡再出发">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="噜噜噜妹之新加坡再出发">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png">
 <style>/* required styles */
 
 .leaflet-pane,
@@ -710,6 +717,7 @@ svg.leaflet-image-layer.leaflet-interactive path {
 @media(max-width:680px){.hero{grid-template-columns:minmax(0,1fr);gap:23px}.hero-aside{width:min(290px,100%);margin:0 auto}.hero-aside .hero-note{display:none}}
 @media print{.hero{grid-template-columns:1fr 180px;gap:20px}.hero-aside .hero-note{display:none}.hero-art{box-shadow:none}}
 </style>
+<link rel="stylesheet" href="app.css">
 </head>
 <body>
 <div class="wrap">
@@ -1319,4 +1327,5 @@ function renderPlanningNotes(){
 
 $('dayNav').addEventListener('click',ev=>{const b=ev.target.closest('[data-day]');if(b)selectDay(b.dataset.day==='all'?'all':Number(b.dataset.day))});$('categoryFilters').addEventListener('click',ev=>{const b=ev.target.closest('[data-category]');if(!b)return;state.category=b.dataset.category;state.day='all';render()});$('searchInput').addEventListener('input',ev=>{state.query=ev.target.value.trim().toLowerCase();state.day='all';state.category='all';$('clearSearch').hidden=!state.query;render()});$('clearSearch').addEventListener('click',()=>{state.query='';$('searchInput').value='';$('clearSearch').hidden=true;render();$('searchInput').focus()});$('timelineBody').addEventListener('click',ev=>{const day=ev.target.closest('[data-overview-day]');if(day){selectDay(Number(day.dataset.overviewDay),true);return}const b=ev.target.closest('[data-locate]');if(b){const marker=markerIndex.get(b.dataset.locate);if(marker&&map){map.setView(marker.getLatLng(),Math.max(map.getZoom(),14),{animate:!matchMedia('(prefers-reduced-motion:reduce)').matches});marker.openPopup();highlightSlot(b.dataset.slot,false);if(matchMedia('(max-width:680px)').matches)$('map').scrollIntoView({behavior:'smooth',block:'center'});}else showToast('此处保留为行程事件，暂无独立地图点位。')}});$('timelineHead').addEventListener('click',ev=>{const b=ev.target.closest('[data-step]');if(b&&!b.disabled&&state.day!=='all')selectDay(Number(state.day)+Number(b.dataset.step))});document.addEventListener('click',ev=>{const b=ev.target.closest('[data-jump-day]');if(b)selectDay(Number(b.dataset.jumpDay),true)});$('showRoute').addEventListener('change',ev=>{state.showRoute=ev.target.checked;renderMap()});$('fitMap').addEventListener('click',fitMap);$('printButton').addEventListener('click',()=>window.print());window.addEventListener('resize',()=>{if(map)map.invalidateSize()});renderPlanningNotes();initMap();render();initSharedProgress();initPlaceAdder();window.__tripApp={trip,state,selectDay,get map(){return map},get markerCount(){return markerIndex.size},visibleDays,dayProgress,refreshProgress,refreshSharedData,refreshSharedPlaces,markVisited,progress,dynamicPlaces,slotsForDay,placeSearch};
 </script>
+<script defer src="app.js"></script>
 </body></html>
