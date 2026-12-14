@@ -6,7 +6,7 @@
   "lng": 103.8427199,
   "sourceUrl": "https://www.wyndhamhotels.com/days-inn/singapore-singapore/days-inn-singapore-novena",
   "coordinateSourceUrl": "https://www.openstreetmap.org/node/4302906610",
-  "verifiedAt": "2026-12-11",
+  "verifiedAt": "2026-12-14",
   "distanceMethod": "straight_line",
   "timeEstimateNote": "交通时间为人工规划估计，未查询实时导航。公共交通含步行、候车与接驳缓冲；出租车按一般交通状况估计，早晚高峰可能超出范围。距离为酒店到首站地图参考点的直线距离，并非道路里程；出发前请按实际入口和当天导航复核。",
   "transfers": [
@@ -152,17 +152,17 @@
     },
     {
       "dayNumber": 11,
-      "startPlaceId": "universal_studios",
-      "distanceKm": 8.4,
+      "startPlaceId": "ya_kun_vivocity",
+      "distanceKm": 7.3,
       "transitMinutes": [
-        50,
-        80
+        45,
+        65
       ],
       "taxiMinutes": [
-        25,
-        40
+        20,
+        35
       ],
-      "note": "公共交通包含港湾转圣淘沙交通及步行；打车以名胜世界落客点附近计。"
+      "note": "此处到怡丰城商场范围参考点，不包含寻找B2-K28店铺及餐后前往圣淘沙的时间；交通为人工规划估计，非实时查询。"
     },
     {
       "dayNumber": 12,

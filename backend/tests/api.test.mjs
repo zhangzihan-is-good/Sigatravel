@@ -94,8 +94,55 @@ try {
       assert.equal(fixture.prepare('SELECT day_number FROM custom_places WHERE id = ?').get('custom_node_81234003').day_number, 20);
     } finally { fixture.close(); }
   });
-  await test('new campus, design store and bars can be marked and cancelled as static itinerary places', async () => {
-    for (const placeId of ['ntu_hive', 'design_orchard', 'jigger_pony', 'nutmeg_clove']) {
+  await test('curating candidates removes only requested entries and preserves formalized visits and unrelated saved places', async () => {
+    const fixture = new DatabaseSync(':memory:');
+    try {
+      const migration = '0007_curated_places.sql';
+      assert.ok(migrationNames.includes(migration), 'the precise curated-place migration is present');
+      for (const name of migrationNames.filter(name => name < migration)) fixture.exec(readFileSync(resolve(root, 'drizzle', name), 'utf8'));
+      const timestamp = '2026-12-14T01:02:03.000Z';
+      const insert = fixture.prepare('INSERT INTO custom_places (id, name, lat, lng, kind, day_number, after_place_id, source_url, osm_type, osm_id, added_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)');
+      const rows = [
+        ['custom_relation_10231144', 'Gardens by the Bay', 1.2810099, 103.8649045, 'attraction', 8, 'supertree_grove', 'https://www.openstreetmap.org/relation/10231144', 'relation', '10231144', timestamp],
+        ['custom_node_6815349305', 'Ya Kun Family Cafe', 1.3077713, 103.8199417, 'restaurant', 6, 'orchid_garden', 'https://www.openstreetmap.org/node/6815349305', 'node', '6815349305', timestamp],
+        ['custom_way_45098520', 'Lau Pa Sat', 1.2806123, 103.8504767, 'restaurant', 4, 'buddha_tooth', 'https://www.openstreetmap.org/way/45098520', 'way', '45098520', timestamp],
+        ['custom_way_478355767', 'Skyline Luge Sentosa', 1.2550506, 103.8173489, 'attraction', 16, 'siloso_beach', 'https://www.openstreetmap.org/way/478355767', 'way', '478355767', timestamp],
+        ['custom_node_91234001', 'Unrelated food stop', 1.2805, 103.8504, 'restaurant', 4, 'custom_way_45098520', 'https://www.openstreetmap.org/node/91234001', 'node', '91234001', timestamp],
+        ['custom_way_91234002', 'Unrelated Sentosa stop', 1.255, 103.817, 'attraction', 16, 'custom_way_478355767', 'https://www.openstreetmap.org/way/91234002', 'way', '91234002', timestamp],
+      ];
+      for (const row of rows) insert.run(...row);
+      for (const [index, row] of rows.entries()) fixture.prepare('INSERT INTO visits (place_id, visited_at) VALUES (?, ?)').run(row[0], `2026-12-14T01:0${index}:00.000Z`);
+      fixture.prepare('INSERT INTO visits (place_id, visited_at) VALUES (?, ?)').run('fort_canning', timestamp);
+      fixture.prepare('INSERT INTO progress_state (id, revision, updated_at) VALUES (1, ?, ?)').run(20, timestamp);
+      fixture.prepare('INSERT INTO search_cache (cache_key, payload, expires_at) VALUES (?, ?, ?)').run('old_curated_plan', '{}', now + 100000);
+      fixture.prepare('INSERT INTO search_results (id, query_key, kind, payload, expires_at, created_at) VALUES (?, ?, ?, ?, ?, ?)').run('old_curated_result', 'old_curated_plan', 'restaurant', '{}', now + 100000, timestamp);
+      const expectedPlaces = fixture.prepare('SELECT * FROM custom_places WHERE id IN (?, ?) ORDER BY id').all('custom_node_91234001', 'custom_way_91234002');
+      const expectedVisits = fixture.prepare('SELECT * FROM visits WHERE place_id NOT IN (?, ?) ORDER BY place_id').all('custom_relation_10231144', 'custom_node_6815349305');
+      fixture.exec(readFileSync(resolve(root, 'drizzle', migration), 'utf8'));
+      assert.deepEqual(fixture.prepare('SELECT * FROM custom_places ORDER BY id').all(), expectedPlaces);
+      assert.deepEqual(fixture.prepare('SELECT * FROM visits ORDER BY place_id').all(), expectedVisits);
+      assert.equal(fixture.prepare('SELECT after_place_id FROM custom_places WHERE id = ?').get('custom_node_91234001').after_place_id, 'custom_way_45098520');
+      assert.equal(fixture.prepare('SELECT after_place_id FROM custom_places WHERE id = ?').get('custom_way_91234002').after_place_id, 'custom_way_478355767');
+      const revision = fixture.prepare('SELECT * FROM progress_state').get();
+      assert.equal(revision.revision, 21); assert.notEqual(revision.updated_at, timestamp);
+      assert.match(revision.updated_at, /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}\.\d{3}Z$/);
+      assert.equal(fixture.prepare('SELECT COUNT(*) AS c FROM search_cache').get().c, 0);
+      assert.equal(fixture.prepare('SELECT COUNT(*) AS c FROM search_results').get().c, 0);
+    } finally { fixture.close(); }
+  });
+  await test('promoted formal stops retain their original place IDs for shared marking without candidate rows', async () => {
+    for (const placeId of ['custom_way_45098520', 'custom_way_478355767']) {
+      assert.ok(testing.PLAN.places[placeId], placeId + ' is a formal itinerary place');
+      assert.equal(sqlite.prepare('SELECT COUNT(*) AS c FROM custom_places WHERE id = ?').get(placeId).c, 0);
+      assert.equal((await api('/api/progress', { placeId })).status, 200);
+      assert.ok((await api('/api/progress')).body.visited.some(mark => mark.placeId === placeId));
+      assert.equal((await api('/api/progress', { placeId }, undefined, 'DELETE')).status, 200);
+    }
+    for (const placeId of ['custom_relation_10231144', 'custom_node_6815349305']) assert.equal((await api('/api/progress', { placeId })).status, 404);
+    assert.deepEqual((await api('/api/progress')).body.visited, []);
+  });
+  await test('formal attractions and restaurants can be marked and cancelled as static itinerary places', async () => {
+    for (const placeId of ['ntu_hive', 'design_orchard', 'jigger_pony', 'nutmeg_clove', 'ya_kun_vivocity', 'chin_chin_eating_house', 'scissors_cut_vivocity', 'eminent_frog_porridge', 'laksa328_united_square', 'ng_ah_sio_rangoon', 'keng_eng_kee_alexandra']) {
       assert.ok(testing.PLAN.places[placeId], placeId + ' is in the current itinerary');
       const marked = await api('/api/progress', { placeId }); assert.equal(marked.status, 200); assert.equal(marked.body.visited, true);
       assert.ok((await api('/api/progress')).body.visited.some(mark => mark.placeId === placeId));
@@ -269,6 +316,19 @@ try {
       assert.match(result.body.note, /正式名称/);
       assert.equal(sqlite.prepare('SELECT lock_token FROM geocoder_throttle WHERE id=1').get().lock_token, null);
     } finally { clearTimeout(timer); }
+  });
+  await test('the independent app serves without a database and same-origin shared progress remains accessible', async () => {
+    const host = 'https://sigatravel-progress.example.test';
+    const home = await worker.fetch(new Request(host + '/'), {});
+    assert.equal(home.status, 200); assert.match(home.headers.get('Content-Type'), /text\/html/);
+    assert.match(await home.text(), /噜噜噜妹之新加坡再出发/);
+    const config = await worker.fetch(new Request(host + '/config.js'), {});
+    assert.equal(config.status, 200); assert.match(await config.text(), /location\.origin/);
+    const own = await api('/api/progress', undefined, host);
+    assert.equal(own.status, 200); assert.equal(own.headers.get('Access-Control-Allow-Origin'), host);
+    assert(Array.isArray(own.body.visited));
+    const unsupported = await worker.fetch(new Request(host + '/index.html', { method: 'POST' }), environment);
+    assert.equal(unsupported.status, 404); assert.match(unsupported.headers.get('Content-Type'), /application\/json/);
   });
   await test('database errors are readable and database-unavailable health is not falsely successful', async () => {
     const result = await worker.fetch(req('/health'), {}); assert.equal(result.status, 503); assert.equal((await result.json()).code, 'database_unavailable');

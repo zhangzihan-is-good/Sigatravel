@@ -5,7 +5,7 @@
   "startDate": null,
   "colorScheme": "forest-cream-coral",
   "sourceName": "新加坡19天共享旅行计划",
-  "sourceVerifiedAt": "2026-12-11",
+  "sourceVerifiedAt": "2026-12-14",
   "coordinateSystem": "WGS-84",
   "summary": {
     "totalDays": 20,
@@ -492,6 +492,49 @@
           "lng": 103.8442306
         },
         {
+          "id": "d4-to-lau-pa-sat",
+          "name": "步行前往老巴刹",
+          "time": "11:00–11:30",
+          "period": "morning",
+          "review": "从佛牙寺一带前往老巴刹，留出过街和找座位的缓冲。",
+          "mapRole": "event",
+          "placeIds": [],
+          "photo": null,
+          "rating": null,
+          "needsBooking": false,
+          "leadDays": 0
+        },
+        {
+          "id": "d4-lau-pa-sat",
+          "name": "老巴刹 Lau Pa Sat · 午餐",
+          "time": "11:30–12:15",
+          "period": "morning",
+          "review": "在老巴刹用午餐，看看历史建筑；按当天营业摊位自选餐食。",
+          "mapRole": "poi",
+          "placeIds": [
+            "custom_way_45098520"
+          ],
+          "photo": null,
+          "rating": null,
+          "needsBooking": false,
+          "leadDays": 0,
+          "lat": 1.2806123,
+          "lng": 103.8504767
+        },
+        {
+          "id": "d4-to-little-india",
+          "name": "午餐后转往小印度",
+          "time": "12:15–13:00",
+          "period": "noon",
+          "review": "留出前往小印度的公共交通、步行与候车时间。",
+          "mapRole": "event",
+          "placeIds": [],
+          "photo": null,
+          "rating": null,
+          "needsBooking": false,
+          "leadDays": 0
+        },
+        {
           "id": "d4-s3",
           "name": "小印度",
           "time": "13:00–14:15",
@@ -571,13 +614,44 @@
           "leadDays": 0,
           "lat": 1.3012267,
           "lng": 103.8587337
+        },
+        {
+          "id": "d4-to-rangoon",
+          "name": "前往仰光路黄亚细",
+          "time": "18:00–18:45",
+          "period": "evening",
+          "review": "哈芝巷游览后，留出前往208 Rangoon Road的交通和步行缓冲。",
+          "mapRole": "event",
+          "placeIds": [],
+          "photo": null,
+          "rating": null,
+          "needsBooking": false,
+          "leadDays": 0
+        },
+        {
+          "id": "d4-ng-ah-sio-dinner",
+          "name": "黄亚细肉骨茶（仰光路）· 晚餐",
+          "time": "18:45–19:45",
+          "period": "evening",
+          "review": "在208 Rangoon Road的黄亚细吃潮州胡椒肉骨茶晚餐；选择仰光路店，按当日菜单用餐。",
+          "mapRole": "poi",
+          "placeIds": [
+            "ng_ah_sio_rangoon"
+          ],
+          "photo": null,
+          "rating": null,
+          "needsBooking": false,
+          "leadDays": 0,
+          "lat": 1.3176252,
+          "lng": 103.8528521
         }
       ],
       "tips": [
-        "这是街区较集中的一天，若更喜欢慢逛，可另加休整日拆成两天。"
+        "这是街区较集中的一天，若更喜欢慢逛，可另加休整日拆成两天。",
+        "黄亚细晚餐安排在18:45，官网当前最后点单20:30；若街区游览延误，先确认能否及时抵店。"
       ],
       "dining": [],
-      "mealStatus": "未新增餐厅；保留原稿用餐空档与自备便餐安排。"
+      "mealStatus": "午餐：老巴刹；晚餐：黄亚细肉骨茶仰光路店（208 Rangoon Road）；早餐按当天节奏自选。"
     },
     {
       "dayNumber": 5,
@@ -1114,12 +1188,42 @@
       "dayNumber": 11,
       "date": null,
       "weekday": "",
-      "theme": "环球影城",
-      "region": "圣淘沙",
+      "theme": "环球影城与怡丰城美食",
+      "region": "怡丰城 · 圣淘沙",
       "kind": "themepark",
-      "effort": "偏累",
+      "effort": "偏累，晚归",
       "distanceNote": "",
       "slots": [
+        {
+          "id": "d11-ya-kun-breakfast",
+          "name": "怡丰城亚坤 · 早餐",
+          "time": "08:15–09:00",
+          "period": "morning",
+          "review": "在VivoCity B2-K28的亚坤吃早餐，可选咖椰吐司、半熟蛋与咖啡或茶；确认店号，不沿用旧攻略中的B2-26。",
+          "mapRole": "poi",
+          "placeIds": [
+            "ya_kun_vivocity"
+          ],
+          "photo": null,
+          "rating": null,
+          "needsBooking": false,
+          "leadDays": 0,
+          "lat": 1.2643743,
+          "lng": 103.8220879
+        },
+        {
+          "id": "d11-to-sentosa",
+          "name": "从怡丰城前往环球影城",
+          "time": "09:00–10:00",
+          "period": "morning",
+          "review": "预留圣淘沙交通、步行与环球影城入场准备时间；按当日开园安排调整。",
+          "mapRole": "event",
+          "placeIds": [],
+          "photo": null,
+          "rating": null,
+          "needsBooking": false,
+          "leadDays": 0
+        },
         {
           "id": "d11-s1",
           "name": "Universal Studios Singapore",
@@ -1136,13 +1240,44 @@
           "leadDays": 7,
           "lat": 1.2542331,
           "lng": 103.8229909
+        },
+        {
+          "id": "d11-return-vivocity",
+          "name": "离开环球影城，返回怡丰城",
+          "time": "18:00–18:45",
+          "period": "evening",
+          "review": "按实际离园时间返回VivoCity，留出岛内交通与找餐厅的缓冲。",
+          "mapRole": "event",
+          "placeIds": [],
+          "photo": null,
+          "rating": null,
+          "needsBooking": false,
+          "leadDays": 0
+        },
+        {
+          "id": "d11-scissors-curry-dinner",
+          "name": "怡丰城剪刀剪咖喱饭 · 晚餐",
+          "time": "18:45–19:45",
+          "period": "evening",
+          "review": "在VivoCity B2-23A的美芝律剪刀剪咖喱饭吃晚餐，按菜单自选咖喱饭与配菜；这是怡丰城分店。",
+          "mapRole": "poi",
+          "placeIds": [
+            "scissors_cut_vivocity"
+          ],
+          "photo": null,
+          "rating": null,
+          "needsBooking": false,
+          "leadDays": 0,
+          "lat": 1.2643743,
+          "lng": 103.8220879
         }
       ],
       "tips": [
-        "实际营业时间、项目维护与排队影响很大，10:00–18:00仅为全天游玩窗口。当天不再赶海洋馆；海滩和夜间演出放在Day 16。"
+        "实际营业时间、项目维护与排队影响很大，10:00–18:00仅为全天游玩窗口。当天不再赶海洋馆；海滩和夜间演出放在Day 16。",
+        "早餐先在怡丰城亚坤吃，环球影城结束后再回怡丰城吃咖喱饭；不为用餐中途离岛再返园。若离园较晚，晚餐窗口相应顺延，并先确认餐厅当天营业。"
       ],
       "dining": [],
-      "mealStatus": "未新增餐厅；保留原稿用餐空档与自备便餐安排。"
+      "mealStatus": "早餐：怡丰城亚坤（B2-K28）；晚餐：怡丰城美芝律剪刀剪咖喱饭（B2-23A）；午餐在园内自选。"
     },
     {
       "dayNumber": 12,
@@ -1224,10 +1359,53 @@
         },
         {
           "id": "d12-s5",
-          "name": "回酒店休息、晚餐与转场",
-          "time": "14:00–19:00",
+          "name": "回酒店休息",
+          "time": "14:00–16:45",
           "period": "noon",
-          "review": "下午先回酒店休息；晚餐后再前往Purvis Street，留足公共交通或打车缓冲。",
+          "review": "徒步后先回酒店休息、补水和整理，保留完整下午休息段。",
+          "mapRole": "event",
+          "placeIds": [],
+          "photo": null,
+          "rating": null,
+          "needsBooking": false,
+          "leadDays": 0
+        },
+        {
+          "id": "d12-to-purvis",
+          "name": "前往Purvis Street",
+          "time": "16:45–17:30",
+          "period": "noon",
+          "review": "留出从酒店前往Purvis Street的交通及步行缓冲。",
+          "mapRole": "event",
+          "placeIds": [],
+          "photo": null,
+          "rating": null,
+          "needsBooking": false,
+          "leadDays": 0
+        },
+        {
+          "id": "d12-chin-chin-dinner",
+          "name": "津津餐室 Chin Chin · 晚餐",
+          "time": "17:30–18:30",
+          "period": "evening",
+          "review": "到19 Purvis Street的津津餐室吃晚餐，可选海南鸡饭等菜品；营业时段出发前再次确认。",
+          "mapRole": "poi",
+          "placeIds": [
+            "chin_chin_eating_house"
+          ],
+          "photo": null,
+          "rating": null,
+          "needsBooking": false,
+          "leadDays": 0,
+          "lat": 1.296284,
+          "lng": 103.8555917
+        },
+        {
+          "id": "d12-to-nutmeg",
+          "name": "餐后散步，前往Nutmeg & Clove",
+          "time": "18:30–19:00",
+          "period": "evening",
+          "review": "餐后在Purvis Street一带慢走，留出前往酒吧及等候入座的时间。",
           "mapRole": "event",
           "placeIds": [],
           "photo": null,
@@ -1255,10 +1433,11 @@
       ],
       "tips": [
         "完整环线约10.3公里，不能把吊桥250米当成整个项目距离。周一非公假吊桥关闭，这一天须与室内或街区日调换。若需减量，可改Windsor起终点约7公里路线，约3–4小时。",
-        "徒步后留整段下午休息，再去Nutmeg & Clove；翌日飞禽公园从13:00开始。本晚约20:30收尾，具体日期确定后再订位。"
+        "徒步后先回酒店休息，再到津津餐室吃晚餐，之后去Nutmeg & Clove；翌日飞禽公园从13:00开始。本晚约20:30收尾，具体日期确定后再订位。",
+        "津津餐室近期到店报道列周一休息，营业时段资料有差异；确定日期时与树顶吊桥的闭桥日一并核对。"
       ],
       "dining": [],
-      "mealStatus": "未新增餐厅；保留原稿用餐空档与自备便餐安排。"
+      "mealStatus": "晚餐安排在津津餐室（19 Purvis Street），餐后步行接Nutmeg & Clove；早餐和徒步午餐按原计划自备或自选。"
     },
     {
       "dayNumber": 13,
@@ -1331,7 +1510,7 @@
       "theme": "虎豹别墅与拉柏多",
       "region": "西南部",
       "kind": "hike",
-      "effort": "适中",
+      "effort": "适中，晚归",
       "distanceNote": "拉柏多开放海滨与遗迹步道",
       "slots": [
         {
@@ -1380,13 +1559,44 @@
           "leadDays": 0,
           "lat": 1.2662008,
           "lng": 103.8030518
+        },
+        {
+          "id": "d14-to-kek",
+          "name": "离开拉柏多，前往Alexandra Village",
+          "time": "18:00–18:45",
+          "period": "evening",
+          "review": "海滨行程结束后转往124 Bukit Merah Lane 1，留出交通、步行和找店缓冲。",
+          "mapRole": "event",
+          "placeIds": [],
+          "photo": null,
+          "rating": null,
+          "needsBooking": false,
+          "leadDays": 0
+        },
+        {
+          "id": "d14-kek-dinner",
+          "name": "琼荣记海鲜（Alexandra Village）· 晚餐",
+          "time": "18:45–20:15",
+          "period": "evening",
+          "review": "在Alexandra Village的琼荣记用晚餐；可按人数选月光河粉、咖啡排骨或海鲜等菜品。日期确定后建议提前订位，选择这家分店。",
+          "mapRole": "poi",
+          "placeIds": [
+            "keng_eng_kee_alexandra"
+          ],
+          "photo": null,
+          "rating": null,
+          "needsBooking": true,
+          "leadDays": 0,
+          "lat": 1.285903,
+          "lng": 103.8037672
         }
       ],
       "tips": [
-        "虎豹别墅普通园区目前维护，无法保证完整免费雕塑园参观。Berlayar Creek栈道维护预计至2027-03-31，不安排穿越封闭栈道；仍保留拉柏多海滨和历史体验。"
+        "虎豹别墅普通园区目前维护，无法保证完整免费雕塑园参观。Berlayar Creek栈道维护预计至2027-03-31，不安排穿越封闭栈道；仍保留拉柏多海滨和历史体验。",
+        "琼荣记安排晚餐，不赶午餐最后点单。日期确定后通过官方入口选择Alexandra Village店订位；当前尚未预订。"
       ],
       "dining": [],
-      "mealStatus": "未新增餐厅；保留原稿用餐空档与自备便餐安排。"
+      "mealStatus": "晚餐安排在琼荣记海鲜Alexandra Village店（124 Bukit Merah Lane 1，#01-136）；午餐按原行程的休息与转场位置自选。"
     },
     {
       "dayNumber": 15,
@@ -1491,10 +1701,10 @@
       "dayNumber": 16,
       "date": null,
       "weekday": "",
-      "theme": "海洋馆、双沙滩与夜间演出",
+      "theme": "海洋馆、天际滑车与双沙滩夜景",
       "region": "圣淘沙",
       "kind": "themepark",
-      "effort": "适中，晚归",
+      "effort": "偏累，晚归",
       "distanceNote": "",
       "slots": [
         {
@@ -1516,10 +1726,10 @@
         },
         {
           "id": "d16-s2",
-          "name": "用餐与岛内转场",
-          "time": "13:30–15:00",
+          "name": "午餐与岛内转场",
+          "time": "13:30–14:30",
           "period": "noon",
-          "review": "用餐与岛内转场；具体餐厅待补。",
+          "review": "在岛内用午餐并转场，餐厅按当天位置自选；不为吃饭离岛后再返岛。",
           "mapRole": "event",
           "placeIds": [],
           "photo": null,
@@ -1530,9 +1740,9 @@
         {
           "id": "d16-s3",
           "name": "巴拉湾沙滩",
-          "time": "15:00–16:00",
+          "time": "14:30–15:00",
           "period": "noon",
-          "review": "巴拉湾沙滩。",
+          "review": "巴拉湾沙滩短暂停留与散步，给后续滑车留足排队时间。",
           "mapRole": "poi",
           "placeIds": [
             "palawan_beach"
@@ -1546,10 +1756,10 @@
         },
         {
           "id": "d16-s4",
-          "name": "岛内交通至西乐索一带",
-          "time": "16:00–16:30",
+          "name": "转往天际滑车入口",
+          "time": "15:00–15:30",
           "period": "noon",
-          "review": "岛内交通至西乐索一带，避免把全部海滩接驳都当5分钟步行。",
+          "review": "按选定入口安排岛内交通与步行；从Siloso Beach下端可先乘Skyride上山再滑下。",
           "mapRole": "event",
           "placeIds": [],
           "photo": null,
@@ -1558,11 +1768,28 @@
           "leadDays": 0
         },
         {
+          "id": "d16-luge",
+          "name": "圣淘沙天际滑车与Skyride",
+          "time": "15:30–17:30",
+          "period": "noon",
+          "review": "体验Skyline Luge与Skyride，约两小时包含安全讲解、乘坐及排队缓冲；按实际购买的下午场次微调。",
+          "mapRole": "poi",
+          "placeIds": [
+            "custom_way_478355767"
+          ],
+          "photo": null,
+          "rating": null,
+          "needsBooking": true,
+          "leadDays": 7,
+          "lat": 1.2550506,
+          "lng": 103.8173489
+        },
+        {
           "id": "d16-s5",
           "name": "西乐索沙滩",
-          "time": "16:30–17:30",
+          "time": "17:30–18:00",
           "period": "noon",
-          "review": "西乐索沙滩。",
+          "review": "西乐索沙滩短暂停留；若滑车排队延长，优先缩短这一段，不压缩夜间演出检票时间。",
           "mapRole": "poi",
           "placeIds": [
             "siloso_beach"
@@ -1577,9 +1804,9 @@
         {
           "id": "d16-s6",
           "name": "留出晚餐、休息及前往心之音的时间",
-          "time": "17:30–19:15",
+          "time": "18:00–19:15",
           "period": "noon",
-          "review": "留出晚餐、休息及前往心之音的时间；具体餐厅待补。",
+          "review": "留出晚餐、休息及前往心之音的时间；具体餐厅按岛内路线自选。",
           "mapRole": "event",
           "placeIds": [],
           "photo": null,
@@ -1636,10 +1863,11 @@
         }
       ],
       "tips": [
-        "海洋馆有特殊闭馆／提前闭馆日，先匹配营业日历，再确认这一天。原S.E.A.与新海洋馆不重复购票。"
+        "海洋馆有特殊闭馆／提前闭馆日，先匹配营业日历，再确认这一天。原S.E.A.与新海洋馆不重复购票。",
+        "天际滑车与Skyride预留约1.5–2小时，排队或雷暴可能影响游玩；出现延误时缩短沙滩停留，保留心之音与时光之翼的候场缓冲。"
       ],
       "dining": [],
-      "mealStatus": "未新增餐厅；保留原稿用餐空档与自备便餐安排。"
+      "mealStatus": "午餐与晚餐在圣淘沙岛内按路线自选；怡丰城剪刀剪咖喱饭已排在Day 11返程晚餐。"
     },
     {
       "dayNumber": 17,
@@ -1735,7 +1963,7 @@
       "theme": "东海岸与加东如切",
       "region": "东海岸 · 加东",
       "kind": "hike",
-      "effort": "偏累",
+      "effort": "偏累，晚归",
       "distanceNote": "公园延伸超过13公里，实际徒步长度待定",
       "slots": [
         {
@@ -1788,23 +2016,54 @@
           "leadDays": 0,
           "lat": 1.3072648,
           "lng": 103.902335
+        },
+        {
+          "id": "d18-to-geylang",
+          "name": "从加东转往芽笼19巷",
+          "time": "17:30–18:15",
+          "period": "evening",
+          "review": "加东与如切散步后前往323 Geylang Road一带，预留公共交通、步行和找店缓冲。",
+          "mapRole": "event",
+          "placeIds": [],
+          "photo": null,
+          "rating": null,
+          "needsBooking": false,
+          "leadDays": 0
+        },
+        {
+          "id": "d18-eminent-dinner",
+          "name": "明辉田鸡粥 Eminent · 晚餐",
+          "time": "18:15–19:30",
+          "period": "evening",
+          "review": "到芽笼19巷一带的Eminent Frog Porridge & Seafood吃晚餐，可选田鸡配白粥等；这里是明辉，不是G7。出发前确认当天营业。",
+          "mapRole": "poi",
+          "placeIds": [
+            "eminent_frog_porridge"
+          ],
+          "photo": null,
+          "rating": null,
+          "needsBooking": false,
+          "leadDays": 0,
+          "lat": 1.3125334,
+          "lng": 103.8792939
         }
       ],
       "tips": [
-        "Area C、F部分海滩及Area D部分步道现有分段施工，按开放步道绕行；不承诺全程始终贴着海滩。若决定减量，可改Marine Cove—Raintree Cove—Cyclist Park—East Coast Lagoon一段，腾出更多时间慢逛加东。"
+        "Area C、F部分海滩及Area D部分步道现有分段施工，按开放步道绕行；不承诺全程始终贴着海滩。若决定减量，可改Marine Cove—Raintree Cove—Cyclist Park—East Coast Lagoon一段，腾出更多时间慢逛加东。",
+        "明辉的营业时间及周二是否休息有不同版本，出发前先确认。若上午徒步较累，可缩短加东慢逛，给转场和晚餐保留体力。"
       ],
       "dining": [],
-      "mealStatus": "未新增餐厅；保留原稿用餐空档与自备便餐安排。"
+      "mealStatus": "晚餐安排在明辉田鸡粥Eminent（323 Geylang Road，Lorong 19）；早餐及东海岸徒步午餐按原计划自备或自选。"
     },
     {
       "dayNumber": 19,
       "date": null,
       "weekday": "",
-      "theme": "南洋理工大学校园半日",
-      "region": "南洋理工大学·云南校区",
+      "theme": "南洋理工大学与诺维娜叻沙",
+      "region": "南洋理工大学 · 诺维娜",
       "kind": "city",
-      "effort": "半天，适中",
-      "distanceNote": "校园外观与公共区域自助散步，另留往返西部交通时间",
+      "effort": "适中",
+      "distanceNote": "校园外观与公共区域自助散步；下午返城休息，傍晚在诺维娜用餐",
       "slots": [
         {
           "id": "d19-s1",
@@ -1835,13 +2094,57 @@
           "rating": null,
           "needsBooking": false,
           "leadDays": 0
+        },
+        {
+          "id": "d19-return-and-rest",
+          "name": "返城并回酒店休息",
+          "time": "13:00–17:15",
+          "period": "noon",
+          "review": "保留从NTU云南校区返回市区、回酒店及下午休息的时间，不在返程后追加长距离游览。",
+          "mapRole": "event",
+          "placeIds": [],
+          "photo": null,
+          "rating": null,
+          "needsBooking": false,
+          "leadDays": 0
+        },
+        {
+          "id": "d19-to-united-square",
+          "name": "前往United Square",
+          "time": "17:15–18:00",
+          "period": "noon",
+          "review": "从酒店前往诺维娜附近的United Square，留出步行或公共交通与寻找#01-K1店铺的缓冲。",
+          "mapRole": "event",
+          "placeIds": [],
+          "photo": null,
+          "rating": null,
+          "needsBooking": false,
+          "leadDays": 0
+        },
+        {
+          "id": "d19-laksa-dinner",
+          "name": "328加东叻沙（United Square）· 晚餐",
+          "time": "18:00–19:00",
+          "period": "evening",
+          "review": "在United Square、101 Thomson Road #01-K1吃328叻沙晚餐；选择这家分店，按19:30前结束用餐留出缓冲。",
+          "mapRole": "poi",
+          "placeIds": [
+            "laksa328_united_square"
+          ],
+          "photo": null,
+          "rating": null,
+          "needsBooking": false,
+          "leadDays": 0,
+          "lat": 1.3171615,
+          "lng": 103.8436059
         }
       ],
       "tips": [
-        "南洋理工大学在西部，单列半天，避免塞进最长徒步日。校园建筑内是否可进入以现场开放范围为准，尊重上课、办公及拍摄限制。"
+        "南洋理工大学在西部，校园参观保留半天，下午返城休息后再去诺维娜早点吃晚餐。校园建筑内是否可进入以现场开放范围为准，尊重上课、办公及拍摄限制。",
+        "328安排的是United Square #01-K1分店。品牌与商场关门时间表述略有差异，计划18:00–19:00用餐，避免临近最后点单才到店。"
       ],
       "dining": [],
-      "mealStatus": "校内或返程安排午餐，具体餐厅尚未选择。"
+      "mealStatus": "午餐在校内或返程沿途自选；晚餐：United Square的328加东叻沙（101 Thomson Road，#01-K1）。"
     },
     {
       "dayNumber": 20,
@@ -2856,6 +3159,158 @@
       "address": "8 Purvis Street, Singapore 188587",
       "worldRank": 38,
       "rankYear": 2026
+    },
+    "ya_kun_vivocity": {
+      "name": "怡丰城亚坤 Ya Kun Kaya Toast",
+      "lat": 1.2643743,
+      "lng": 103.8220879,
+      "sourceUrl": "https://www.vivocity.com.sg/?p=2972&post_type=store",
+      "sourceType": "OpenStreetMap building reference",
+      "sourceName": "Ya Kun Kaya Toast (VivoCity)",
+      "coordinateNote": "VivoCity商场建筑范围参考点，由OpenStreetMap relation2353588轮廓包围盒中心计算；非B2-K28店铺门口。请按商场楼层导览寻找亚坤。",
+      "accuracy": "building_reference",
+      "checkedAt": "2026-12-14",
+      "kind": "restaurant",
+      "address": "1 Harbourfront Walk, #B2-K28, VivoCity, Singapore 098585",
+      "postalCode": "098585",
+      "unit": "#B2-K28",
+      "openingHours": "每日07:30–22:00，最后点单21:30",
+      "officialUrl": "https://app.yakun.com/find-us",
+      "coordinateSourceUrl": "https://www.openstreetmap.org/relation/2353588"
+    },
+    "chin_chin_eating_house": {
+      "name": "津津餐室 Chin Chin Eating House",
+      "lat": 1.296284,
+      "lng": 103.8555917,
+      "sourceUrl": "https://www.openstreetmap.org/node/4620811698",
+      "sourceType": "OpenStreetMap POI",
+      "sourceName": "Chin Chin Eating House",
+      "coordinateNote": "OpenStreetMap餐厅点位node4620811698；实际入口以19 Purvis Street门牌为准。",
+      "accuracy": "poi",
+      "checkedAt": "2026-12-14",
+      "kind": "restaurant",
+      "address": "19 Purvis Street, Singapore 188598",
+      "postalCode": "188598",
+      "infoUrl": "https://www.zaobao.com.sg/lifestyle/food/story20261122-9998398",
+      "openingNote": "近期到店报道列周一休息；各来源营业时段有差异，实际出游日期确定后复核。"
+    },
+    "scissors_cut_vivocity": {
+      "name": "美芝律剪刀剪咖喱饭（怡丰城）",
+      "lat": 1.2643743,
+      "lng": 103.8220879,
+      "sourceUrl": "https://www.vivocity.com.sg/?p=26014&post_type=store",
+      "sourceType": "OpenStreetMap building reference",
+      "sourceName": "The Original Beach Road Scissors Cut Curry Rice Since 1930 (VivoCity)",
+      "coordinateNote": "VivoCity商场建筑范围参考点，由OpenStreetMap relation2353588轮廓包围盒中心计算；非B2-23A店铺门口。请按商场导览寻找剪刀剪咖喱饭。",
+      "accuracy": "building_reference",
+      "checkedAt": "2026-12-14",
+      "kind": "restaurant",
+      "address": "1 HarbourFront Walk, #B2-23A, VivoCity, Singapore 098585",
+      "postalCode": "098585",
+      "unit": "#B2-23A",
+      "officialUrl": "https://www.vivocity.com.sg/?p=26014&post_type=store",
+      "coordinateSourceUrl": "https://www.openstreetmap.org/relation/2353588"
+    },
+    "custom_way_45098520": {
+      "name": "老巴刹 Lau Pa Sat",
+      "lat": 1.2806123,
+      "lng": 103.8504767,
+      "sourceUrl": "https://www.openstreetmap.org/way/45098520",
+      "sourceType": "OpenStreetMap building reference",
+      "sourceName": "Lau Pa Sat",
+      "coordinateNote": "沿用原添加记录的老巴刹建筑范围参考点；不是指定摊位或入口。",
+      "accuracy": "building_reference",
+      "checkedAt": "2026-12-14",
+      "kind": "restaurant",
+      "officialUrl": "https://www.laupasat.sg/",
+      "address": "18 Raffles Quay, Singapore 048582"
+    },
+    "custom_way_478355767": {
+      "name": "圣淘沙天际滑车 Skyline Luge",
+      "lat": 1.2550506,
+      "lng": 103.8173489,
+      "sourceUrl": "https://www.openstreetmap.org/way/478355767",
+      "sourceType": "OpenStreetMap attraction-range reference",
+      "sourceName": "Skyline Luge Sentosa",
+      "coordinateNote": "沿用原添加记录的滑车景区范围参考点，非精确的Siloso Beach入口；按官方指引选择Imbiah Lookout上端或Siloso Beach下端入口。",
+      "accuracy": "venue_reference",
+      "checkedAt": "2026-12-14",
+      "kind": "attraction",
+      "officialUrl": "https://sentosa.skylineluge.com/",
+      "reservationUrl": "https://sentosa.skylineluge.com/book-now-direct/",
+      "address": "45 Siloso Beach Walk, Singapore 099003"
+    },
+    "eminent_frog_porridge": {
+      "name": "明辉田鸡粥（Eminent Frog Porridge & Seafood）",
+      "lat": 1.3125334,
+      "lng": 103.8792939,
+      "sourceUrl": "https://www.openstreetmap.org/node/4339953793",
+      "coordinateSourceUrl": "https://www.openstreetmap.org/node/4339953793",
+      "sourceType": "OpenStreetMap POI",
+      "sourceName": "Eminent Frog Porridge & Seafood (Lor 19)",
+      "coordinateNote": "OSM 中名称为 Eminent Frog Porridge 的餐馆节点，WGS84；并非门口实测点。",
+      "accuracy": "poi_reference",
+      "checkedAt": "2026-12-14",
+      "kind": "restaurant",
+      "address": "323 Geylang Road (Lorong 19), Singapore 389359",
+      "postalCode": "389359",
+      "infoUrl": "https://guide.michelin.com/sg/en/article/dining-out/supper-series-2018-new-bib-gourmand-establishments-that-open-late",
+      "openingNote": "不同来源的营业时段及周二是否休息存在差异，实际日期确定后先向店家确认。"
+    },
+    "laksa328_united_square": {
+      "name": "328 Katong Laksa（United Square）",
+      "lat": 1.3171615,
+      "lng": 103.8436059,
+      "sourceUrl": "https://www.unitedsquare.com.sg/stores/328-katong-laksa/",
+      "coordinateSourceUrl": "https://www.openstreetmap.org/way/172529122",
+      "sourceType": "OpenStreetMap mall-building reference",
+      "sourceName": "328 Katong Laksa (United Square)",
+      "coordinateNote": "WGS84；取 United Square 商场建筑 OSM 几何外包矩形中心作参考位置，非 #01-K1 店铺门口精确点。",
+      "accuracy": "building_reference",
+      "checkedAt": "2026-12-14",
+      "kind": "restaurant",
+      "address": "United Square, 101 Thomson Road, #01-K1, Singapore 307591",
+      "postalCode": "307591",
+      "unit": "#01-K1",
+      "officialUrl": "https://www.328katonglaksa.sg/",
+      "openingHours": "品牌官网列每日09:00–19:30；商场列09:00–20:00，最后点单19:30。",
+      "openingNote": "官网与商场关门时间表述相差30分钟；行程按19:30前完成用餐安排，临行以店方为准。"
+    },
+    "ng_ah_sio_rangoon": {
+      "name": "黄亚细肉骨茶（仰光路店）",
+      "lat": 1.3176252,
+      "lng": 103.8528521,
+      "sourceUrl": "https://www.openstreetmap.org/node/8672339992",
+      "coordinateSourceUrl": "https://www.openstreetmap.org/node/8672339992",
+      "sourceType": "OpenStreetMap POI",
+      "sourceName": "NG AH SIO Bak Kut Teh (Rangoon Road)",
+      "coordinateNote": "OpenStreetMap餐厅点位node8672339992，节点门牌明确为208 Rangoon Road；实际入口按Hong Building门牌寻找，不与克拉码头或圣淘沙的同品牌分店混淆。",
+      "accuracy": "poi_reference",
+      "checkedAt": "2026-12-14",
+      "kind": "restaurant",
+      "address": "208 Rangoon Road, Hong Building, Singapore 218453",
+      "officialUrl": "https://www.ngahsio.com/en/contact-us",
+      "postalCode": "218453",
+      "openingHours": "每日09:00–21:00，最后点单20:30"
+    },
+    "keng_eng_kee_alexandra": {
+      "name": "琼荣记海鲜（Alexandra Village）",
+      "lat": 1.285903,
+      "lng": 103.8037672,
+      "sourceUrl": "https://www.openstreetmap.org/node/12606917902",
+      "coordinateSourceUrl": "https://www.openstreetmap.org/node/12606917902",
+      "sourceType": "OpenStreetMap POI",
+      "sourceName": "Keng Eng Kee Seafood @ Alexandra Village",
+      "coordinateNote": "OpenStreetMap琼荣记餐厅点位node12606917902，位于Alexandra Village；实际入口以Blk124 Bukit Merah Lane1、#01-136为准。",
+      "accuracy": "poi_reference",
+      "checkedAt": "2026-12-14",
+      "kind": "restaurant",
+      "address": "124 Bukit Merah Lane 1, #01-136, Singapore 150124",
+      "officialUrl": "https://www.kek.com.sg/",
+      "postalCode": "150124",
+      "openingHours": "午餐11:00–14:00（最后点单13:45）；晚餐17:00–22:00（最后点单21:45）",
+      "unit": "#01-136",
+      "reservationUrl": "https://reserve.oddle.me/en_SG/kengengkee?outletId=31"
     }
   },
   "dataSources": [
@@ -2872,6 +3327,11 @@
     {
       "name": "Natural Earth / geo-countries",
       "scope": "离线国家轮廓示意，非导航用途",
+      "realtime": false
+    },
+    {
+      "name": "餐厅品牌、商场及景区官方页面与近期到店报道",
+      "scope": "新增正式餐饮与滑车点位、分店及游览提醒（2026-12-14核对）",
       "realtime": false
     }
   ],
@@ -3027,6 +3487,78 @@
     {
       "name": "The Slide@T3",
       "url": "https://www.changiairport.com/en/experience/attractions-directory/the-slide-t3.html"
+    },
+    {
+      "name": "老巴刹",
+      "url": "https://www.laupasat.sg/"
+    },
+    {
+      "name": "老巴刹沙爹街",
+      "url": "https://www.laupasat.sg/sataystreet/"
+    },
+    {
+      "name": "亚坤官方分店",
+      "url": "https://app.yakun.com/find-us"
+    },
+    {
+      "name": "怡丰城亚坤官方目录",
+      "url": "https://www.vivocity.com.sg/?p=2972&post_type=store"
+    },
+    {
+      "name": "怡丰城剪刀剪咖喱饭官方目录",
+      "url": "https://www.vivocity.com.sg/?p=26014&post_type=store"
+    },
+    {
+      "name": "津津餐室近期到店报道",
+      "url": "https://www.zaobao.com.sg/lifestyle/food/story20261122-9998398"
+    },
+    {
+      "name": "天际滑车官方FAQ",
+      "url": "https://sentosa.skylineluge.com/visiting-us/faqs/"
+    },
+    {
+      "name": "天际滑车官方购票",
+      "url": "https://sentosa.skylineluge.com/book-now-direct/"
+    },
+    {
+      "name": "天际滑车票型说明",
+      "url": "https://sentosa.skylineluge.com/pricing-packages/"
+    },
+    {
+      "name": "天际滑车入口",
+      "url": "https://sentosa.skylineluge.com/visiting-us/getting-here/"
+    },
+    {
+      "name": "明辉田鸡粥餐馆介绍（米其林历史文章）",
+      "url": "https://guide.michelin.com/sg/en/article/dining-out/supper-series-2018-new-bib-gourmand-establishments-that-open-late"
+    },
+    {
+      "name": "明辉营业日参考目录（须复核）",
+      "url": "https://sg.openrice.com/en/singapore/r-eminent-frog-porridge-seafood-lor-19-geylang-cantonese-hong-kong-porridge-congee-r10811"
+    },
+    {
+      "name": "328加东叻沙品牌官网",
+      "url": "https://www.328katonglaksa.sg/"
+    },
+    {
+      "name": "328 United Square官方店铺页",
+      "url": "https://www.unitedsquare.com.sg/stores/328-katong-laksa/"
+    },
+    {
+      "name": "黄亚细官方分店页",
+      "url": "https://www.ngahsio.com/en/contact-us"
+    },
+    {
+      "name": "琼荣记官网",
+      "url": "https://www.kek.com.sg/"
+    },
+    {
+      "name": "琼荣记Alexandra Village官方订位",
+      "url": "https://reserve.oddle.me/en_SG/kengengkee?outletId=31"
+    },
+    {
+      "name": "琼荣记官方Reserve a Table入口",
+      "url": "https://kengengkee.oddle.me/en_SG/reservations"
     }
   ],
   "progress": {

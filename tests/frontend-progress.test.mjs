@@ -20,7 +20,7 @@ const response=data=>({ok:true,status:200,json:async()=>data});
 const deferred=()=>{let resolve,reject;const promise=new Promise((a,b)=>{resolve=a;reject=b});return {promise,resolve,reject}};
 function harness(){
  const trip=structuredClone(originalTrip),nodes=new Map(),calls=[],markers=[];
- const getNode=id=>{if(!nodes.has(id))nodes.set(id,{textContent:'',innerHTML:'',style:{},disabled:false,scrollTop:0,addEventListener(){},classList:{toggle(){}}});return nodes.get(id)};
+ const getNode=id=>{if(!nodes.has(id))nodes.set(id,{textContent:'',innerHTML:'',style:{},disabled:false,scrollTop:0,close(){},addEventListener(){},classList:{toggle(){}}});return nodes.get(id)};
  getNode('planning-notes').textContent=JSON.stringify(originalNotes);
  let reply=async()=>response({visited:[],revision:0});
  const sandbox={trip,hotel,console,URL,Intl,Set,Map,Date,AbortController,setTimeout,clearTimeout,setInterval(){},
@@ -28,13 +28,13 @@ function harness(){
   window:{SIGATRAVEL_CONFIG:{progressApiBase:'https://example.test'},addEventListener(){}},
   document:{visibilityState:'visible',addEventListener(){},querySelectorAll(){return []}},location:{href:'https://example.test/'},
   $:getNode,e:s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;'),
-  showToast(){},state:{day:1,category:'all',query:'',showRoute:false},colors:{city:'#1c5948',hike:'#356a33',wildlife:'#8b5b28',themepark:'#8f3477'},labels:{},
+  showToast(){},selectDay(number){sandbox.state.day=number},state:{day:1,category:'all',query:'',showRoute:false},colors:{city:'#1c5948',hike:'#356a33',wildlife:'#8b5b28',themepark:'#8f3477'},labels:{},
   map:{},pointLayer:{clearLayers(){markers.length=0}},routeLayer:{clearLayers(){}},markerIndex:new Map(),currentPoints:[],
   safeUrl:s=>s||'',buildMapAppLinks:()=>[],reminderBadgeHTML:()=>'',highlightSlot(){},fitMap(){},routeCoordinates:p=>p,
   L:{divIcon:x=>x,marker:(coords,options)=>{const marker={coords,options,popup:'',addTo(){markers.push(this);return this},bindPopup(popup){this.popup=popup;return this},bindTooltip(){return this},on(){return this}};return marker}}
  };
  vm.createContext(sandbox);
- vm.runInContext(shared+'\n'+renderers+'\n;this.api={progress,allPlaceIds,dayPlaceIds,dayProgress,refreshProgress,markVisited,visitButtonHTML,applyProgressSnapshot,confirmVisitChange,dynamicPlaces,slotsForDay,refreshSharedPlaces,renderNav,renderTimeline,renderMap,redrawProgress};',sandbox);
+ vm.runInContext(shared+'\n'+renderers+'\n;this.api={progress,allPlaceIds,dayPlaceIds,dayProgress,refreshProgress,markVisited,visitButtonHTML,applyProgressSnapshot,confirmVisitChange,dynamicPlaces,slotsForDay,refreshSharedPlaces,placeSearch,saveSelectedPlace,renderNav,renderTimeline,renderMap,redrawProgress};',sandbox);
  const api=sandbox.api;api.progress.apiBase='https://example.test';api.progress.ready=true;
  return {api,trip,nodes,getNode,calls,markers,sandbox,reply(fn){reply=fn}};
 }
@@ -144,6 +144,59 @@ await check('dynamic restaurant can be marked and canceled with day completion r
  await h.api.markVisited(extra.id);assert.equal(h.api.dayProgress(day).complete,true);assert.match(h.api.visitButtonHTML(extra.id),/>取消已看过<\/button>/);
  h.reply(async(_u,o)=>response(o.method==='DELETE'?{placeId:extra.id,visited:false,revision:2}:{visited:ids.map(placeId=>({placeId})),revision:2}));
  await h.api.markVisited(extra.id);assert.equal(h.api.dayProgress(day).complete,false);assert.equal(h.api.progress.visited.has(extra.id),false);assert.equal(JSON.stringify(day.slots),originalSlots);
+});
+await check('a shorter authoritative place snapshot removes deleted candidates from routes, summary and shared counts',async()=>{
+ const h=harness(),baseCount=h.api.allPlaceIds.size,baseId=h.api.dayPlaceIds(h.trip.days[0])[0];
+ const make=(id,name,dayNumber)=>({id,name,lat:1.296,lng:103.849,kind:'restaurant',dayNumber,afterPlaceId:null,addedAt:'2026-12-14T01:00:00Z'});
+ const gardens=make('custom_relation_10231144','Gardens duplicate',8),oldCafe=make('custom_node_6815349305','Old Ya Kun candidate',6),retained=make('custom_test_retained','Retained candidate',8);
+ h.reply(async()=>response({places:[gardens,oldCafe,retained]}));assert.equal(await h.api.refreshSharedPlaces(),true);
+ for(const id of [baseId,gardens.id,oldCafe.id,retained.id])h.api.progress.visited.set(id,{visitedAt:'unchanged'});
+ assert.equal(h.api.allPlaceIds.size,baseCount+3);assert.match(h.getNode('sharedPlacesSummary').innerHTML,/Gardens duplicate/);
+ h.reply(async()=>response({places:[retained]}));assert.equal(await h.api.refreshSharedPlaces(),true);
+ for(const removed of [gardens,oldCafe]){
+  assert.equal(h.api.dynamicPlaces.has(removed.id),false);assert.equal(h.api.allPlaceIds.has(removed.id),false);assert.equal(h.trip.places[removed.id],undefined);assert.equal(h.api.progress.visited.has(removed.id),false);
+  assert(!h.api.slotsForDay(h.trip.days[removed.dayNumber-1]).some(slot=>slot.placeIds.includes(removed.id)));
+  assert(!h.getNode('sharedPlacesSummary').innerHTML.includes(removed.name));
+ }
+ assert.equal(h.api.allPlaceIds.size,baseCount+1);assert.equal(h.api.progress.visited.get(baseId).visitedAt,'unchanged');
+ assert.equal(JSON.stringify(h.api.dynamicPlaces.get(retained.id)),JSON.stringify(retained));assert.equal(h.api.progress.visited.get(retained.id).visitedAt,'unchanged');
+ assert.equal(h.getNode('sharedProgressCount').textContent,'2 / '+(baseCount+1)+' 个地点');
+ h.reply(async()=>response({places:[]}));await h.api.refreshSharedPlaces();
+ assert.equal(h.getNode('sharedPlacesSummary').hidden,true);assert.equal(h.getNode('sharedPlacesSummary').innerHTML,'');assert.equal(h.api.allPlaceIds.size,baseCount);assert.equal(h.api.progress.visited.has(baseId),true);
+});
+await check('formalized place IDs ignore legacy candidate rows and retain formal cards, details and progress',async()=>{
+ const h=harness(),formal=[['custom_way_45098520',4],['custom_way_478355767',16]];
+ const before=new Map(formal.map(([id])=>{assert.ok(h.trip.places[id],'promoted ID is in the formal itinerary');return [id,JSON.stringify(h.trip.places[id])]}));
+ const routeSlots=new Map(formal.map(([,day])=>[day,JSON.stringify(h.trip.days[day-1].slots)]));
+ const candidates=formal.map(([id,dayNumber])=>({id,name:'legacy candidate must not overwrite formal place',lat:1.296,lng:103.849,kind:'attraction',dayNumber,afterPlaceId:null}));
+ for(const [id] of formal)h.api.progress.visited.set(id,{visitedAt:'preserved'});
+ h.reply(async()=>response({places:candidates}));assert.equal(await h.api.refreshSharedPlaces(),true);
+ assert.equal(h.api.dynamicPlaces.size,0);assert.equal(h.api.allPlaceIds.size,mappedPlaceIds.size);assert(!h.getNode('sharedPlacesSummary').innerHTML.includes('legacy candidate'));
+ for(const [id,day] of formal){
+  assert.equal(JSON.stringify(h.trip.places[id]),before.get(id));assert.equal(JSON.stringify(h.trip.days[day-1].slots),routeSlots.get(day));
+  const slots=h.api.slotsForDay(h.trip.days[day-1]);assert.equal(slots.filter(slot=>slot.placeIds.includes(id)).length,1);assert(!slots.find(slot=>slot.placeIds.includes(id)).dynamic);
+  assert.equal(h.api.progress.visited.get(id).visitedAt,'preserved');
+ }
+ assert(!h.getNode('sharedPlacesSummary').innerHTML.includes('legacy candidate'));
+});
+await check('a delayed places GET cannot erase a locally confirmed addition made while it was in flight',async()=>{
+ const h=harness(),wait=deferred(),extra={id:'custom_new_saved',name:'Newly saved cafe',lat:1.296,lng:103.849,kind:'restaurant',dayNumber:1,afterPlaceId:null};
+ h.reply(async(_url,options)=>options.method==='POST'?response({place:extra}):wait.promise);
+ const pendingRead=h.api.refreshSharedPlaces();
+ h.api.placeSearch.selected={id:'sr_new_saved',lat:extra.lat,lng:extra.lng};h.api.placeSearch.dayNumber=1;
+ await h.api.saveSelectedPlace();assert.equal(h.api.dynamicPlaces.has(extra.id),true);
+ wait.resolve(response({places:[]}));assert.equal(await pendingRead,false);
+ assert.equal(h.api.dynamicPlaces.has(extra.id),true);assert.equal(h.trip.places[extra.id].name,extra.name);assert.equal(h.api.allPlaceIds.size,mappedPlaceIds.size+1);
+ h.reply(async()=>response({places:[extra]}));assert.equal(await h.api.refreshSharedPlaces(),true);assert.equal(h.api.dynamicPlaces.size,1);
+});
+await check('invalid or ambiguous place snapshots cannot partially overwrite or remove confirmed candidates',async()=>{
+ const h=harness(),a={id:'custom_test_a',name:'Confirmed A',lat:1.296,lng:103.849,kind:'restaurant',dayNumber:1},b={...a,id:'custom_test_b',name:'Confirmed B'};
+ h.reply(async()=>response({places:[a,b]}));await h.api.refreshSharedPlaces();h.api.progress.visited.set(a.id,{visitedAt:'preserved'});
+ const before={a:JSON.stringify(h.trip.places[a.id]),b:JSON.stringify(h.trip.places[b.id]),summary:h.getNode('sharedPlacesSummary').innerHTML,count:h.api.allPlaceIds.size};
+ for(const places of [[{...a,name:'Unconfirmed change'},{...b,lat:99}],[{...a,name:'Unconfirmed change'},{...a,name:'Duplicate ID'}],null]){
+  h.reply(async()=>response({places}));assert.equal(await h.api.refreshSharedPlaces(),false);
+  assert.equal(JSON.stringify(h.trip.places[a.id]),before.a);assert.equal(JSON.stringify(h.trip.places[b.id]),before.b);assert.equal(h.api.dynamicPlaces.size,2);assert.equal(h.api.allPlaceIds.size,before.count);assert.equal(h.getNode('sharedPlacesSummary').innerHTML,before.summary);assert.equal(h.api.progress.visited.get(a.id).visitedAt,'preserved');assert.match(h.api.progress.placesError,/格式/);
+ }
 });
 await check('invalid cancellation confirmation leaves existing mark unchanged',async()=>{
  const h=harness(),pid=h.api.dayPlaceIds(h.trip.days[0])[0];h.api.progress.visited.set(pid,{});h.reply(async()=>response({placeId:pid,visited:true,revision:1}));

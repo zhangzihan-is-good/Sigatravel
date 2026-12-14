@@ -1,5 +1,5 @@
 {
-  "verifiedAt": "2026-12-11",
+  "verifiedAt": "2026-12-14",
   "booking": [
     {
       "id": "mandai_admission_dates",
@@ -256,6 +256,50 @@
         {
           "label": "T3滑梯官方兑换规则",
           "url": "https://www.changiairport.com/en/experience/attractions-directory/the-slide-t3.html"
+        }
+      ]
+    },
+    {
+      "id": "skyline_luge_ticket",
+      "title": "圣淘沙天际滑车与Skyride",
+      "placeIds": [
+        "custom_way_478355767"
+      ],
+      "tag": "建议提前选日期与时段购票",
+      "actionType": "ticket",
+      "note": "Day 16计划15:30–17:30游玩，先选适用该下午窗口的日期、票型与可售入场时段，再按确认信息入场。Smart Saver仅适用所选日期10:00–12:00，不适用于本计划的下午窗口；其他票型的改期和使用规则按购票页核对。当前仅安排时间，未实际购票。",
+      "sources": [
+        {
+          "label": "Luge官方购票",
+          "url": "https://sentosa.skylineluge.com/book-now-direct/"
+        },
+        {
+          "label": "官方票型与价格说明",
+          "url": "https://sentosa.skylineluge.com/pricing-packages/"
+        }
+      ]
+    },
+    {
+      "id": "keng_eng_kee_reservation",
+      "title": "琼荣记海鲜（Alexandra Village）订位",
+      "placeIds": [
+        "keng_eng_kee_alexandra"
+      ],
+      "tag": "建议提前订位",
+      "actionType": "reservation",
+      "note": "Day 14计划18:45–20:15在Alexandra Village店吃晚餐，建议实际日期确定后通过官方Reserve a Table入口选择该店、人数和时段。地址是124 Bukit Merah Lane 1、#01-136；不与Tampines或Punggol分店混淆。当前仅安排时间，尚未订位。",
+      "sources": [
+        {
+          "label": "琼荣记官网",
+          "url": "https://www.kek.com.sg/"
+        },
+        {
+          "label": "Alexandra Village官方订位",
+          "url": "https://reserve.oddle.me/en_SG/kengengkee?outletId=31"
+        },
+        {
+          "label": "官网Reserve a Table入口",
+          "url": "https://kengengkee.oddle.me/en_SG/reservations"
         }
       ]
     }
@@ -755,6 +799,165 @@
         {
           "label": "机场公共区转场",
           "url": "https://www.changiairport.com/en/at-changi/transport-and-directions/transferring-between-terminals-jewel.html"
+        }
+      ]
+    },
+    {
+      "id": "lau_pa_sat_stalls",
+      "title": "老巴刹 Lau Pa Sat",
+      "placeIds": [
+        "custom_way_45098520"
+      ],
+      "tag": "摊档营业各异",
+      "note": "本次排在Day 4午餐。大厅开放不代表所有摊位全天营业；若想专程体验沙爹街，官方目前列工作日19:00、周末15:00开始，需另行安排合适时段。",
+      "sources": [
+        {
+          "label": "老巴刹官方沙爹街信息",
+          "url": "https://www.laupasat.sg/sataystreet/"
+        }
+      ]
+    },
+    {
+      "id": "ya_kun_vivocity_branch",
+      "title": "怡丰城亚坤 Ya Kun Kaya Toast",
+      "placeIds": [
+        "ya_kun_vivocity"
+      ],
+      "tag": "B2-K28 · 早餐",
+      "note": "地点是1 Harbourfront Walk、VivoCity B2-K28，邮编098585。官网当前列每日07:30–22:00，最后点单21:30；不沿用旧攻略中的B2-26。地图使用商场范围参考点，进楼后按导览找店。",
+      "sources": [
+        {
+          "label": "亚坤官方分店页",
+          "url": "https://app.yakun.com/find-us"
+        },
+        {
+          "label": "VivoCity官方店铺目录",
+          "url": "https://www.vivocity.com.sg/?p=2972&post_type=store"
+        }
+      ]
+    },
+    {
+      "id": "chin_chin_visit",
+      "title": "津津餐室 Chin Chin Eating House",
+      "placeIds": [
+        "chin_chin_eating_house"
+      ],
+      "tag": "周一休息 · 营业复核",
+      "note": "地址为19 Purvis Street、188598。2026年11月的到店报道列周一休息；部分网页营业时段互有差异，实际日期确定后确认当日午、晚餐营业。计划17:30–18:30用餐后，接同一街区的Nutmeg & Clove。",
+      "sources": [
+        {
+          "label": "联合早报近期到店报道",
+          "url": "https://www.zaobao.com.sg/lifestyle/food/story20261122-9998398"
+        }
+      ]
+    },
+    {
+      "id": "scissors_cut_vivocity_branch",
+      "title": "美芝律剪刀剪咖喱饭（怡丰城）",
+      "placeIds": [
+        "scissors_cut_vivocity"
+      ],
+      "tag": "B2-23A · 确认分店",
+      "note": "安排的是VivoCity B2-23A、邮编098585的分店，接Day 11环球影城返程。商场官方目录已确认店号；截图和业务列表的10:00–22:00仅作参考，实际营业及最后点单出发前核对。地图为商场范围参考点，不是店铺门口。",
+      "sources": [
+        {
+          "label": "VivoCity官方店铺目录",
+          "url": "https://www.vivocity.com.sg/?p=26014&post_type=store"
+        }
+      ]
+    },
+    {
+      "id": "skyline_luge_visit",
+      "title": "圣淘沙天际滑车与Skyride",
+      "placeIds": [
+        "custom_way_478355767"
+      ],
+      "tag": "排队 · 天气 · 入口",
+      "note": "官方有Imbiah Lookout上端和Siloso Beach下端两个入口；45 Siloso Beach Walk为官方地址，地图为景区范围参考点。小雨通常可运营，雷暴可能暂停；一轮Luge与Skyride约15–20分钟，计划约两小时另含讲解与排队，不保证完成次数。出发前按官方规则核对参与条件与当天营业日历；若延误，缩短沙滩停留并保留夜间演出检票时间。",
+      "sources": [
+        {
+          "label": "Luge官方FAQ",
+          "url": "https://sentosa.skylineluge.com/visiting-us/faqs/"
+        },
+        {
+          "label": "官方入口与交通",
+          "url": "https://sentosa.skylineluge.com/visiting-us/getting-here/"
+        },
+        {
+          "label": "官方营业日历",
+          "url": "https://sentosa.skylineluge.com/visiting-us/opening-hours/"
+        }
+      ]
+    },
+    {
+      "id": "eminent_geylang_visit",
+      "title": "明辉田鸡粥 Eminent（Lorong 19）",
+      "placeIds": [
+        "eminent_frog_porridge"
+      ],
+      "tag": "确认身份与营业日",
+      "note": "本计划采用323 Geylang Road、芽笼19巷一带的Eminent Frog Porridge & Seafood，非G7。营业时段及周二是否休息在不同来源中不一致；米其林旧文时间属于历史资料，不能视为每日营业保证。实际日期确定后向店家确认，计划18:15–19:30晚餐。",
+      "sources": [
+        {
+          "label": "米其林餐馆身份与地址介绍（历史文章）",
+          "url": "https://guide.michelin.com/sg/en/article/dining-out/supper-series-2018-new-bib-gourmand-establishments-that-open-late"
+        },
+        {
+          "label": "餐饮目录营业日参考（须复核）",
+          "url": "https://sg.openrice.com/en/singapore/r-eminent-frog-porridge-seafood-lor-19-geylang-cantonese-hong-kong-porridge-congee-r10811"
+        }
+      ]
+    },
+    {
+      "id": "laksa328_united_square_visit",
+      "title": "328加东叻沙（United Square）",
+      "placeIds": [
+        "laksa328_united_square"
+      ],
+      "tag": "#01-K1 · 尽早用餐",
+      "note": "分店位于101 Thomson Road、United Square #01-K1，邮编307591。品牌官网列每日09:00–19:30；商场目录列09:00–20:00、最后点单19:30。计划18:00–19:00用餐，按较早时间留缓冲，实际以当天门店为准。地图为商场范围参考点，不是店铺门口。",
+      "sources": [
+        {
+          "label": "328品牌官网分店页",
+          "url": "https://www.328katonglaksa.sg/"
+        },
+        {
+          "label": "United Square官方店铺目录",
+          "url": "https://www.unitedsquare.com.sg/stores/328-katong-laksa/"
+        }
+      ]
+    },
+    {
+      "id": "ng_ah_sio_rangoon_visit",
+      "title": "黄亚细肉骨茶（仰光路店）",
+      "placeIds": [
+        "ng_ah_sio_rangoon"
+      ],
+      "tag": "208 Rangoon Road · 最后点单",
+      "note": "选择208 Rangoon Road、Hong Building的仰光路店，邮编218453。官网当前列每日09:00–21:00、最后点单20:30；18:45–19:45是计划用餐窗口，出发前再次核对当日营业。",
+      "sources": [
+        {
+          "label": "黄亚细官方分店与营业时间",
+          "url": "https://www.ngahsio.com/en/contact-us"
+        }
+      ]
+    },
+    {
+      "id": "keng_eng_kee_alexandra_visit",
+      "title": "琼荣记海鲜（Alexandra Village）",
+      "placeIds": [
+        "keng_eng_kee_alexandra"
+      ],
+      "tag": "午晚市分段 · 确认分店",
+      "note": "原店地址124 Bukit Merah Lane 1、#01-136、150124。官网午餐11:00–14:00，最后点单13:45；晚餐17:00–22:00，最后点单21:45。本计划排18:45晚餐，并建议提前订位，实际营业和桌位以店方确认信息为准。",
+      "sources": [
+        {
+          "label": "琼荣记官方分店与营业时间",
+          "url": "https://www.kek.com.sg/"
+        },
+        {
+          "label": "Alexandra Village官方订位",
+          "url": "https://reserve.oddle.me/en_SG/kengengkee?outletId=31"
         }
       ]
     }

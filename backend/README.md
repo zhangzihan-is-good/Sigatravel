@@ -1,6 +1,6 @@
 # Shared backend
 
-Cloudflare Worker ES module + D1. The production deployment uses ChatGPT Sites to provision the D1 binding and apply the seven ordered schema migrations.
+Cloudflare Worker ES module + D1. The production deployment uses ChatGPT Sites to provision the D1 binding and apply the eight ordered schema migrations.
 
 Production API base is configured in the repository root `config.js`. It is public and contains no credentials. GitHub Pages serves the frontend, while this backend persists shared records.
 
@@ -43,3 +43,7 @@ Decompress `data/catalog.json.gz` to JSON, update it from appropriately bounded 
 ## Shared progress synchronization
 
 Visit mutations and their revision updates commit in a single transaction. The frontend treats progress reads as full snapshots, ignores stale revisions, and refreshes all day completion states after a change. A day is blue only while all its mapped places are marked; cancelling any of them removes the blue state. Saved custom restaurants and attractions both count toward that day’s shared completion.
+
+## Curated shared places
+
+Migration `0007_curated_places.sql` removes the requested Gardens by the Bay and old Ya Kun candidates, and promotes Lau Pa Sat and Skyline Luge under their original place IDs. Their visit timestamps remain intact. Other saved places and visits are preserved. The Worker now also serves the independent web interface; shared writes still use the same D1 database.
