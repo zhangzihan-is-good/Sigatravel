@@ -15,7 +15,7 @@ assert.equal(typeof app,'string','the inline itinerary application is present');
 new vm.Script(app,{filename:'Sigatravel/index.html'});
 const shared=app.slice(app.indexOf('const dynamicPlaces='),app.indexOf('function safeUrl('));
 const fn=name=>{const a=app.indexOf('function '+name+'(');assert.ok(a>=0,name);const b=app.indexOf('\nfunction ',a+1);return app.slice(a,b<0?app.length:b)};
-const renderers=['visibleDays','pointsForDay','renderNav','renderTimeline','hotelTransferForDay','hotelMinutes','hotelDirections','hotelTransferSummaryHTML','hotelTransferCardHTML','planningNotesForDay','dayPlanningNoteHTML','notesHTML','renderMap'].map(fn).join('\n');
+const renderers=['scheduledMeal','mealsForDay','visibleDays','pointsForDay','renderNav','renderTimeline','hotelTransferForDay','hotelMinutes','hotelDirections','hotelTransferSummaryHTML','hotelTransferCardHTML','planningNotesForDay','dayPlanningNoteHTML','notesHTML','renderMap'].map(fn).join('\n');
 const response=data=>({ok:true,status:200,json:async()=>data});
 const deferred=()=>{let resolve,reject;const promise=new Promise((a,b)=>{resolve=a;reject=b});return {promise,resolve,reject}};
 function harness(){
@@ -34,7 +34,7 @@ function harness(){
   L:{divIcon:x=>x,marker:(coords,options)=>{const marker={coords,options,popup:'',addTo(){markers.push(this);return this},bindPopup(popup){this.popup=popup;return this},bindTooltip(){return this},on(){return this}};return marker}}
  };
  vm.createContext(sandbox);
- vm.runInContext(shared+'\n'+renderers+'\n;this.api={progress,allPlaceIds,dayPlaceIds,dayProgress,refreshProgress,markVisited,visitButtonHTML,applyProgressSnapshot,confirmVisitChange,dynamicPlaces,slotsForDay,refreshSharedPlaces,placeSearch,saveSelectedPlace,renderNav,renderTimeline,renderMap,redrawProgress};',sandbox);
+ vm.runInContext(shared+'\n'+renderers+'\n;this.api={progress,allPlaceIds,dayPlaceIds,dayProgress,refreshProgress,markVisited,visitButtonHTML,applyProgressSnapshot,confirmVisitChange,dynamicPlaces,slotsForDay,refreshSharedPlaces,placeSearch,saveSelectedPlace,renderNav,renderTimeline,renderMap,redrawProgress,scheduledMeal,mealsForDay};',sandbox);
  const api=sandbox.api;api.progress.apiBase='https://example.test';api.progress.ready=true;
  return {api,trip,nodes,getNode,calls,markers,sandbox,reply(fn){reply=fn}};
 }
@@ -47,6 +47,32 @@ await check('undated consecutive days preserve the original attractions and keep
  for(const id of originalPlaceIds)assert.ok(h.api.allPlaceIds.has(id),'original attraction '+id+' stays in the route');
  assert.ok(h.trip.days.at(-1).slots.some(slot=>slot.placeIds.includes('jewel')));
  assert.ok(html.includes('可点“标记已看过”或“取消已看过”，更改会公开同步'));
+});
+await check('meal badges show scheduled meals in breakfast-lunch-dinner order and remain accessible',()=>{
+ const h=harness(),day=h.trip.days[0];
+ day.slots=[{name:'咖喱饭 · 晚餐',time:'18:00–19:00',meal:'dinner',placeIds:[]},{name:'亚坤 · 早餐',time:'08:00–09:00',meal:'breakfast',placeIds:[]},{name:'园区用餐、休息与转场',time:'13:00–14:00',placeIds:[]}];
+ h.api.renderNav();const button=h.getNode('dayNav').innerHTML.match(/<button[^>]*data-day="1"[\s\S]*?<\/button>/)[0];
+ assert.match(button,/class="day-meals" aria-hidden="true"><span>早<\/span><span>午<\/span><span>晚<\/span>/);
+ assert.match(button,/aria-label="[^"]*已安排早餐、午餐、晚餐/);assert.match(button,/title="[^"]*已安排早餐、午餐、晚餐/);
+ assert.match(button,/class="day-category"/);assert.match(button,/class="day-effort /);
+ assert.equal(h.api.scheduledMeal({name:'自备便餐、补水与遮阴休息',time:'12:00–13:00'}),'lunch');
+ assert.equal(h.api.scheduledMeal({name:'留出用餐、室内休息及转场',time:'12:00–15:30'}),'lunch');
+ assert.equal(h.api.scheduledMeal({name:'晚餐、休息与转场',time:'17:00–18:30'}),'dinner');
+});
+await check('desserts, bars, untimed candidates and dining suggestions do not invent meal badges',()=>{
+ const h=harness(),day=h.trip.days[0];
+ day.slots=[{name:'一家人甜品',time:'14:00–15:00',meal:'afternoon-tea',placeIds:[]},{name:'酒吧之夜',time:'19:00–20:30',placeIds:[]},{name:'午餐后转往小印度',time:'12:15–13:00',placeIds:[]}];
+ day.dining=['推荐亚坤早餐','附近午餐','晚餐可选'];day.tips=['早餐、午餐、晚餐自行选择'];
+ h.api.renderNav();let button=h.getNode('dayNav').innerHTML.match(/<button[^>]*data-day="1"[\s\S]*?<\/button>/)[0];assert.doesNotMatch(button,/day-meals|已安排早餐|已安排午餐|已安排晚餐/);
+ for(const slot of [{name:'甜品',time:'13:00–14:00'},{name:'Bar',time:'18:00–19:00'},{name:'候选餐厅',time:'时间待安排',dynamic:true},{name:'午餐',time:'时间待安排'},{name:'晚餐后回酒店',time:'20:00–21:00'},{name:'早午餐备选',time:'09:00–10:00',meal:'afternoon-tea'}])assert.equal(h.api.scheduledMeal(slot),null);
+ day.slots.push({name:'明确午餐',time:'12:00–13:00',meal:'lunch',placeIds:[]});h.api.redrawProgress();button=h.getNode('dayNav').innerHTML.match(/<button[^>]*data-day="1"[\s\S]*?<\/button>/)[0];assert.match(button,/<span class="day-meals"[^>]*><span>午<\/span><\/span>/);
+});
+await check('candidate snapshots keep meal badges tied to timed formal slots through rerenders',async()=>{
+ const h=harness(),day=h.trip.days[0];day.slots=[{name:'早餐',time:'08:00–09:00',meal:'breakfast',placeIds:[]}];
+ const extra={id:'meal-candidate',name:'晚餐候选',lat:1.296,lng:103.849,kind:'restaurant',dayNumber:1,afterPlaceId:null};
+ h.reply(async()=>response({places:[extra]}));await h.api.refreshSharedPlaces();
+ let button=h.getNode('dayNav').innerHTML.match(/<button[^>]*data-day="1"[\s\S]*?<\/button>/)[0];assert.match(button,/<span class="day-meals"[^>]*><span>早<\/span><\/span>/);assert.doesNotMatch(button,/已安排早餐、晚餐/);
+ h.reply(async()=>response({places:[]}));await h.api.refreshSharedPlaces();button=h.getNode('dayNav').innerHTML.match(/<button[^>]*data-day="1"[\s\S]*?<\/button>/)[0];assert.match(button,/<span class="day-meals"[^>]*><span>早<\/span><\/span>/);assert.doesNotMatch(button,/已安排早餐、晚餐/);
 });
 await check('visited button is enabled, reversible and announces its state',()=>{
  const h=harness(),pid=h.api.dayPlaceIds(h.trip.days[0])[0];

@@ -960,6 +960,59 @@
           "url": "https://reserve.oddle.me/en_SG/kengengkee?outletId=31"
         }
       ]
+    },
+    {
+      "id": "nasi_lemak_taliwang_smu_visit",
+      "title": "SMU Ayam Taliwang椰浆饭",
+      "placeIds": [
+        "nasi_lemak_taliwang_smu"
+      ],
+      "tag": "SMU分店 · 午市找店与排队",
+      "note": "本计划安排Day 1午餐，选择90 Stamford Road、SMU School of Economics的#01-73分店，邮编178903。堂食营业时间尚未从品牌官网独立确认，具体日期确定后核对门店公告；点餐配送时段不能直接当作堂食营业保证，午市请预留排队时间。",
+      "sources": [
+        {
+          "label": "Ayam Taliwang品牌官网",
+          "url": "https://nasilemakayamtaliwang.com/"
+        },
+        {
+          "label": "SMU分店商户点餐页与地址",
+          "url": "https://www.foodpanda.sg/restaurant/qpc1/nasi-lemak-ayam-taliwang-express-smu"
+        }
+      ]
+    },
+    {
+      "id": "yat_ka_yan_fortune_visit",
+      "title": "一家人甜品（Fortune Centre）",
+      "placeIds": [
+        "yat_ka_yan_fortune"
+      ],
+      "tag": "周二休息 · 二楼#02-08",
+      "note": "选择190 Middle Road、Fortune Centre二楼#02-08，邮编188979；商户列周二休息。当前排Day 1的13:45–14:15下午加餐，日期确定后若遇周二应调整到非周二城市日。商户自取窗口不等同于堂食营业时间，出发前再次核对，排队较长时缩短停留并保留后续转场。",
+      "sources": [
+        {
+          "label": "一家人商户页面、地址及休息日",
+          "url": "https://take.app/yatkayan"
+        },
+        {
+          "label": "一家人官方社交公告",
+          "url": "https://www.instagram.com/yatkayan/"
+        }
+      ]
+    },
+    {
+      "id": "tan_ser_seng_geylang_visit",
+      "title": "陈生成山瑞补品（芽笼）",
+      "placeIds": [
+        "tan_ser_seng_geylang"
+      ],
+      "tag": "现场排队 · 20:00最后点单",
+      "note": "选择29 Lorong Bachok的芽笼店，邮编387791。官网目前列每日11:00–20:30、最后点单20:00，春节休息；堂食不接受订位，按先到先得入座。本计划排Day 9的18:15–19:15晚餐，返城交通较慢时可顺延，但要核对最后点单及节假日公告。",
+      "sources": [
+        {
+          "label": "陈生成官方分店、营业时间与堂食说明",
+          "url": "https://tanserseng.sg/"
+        }
+      ]
     }
   ]
 }

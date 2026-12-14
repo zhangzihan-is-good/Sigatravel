@@ -146,9 +146,84 @@
           "lng": 103.8484117
         },
         {
+          "id": "d1-to-smu",
+          "name": "步行前往SMU椰浆饭分店",
+          "time": "12:30–12:45",
+          "period": "noon",
+          "review": "国家博物馆后步行前往90 Stamford Road的SMU经济学院#01-73；预留找店与排队缓冲，步行时长为规划估计。",
+          "mapRole": "event",
+          "placeIds": [],
+          "photo": null,
+          "rating": null,
+          "needsBooking": false,
+          "leadDays": 0
+        },
+        {
+          "id": "d1-taliwang-lunch",
+          "name": "SMU Ayam Taliwang 椰浆饭 · 午餐",
+          "time": "12:45–13:30",
+          "period": "noon",
+          "review": "在SMU分店吃椰浆饭午餐；按口味选择鸡肉及配菜，辣度和供应以当天菜单为准。具体堂食营业时间出发前复核。",
+          "mapRole": "poi",
+          "placeIds": [
+            "nasi_lemak_taliwang_smu"
+          ],
+          "photo": null,
+          "rating": null,
+          "needsBooking": false,
+          "leadDays": 0,
+          "lat": 1.29796,
+          "lng": 103.8490793,
+          "meal": "lunch"
+        },
+        {
+          "id": "d1-to-fortune",
+          "name": "步行前往Fortune Centre",
+          "time": "13:30–13:45",
+          "period": "noon",
+          "review": "从SMU午餐点前往190 Middle Road的Fortune Centre二楼，预留步行、过街与找店时间。",
+          "mapRole": "event",
+          "placeIds": [],
+          "photo": null,
+          "rating": null,
+          "needsBooking": false,
+          "leadDays": 0
+        },
+        {
+          "id": "d1-yat-dessert",
+          "name": "一家人甜品（Fortune Centre）· 下午加餐",
+          "time": "13:45–14:15",
+          "period": "noon",
+          "review": "在Fortune Centre二楼#02-08吃甜品；午餐后可选小份或分享一份，作为下午加餐。周二休息；若排队较长，可缩短甜品停留以保留后续步行和赞美广场时间。",
+          "mapRole": "poi",
+          "placeIds": [
+            "yat_ka_yan_fortune"
+          ],
+          "photo": null,
+          "rating": null,
+          "needsBooking": false,
+          "leadDays": 0,
+          "lat": 1.3005271,
+          "lng": 103.8519857,
+          "meal": "afternoon-tea"
+        },
+        {
+          "id": "d1-to-chijmes",
+          "name": "步行前往赞美广场",
+          "time": "14:15–14:30",
+          "period": "noon",
+          "review": "甜品后步行返回赞美广场一带，预留过街时间；随后继续旧禧街警察局与克拉码头。",
+          "mapRole": "event",
+          "placeIds": [],
+          "photo": null,
+          "rating": null,
+          "needsBooking": false,
+          "leadDays": 0
+        },
+        {
           "id": "d1-s4",
           "name": "赞美广场CHIJMES",
-          "time": "14:00–15:00",
+          "time": "14:30–15:15",
           "period": "noon",
           "review": "赞美广场CHIJMES，建筑外观与庭院。",
           "mapRole": "poi",
@@ -228,10 +303,11 @@
         }
       ],
       "tips": [
-        "Jigger & Pony安排在克拉码头之后；翌日10:00才开始，晚上不必为赶早徒步压缩休息。具体日期确定后通过官方入口订位，当前尚未预订。"
+        "Jigger & Pony安排在克拉码头之后；翌日10:00才开始，晚上不必为赶早徒步压缩休息。具体日期确定后通过官方入口订位，当前尚未预订。",
+        "午餐选90 Stamford Road #01-73的SMU Ayam Taliwang分店，随后到Fortune Centre二楼#02-08吃一家人甜品。甜品是下午加餐，不替代正餐；周二休息，确定日期后若Day 1为周二，应把甜品移到有空档的非周二城市日，并复核门店当日公告。各段步行时间为规划预留，排队较长时优先保证后续转场。"
       ],
       "dining": [],
-      "mealStatus": "未新增餐厅；保留原稿用餐空档与自备便餐安排。"
+      "mealStatus": "午餐已安排SMU Ayam Taliwang椰浆饭；一家人甜品为下午加餐；晚餐保留原18:00–19:00用餐及前往Jigger & Pony的空档，餐厅自选。"
     },
     {
       "dayNumber": 2,
@@ -1039,7 +1115,7 @@
       "theme": "雨林探险园",
       "region": "万礼东西区",
       "kind": "wildlife",
-      "effort": "适中",
+      "effort": "适中，晚间安排",
       "distanceNote": "",
       "slots": [
         {
@@ -1088,13 +1164,72 @@
           "leadDays": 7,
           "lat": 1.4093902,
           "lng": 103.7817387
+        },
+        {
+          "id": "d9-return-hotel",
+          "name": "从万礼返城回酒店",
+          "time": "15:30–16:30",
+          "period": "noon",
+          "review": "结束雨林探险园后返回Days Inn Novena酒店一带；此处为规划交通预留，并非实时导航。若公共交通耗时较长，相应顺延休息与晚餐。",
+          "mapRole": "event",
+          "placeIds": [],
+          "photo": null,
+          "rating": null,
+          "needsBooking": false,
+          "leadDays": 0
+        },
+        {
+          "id": "d9-hotel-rest",
+          "name": "回酒店休息与降温",
+          "time": "16:30–17:30",
+          "period": "noon",
+          "review": "预留一小时室内休息、补水与整理，恢复体力后再出发去芽笼吃晚餐。",
+          "mapRole": "event",
+          "placeIds": [],
+          "photo": null,
+          "rating": null,
+          "needsBooking": false,
+          "leadDays": 0
+        },
+        {
+          "id": "d9-to-tan-ser-seng",
+          "name": "前往芽笼陈生成",
+          "time": "17:30–18:15",
+          "period": "evening",
+          "review": "从诺维娜酒店一带前往29 Lorong Bachok，预留公共交通、步行与找店缓冲；时长为规划估计。",
+          "mapRole": "event",
+          "placeIds": [],
+          "photo": null,
+          "rating": null,
+          "needsBooking": false,
+          "leadDays": 0
+        },
+        {
+          "id": "d9-tan-ser-seng-dinner",
+          "name": "陈生成山瑞补品（芽笼）· 晚餐",
+          "time": "18:15–19:15",
+          "period": "evening",
+          "review": "选择29 Lorong Bachok的芽笼店，按口味点汤品及配餐。店方目前列最后点单20:00；堂食不接受订位，需现场排队。",
+          "mapRole": "poi",
+          "placeIds": [
+            "tan_ser_seng_geylang"
+          ],
+          "photo": null,
+          "rating": null,
+          "needsBooking": false,
+          "leadDays": 0,
+          "lat": 1.3140899,
+          "lng": 103.8799322,
+          "meal": "dinner"
         }
       ],
       "tips": [
-        "截图中的Rainforest Wild ASIA现对应WEST，官网现为东西两区。Adventure+活动可按体力选择，未默认安排所有高空项目或额外付费体验；下午不再叠飞禽公园。"
+        "截图中的Rainforest Wild ASIA现对应WEST，官网现为东西两区。Adventure+活动可按体力选择，未默认安排所有高空项目或额外付费体验；下午不再叠飞禽公园。",
+        "陈生成安排在返城休息后，选择29 Lorong Bachok的芽笼店。官网列每日11:00–20:30、最后点单20:00，春节休息；堂食不接受订位，请给现场排队留余地。交通预留不是实时车程，若返城较慢可顺延晚餐，并先核对最后点单时间。"
       ],
       "dining": [],
-      "mealStatus": "未新增餐厅；保留原稿用餐空档与自备便餐安排。"
+      "mealStatus": "午餐保留园区跨区用餐空档；晚餐安排陈生成山瑞补品芽笼店（29 Lorong Bachok），与Day 18明辉田鸡粥分开两天享用。",
+      "effortNote": "雨林游览仍在15:30收尾，返城后留出酒店休息，再去芽笼吃晚餐；增加一次晚间转场，未叠加新的长距离徒步。"
     },
     {
       "dayNumber": 10,
@@ -3311,6 +3446,70 @@
       "openingHours": "午餐11:00–14:00（最后点单13:45）；晚餐17:00–22:00（最后点单21:45）",
       "unit": "#01-136",
       "reservationUrl": "https://reserve.oddle.me/en_SG/kengengkee?outletId=31"
+    },
+    "nasi_lemak_taliwang_smu": {
+      "name": "Nasi Lemak Ayam Taliwang（SMU）",
+      "lat": 1.29796,
+      "lng": 103.8490793,
+      "sourceUrl": "https://www.openstreetmap.org/node/9887532400",
+      "coordinateSourceUrl": "https://api.openstreetmap.org/api/0.6/node/9887532400.json",
+      "sourceType": "OpenStreetMap POI",
+      "sourceName": "Nasi Lemak Ayam Taliwang - Singapore Management University",
+      "coordinateNote": "OpenStreetMap餐饮点位node9887532400，位于SMU Stamford校区；分店门牌另据商户点餐页核对。参考点不是实测店门。",
+      "accuracy": "poi_reference",
+      "checkedAt": "2026-12-14",
+      "kind": "restaurant",
+      "address": "90 Stamford Road, #01-73 SMU School of Economics, Singapore 178903",
+      "postalCode": "178903",
+      "officialUrl": "https://nasilemakayamtaliwang.com/",
+      "openingNote": "SMU分店的堂食营业时段尚未获得品牌官网独立确认；已安排午餐，日期确定后核对当天门店公告。",
+      "merchantUrl": "https://www.foodpanda.sg/restaurant/qpc1/nasi-lemak-ayam-taliwang-express-smu"
+    },
+    "yat_ka_yan_fortune": {
+      "name": "一家人甜品（Fortune Centre）",
+      "lat": 1.3005271,
+      "lng": 103.8519857,
+      "sourceUrl": "https://www.openstreetmap.org/node/11335540713",
+      "coordinateSourceUrl": "https://api.openstreetmap.org/api/0.6/node/11335540713.json",
+      "sourceType": "OpenStreetMap POI",
+      "sourceName": "Yat Ka Yan Dessert (Fortune Centre)",
+      "coordinateNote": "OpenStreetMap餐厅点位node11335540713，地址标签为190 Middle Road、#02-08/09、188979；展示商户列出的Fortune Centre二楼#02-08，实际入口按商场指示寻找。",
+      "accuracy": "poi_reference",
+      "checkedAt": "2026-12-14",
+      "kind": "restaurant",
+      "address": "190 Middle Road, #02-08 Fortune Centre, Singapore 188979",
+      "postalCode": "188979",
+      "officialUrl": "https://take.app/yatkayan",
+      "names": [
+        "Yat Ka Yan",
+        "一家人",
+        "一家人甜品",
+        "Yat Ka Yan Dessert"
+      ],
+      "openingNote": "周二休息。商户自取窗口不等同于堂食营业时间；本计划13:45到店，日期确定后再次确认堂食营业。"
+    },
+    "tan_ser_seng_geylang": {
+      "name": "陈生成山瑞补品（芽笼）",
+      "lat": 1.3140899,
+      "lng": 103.8799322,
+      "sourceUrl": "https://www.openstreetmap.org/node/7049680596",
+      "coordinateSourceUrl": "https://api.openstreetmap.org/api/0.6/node/7049680596.json",
+      "sourceType": "OpenStreetMap POI",
+      "sourceName": "Tan Ser Seng Herbal Soup Restaurant",
+      "coordinateNote": "OpenStreetMap餐厅点位node7049680596，节点门牌明确为29 Lorong Bachok、邮编387791。",
+      "accuracy": "poi_reference",
+      "checkedAt": "2026-12-14",
+      "kind": "restaurant",
+      "address": "29 Lorong Bachok, Singapore 387791",
+      "postalCode": "387791",
+      "officialUrl": "https://tanserseng.sg/",
+      "names": [
+        "Tan Ser Seng Herbal Soup",
+        "陈生成山瑞补品",
+        "陳生成山瑞补品"
+      ],
+      "openingHours": "每日11:00–20:30，最后点单20:00；春节休息",
+      "openingNote": "选择芽笼29 Lorong Bachok分店。官网说明堂食不接受订位，现场按先到先得入座；出发前核对节假日公告。"
     }
   },
   "dataSources": [
@@ -3559,6 +3758,26 @@
     {
       "name": "琼荣记官方Reserve a Table入口",
       "url": "https://kengengkee.oddle.me/en_SG/reservations"
+    },
+    {
+      "name": "Ayam Taliwang品牌官网",
+      "url": "https://nasilemakayamtaliwang.com/"
+    },
+    {
+      "name": "SMU Ayam Taliwang分店商户点餐页",
+      "url": "https://www.foodpanda.sg/restaurant/qpc1/nasi-lemak-ayam-taliwang-express-smu"
+    },
+    {
+      "name": "一家人Fortune Centre商户页面",
+      "url": "https://take.app/yatkayan"
+    },
+    {
+      "name": "一家人官方社交公告",
+      "url": "https://www.instagram.com/yatkayan/"
+    },
+    {
+      "name": "陈生成官方分店与堂食说明",
+      "url": "https://tanserseng.sg/"
     }
   ],
   "progress": {
