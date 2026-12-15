@@ -6,7 +6,7 @@
   "lng": 103.8427199,
   "sourceUrl": "https://www.wyndhamhotels.com/days-inn/singapore-singapore/days-inn-singapore-novena",
   "coordinateSourceUrl": "https://www.openstreetmap.org/node/4302906610",
-  "verifiedAt": "2026-12-14",
+  "verifiedAt": "2026-12-16",
   "distanceMethod": "straight_line",
   "timeEstimateNote": "交通时间为人工规划估计，未查询实时导航。公共交通含步行、候车与接驳缓冲；出租车按一般交通状况估计，早晚高峰可能超出范围。距离为酒店到首站地图参考点的直线距离，并非道路里程；出发前请按实际入口和当天导航复核。",
   "transfers": [
@@ -26,17 +26,17 @@
     },
     {
       "dayNumber": 2,
-      "startPlaceId": "st_andrews",
-      "distanceKm": 4.0,
+      "startPlaceId": "marina_south_pier",
+      "distanceKm": 6.6,
       "transitMinutes": [
-        30,
-        50
+        45,
+        65
       ],
       "taxiMinutes": [
-        15,
-        25
+        20,
+        35
       ],
-      "note": ""
+      "note": "首站到31 Marina Coastal Drive的码头建筑参考点，非地铁站点；公共交通含出站步行。时间为人工规划估计，非实时导航。"
     },
     {
       "dayNumber": 3,
@@ -54,8 +54,8 @@
     },
     {
       "dayNumber": 4,
-      "startPlaceId": "chinatown",
-      "distanceKm": 5.2,
+      "startPlaceId": "tai_wah_hong_lim",
+      "distanceKm": 4.6,
       "transitMinutes": [
         30,
         50
@@ -64,7 +64,7 @@
         15,
         25
       ],
-      "note": ""
+      "note": "首站改为芳林熟食中心二楼#02-16；需预留找摊位和排队时间，按07:30早餐计划较早离开酒店。时间为人工规划估计，非实时导航。"
     },
     {
       "dayNumber": 5,

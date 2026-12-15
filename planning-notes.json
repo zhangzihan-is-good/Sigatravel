@@ -1,5 +1,5 @@
 {
-  "verifiedAt": "2026-12-14",
+  "verifiedAt": "2026-12-16",
   "booking": [
     {
       "id": "mandai_admission_dates",
@@ -302,6 +302,30 @@
           "url": "https://kengengkee.oddle.me/en_SG/reservations"
         }
       ]
+    },
+    {
+      "id": "tanjong_beach_club_reservation",
+      "title": "Tanjong Beach Club普通餐饮订位",
+      "placeIds": [
+        "tanjong_beach_club"
+      ],
+      "tag": "建议提前订位",
+      "note": "Day 10计划16:30–18:00到Tanjong Beach Club吃晚餐，日期确定后通过官方入口选择普通餐饮或Coastal Table、人数和时段；官方预订系统当前开放30天内的日期。普通餐饮区域目前列无最低消费，其他席位有不同规则，以确认页为准。当前尚未订位或付款。",
+      "sources": [
+        {
+          "label": "官方订位入口",
+          "url": "https://www.sevenrooms.com/explore/tanjongbeachclub/reservations/create/search"
+        },
+        {
+          "label": "官方席位说明",
+          "url": "https://www.tanjongbeachclub.com/reservations-2026"
+        },
+        {
+          "label": "官方订位与取消政策",
+          "url": "https://www.tanjongbeachclub.com/venue-policy"
+        }
+      ],
+      "actionType": "reservation"
     }
   ],
   "cautions": [
@@ -1011,6 +1035,101 @@
         {
           "label": "陈生成官方分店、营业时间与堂食说明",
           "url": "https://tanserseng.sg/"
+        }
+      ]
+    },
+    {
+      "id": "marina_south_pier_visit",
+      "title": "滨海南码头",
+      "placeIds": [
+        "marina_south_pier"
+      ],
+      "tag": "公共通行区域 · NS28出口B",
+      "note": "Day 2安排08:30–09:15在31 Marina Coastal Drive的码头看海。按NS28滨海南码头站出口B指示前往，公共通行范围以现场指示为准；这次码头停留不含离岛渡轮，二楼海事展览馆有独立开放日历。09:15后预留45分钟乘地铁与步行前往市政区。",
+      "sources": [
+        {
+          "label": "MPA码头设施说明",
+          "url": "https://www.mpa.gov.sg/port-marine-ops/operations/port-infrastructure/landing-points"
+        },
+        {
+          "label": "MPA地址与到达方式",
+          "url": "https://www.mpa.gov.sg/events-careers/public-outreach/singapore-maritime-gallery"
+        }
+      ]
+    },
+    {
+      "id": "song_fa_new_bridge_visit",
+      "title": "松发肉骨茶（新桥路店）",
+      "placeIds": [
+        "song_fa_new_bridge"
+      ],
+      "tag": "11 New Bridge Road · 现场等位",
+      "note": "选择11 New Bridge Road #01-01、邮编059383的松发。官网列每日及公假09:30–21:30，出发前复核。Day 1计划17:30–18:30晚餐，后续19:00去Jigger & Pony；留意现场等位，必要时提前结束克拉码头散步，按已确认订位保留转场时间。",
+      "sources": [
+        {
+          "label": "松发官方分店与营业时间",
+          "url": "https://songfa.com.sg/pages/outlets"
+        }
+      ]
+    },
+    {
+      "id": "tanjong_beach_club_visit",
+      "title": "Tanjong Beach Club",
+      "placeIds": [
+        "tanjong_beach_club"
+      ],
+      "tag": "餐区与沙滩床政策 · 私人活动",
+      "note": "Day 10计划16:30–18:00用晚餐，地址120 Tanjong Beach Walk、098942。普通餐饮/Coastal Table与沙滩床、躺椅、Cabana政策不同；沙滩床等最低消费随座位、日期和时段变化，以确认页为准。Fico与Beach Club有不同营业时段，预订时确认餐区、菜单及私人活动闭店公告，截图旧菜品不保证仍供应。雨天及临近取消也按店方政策处理。",
+      "sources": [
+        {
+          "label": "官方营业与到达",
+          "url": "https://www.tanjongbeachclub.com/contact"
+        },
+        {
+          "label": "官方席位与最低消费",
+          "url": "https://www.tanjongbeachclub.com/reservations-2026"
+        },
+        {
+          "label": "官方场地及取消政策",
+          "url": "https://www.tanjongbeachclub.com/venue-policy"
+        }
+      ]
+    },
+    {
+      "id": "feng_food_express_takashimaya_visit",
+      "title": "豐富 Feng Food Express（高岛屋）",
+      "placeIds": [
+        "feng_food_express_takashimaya"
+      ],
+      "tag": "B2 Food Hall · 商场参考点",
+      "note": "Day 6安排16:15–16:45在391 Orchard Road高岛屋B2 Food Hall加餐，选择Feng Food Express外带档口。地图是高岛屋百货参考点，进入B2后按招牌找档口。近期到店报道列每日10:00–21:15，门店时段和花生冰淇淋卷供应须出发前复核；甜品属于下午加餐，不计作正餐。",
+      "sources": [
+        {
+          "label": "高岛屋分店实地采访",
+          "url": "https://www.8days.sg/eatanddrink/newsandreviews/feng-food-express-takashimaya-taiwanese-peanut-ice-cream-roll-fried-rice-861351"
+        },
+        {
+          "label": "豐富官方社交页面",
+          "url": "https://www.facebook.com/fengfoodsingapore"
+        }
+      ]
+    },
+    {
+      "id": "tai_wah_hong_lim_visit",
+      "title": "大华肉脞面（芳林熟食中心）",
+      "placeIds": [
+        "tai_wah_hong_lim"
+      ],
+      "tag": "二楼#02-16 · 周一休息",
+      "note": "选择531A Upper Cross Street、芳林熟食中心二楼#02-16，邮编051531。官网列周二至周日07:30–15:00、周一休息，售罄可能提早收档。Day 4安排07:30–08:20早餐，再步行至牛车水；若实际日期为周一，须把这顿早餐调到营业日并更新首站交通。",
+      "sources": [
+        {
+          "label": "大华官方分店营业时间",
+          "url": "https://taiwahnoodles.com/hour-footer/"
+        },
+        {
+          "label": "大华官方主页",
+          "url": "https://taiwahnoodles.com/"
         }
       ]
     }

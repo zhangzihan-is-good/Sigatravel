@@ -5,7 +5,7 @@
   "startDate": null,
   "colorScheme": "forest-cream-coral",
   "sourceName": "新加坡19天共享旅行计划",
-  "sourceVerifiedAt": "2026-12-14",
+  "sourceVerifiedAt": "2026-12-16",
   "coordinateSystem": "WGS-84",
   "summary": {
     "totalDays": 20,
@@ -257,9 +257,9 @@
         {
           "id": "d1-s6",
           "name": "克拉码头与新加坡河畔散步",
-          "time": "16:15–18:00",
+          "time": "16:15–17:15",
           "period": "noon",
-          "review": "克拉码头与新加坡河畔散步；18:00后预留晚餐与前往丹戎巴葛的转场。",
+          "review": "克拉码头与新加坡河畔散步，17:15后步行前往11 New Bridge Road的松发肉骨茶。",
           "mapRole": "poi",
           "placeIds": [
             "clarke_quay"
@@ -272,11 +272,42 @@
           "lng": 103.8464276
         },
         {
-          "id": "d1-s7",
-          "name": "晚餐与前往丹戎巴葛",
-          "time": "18:00–19:00",
+          "id": "d1-to-song-fa",
+          "name": "步行前往新桥路松发",
+          "time": "17:15–17:30",
+          "period": "noon",
+          "review": "从克拉码头河畔前往11 New Bridge Road #01-01，预留过街、找店和排队时间。",
+          "mapRole": "event",
+          "placeIds": [],
+          "photo": null,
+          "rating": null,
+          "needsBooking": false,
+          "leadDays": 0
+        },
+        {
+          "id": "d1-song-fa-dinner",
+          "name": "松发肉骨茶（新桥路）· 晚餐",
+          "time": "17:30–18:30",
           "period": "evening",
-          "review": "留出晚餐及前往Amara Singapore的交通缓冲。",
+          "review": "在11 New Bridge Road店吃胡椒风味肉骨茶晚餐；预留现场排队时间，按当天菜单用餐。餐后转往Amara Singapore参加已安排的酒吧之夜。",
+          "mapRole": "poi",
+          "placeIds": [
+            "song_fa_new_bridge"
+          ],
+          "photo": null,
+          "rating": null,
+          "needsBooking": false,
+          "leadDays": 0,
+          "meal": "dinner",
+          "lat": 1.2890187,
+          "lng": 103.8477137
+        },
+        {
+          "id": "d1-s7",
+          "name": "餐后前往Jigger & Pony",
+          "time": "18:30–19:00",
+          "period": "evening",
+          "review": "晚餐后前往Amara Singapore的Jigger & Pony，预留约30分钟交通和步行缓冲；交通为人工规划估计。",
           "mapRole": "event",
           "placeIds": [],
           "photo": null,
@@ -303,22 +334,53 @@
         }
       ],
       "tips": [
-        "Jigger & Pony安排在克拉码头之后；翌日10:00才开始，晚上不必为赶早徒步压缩休息。具体日期确定后通过官方入口订位，当前尚未预订。",
-        "午餐选90 Stamford Road #01-73的SMU Ayam Taliwang分店，随后到Fortune Centre二楼#02-08吃一家人甜品。甜品是下午加餐，不替代正餐；周二休息，确定日期后若Day 1为周二，应把甜品移到有空档的非周二城市日，并复核门店当日公告。各段步行时间为规划预留，排队较长时优先保证后续转场。"
+        "Jigger & Pony安排在克拉码头与松发晚餐之后，计划19:00–20:30；具体日期确定后通过官方入口订位，当前尚未预订。翌日08:30从滨海南码头开始，晚间适时回酒店休息。",
+        "午餐选90 Stamford Road #01-73的SMU Ayam Taliwang分店，随后到Fortune Centre二楼#02-08吃一家人甜品。甜品是下午加餐，不替代正餐；周二休息，确定日期后若Day 1为周二，应把甜品移到有空档的非周二城市日，并复核门店当日公告。各段步行时间为规划预留，排队较长时优先保证后续转场。",
+        "松发选择11 New Bridge Road #01-01店。17:30–18:30是计划用餐窗口，现场可能排队；若等位较长，优先保证后续酒吧已确认的订位时间，必要时提前结束河畔散步。"
       ],
       "dining": [],
-      "mealStatus": "午餐已安排SMU Ayam Taliwang椰浆饭；一家人甜品为下午加餐；晚餐保留原18:00–19:00用餐及前往Jigger & Pony的空档，餐厅自选。"
+      "mealStatus": "午餐：SMU Ayam Taliwang椰浆饭；晚餐：新桥路松发肉骨茶；Fortune Centre一家人甜品作为下午加餐。"
     },
     {
       "dayNumber": 2,
       "date": null,
       "weekday": "",
-      "theme": "市政区与海湾地标",
-      "region": "市政区 · 滨海湾",
+      "theme": "滨海南码头、市政区与海湾地标",
+      "region": "滨海南码头 · 市政区 · 滨海湾",
       "kind": "city",
-      "effort": "适中",
+      "effort": "适中，早出发",
       "distanceNote": "",
       "slots": [
+        {
+          "id": "d2-marina-south-pier",
+          "name": "滨海南码头 · 早晨看海",
+          "time": "08:30–09:15",
+          "period": "morning",
+          "review": "到31 Marina Coastal Drive的码头公共区域看海、拍照与短程散步；地图点为码头建筑参考位置，现场按开放通行区域活动。",
+          "mapRole": "poi",
+          "placeIds": [
+            "marina_south_pier"
+          ],
+          "photo": null,
+          "rating": null,
+          "needsBooking": false,
+          "leadDays": 0,
+          "lat": 1.2709034,
+          "lng": 103.8631954
+        },
+        {
+          "id": "d2-pier-to-city-hall",
+          "name": "从码头转往圣安德烈教堂",
+          "time": "09:15–10:00",
+          "period": "morning",
+          "review": "从NS28滨海南码头站乘地铁转往City Hall一带，再步行前往圣安德烈教堂；45分钟为含候车、出站和步行的规划缓冲。",
+          "mapRole": "event",
+          "placeIds": [],
+          "photo": null,
+          "rating": null,
+          "needsBooking": false,
+          "leadDays": 0
+        },
         {
           "id": "d2-s1",
           "name": "圣安德烈教堂",
@@ -435,7 +497,9 @@
           "lng": 103.8604428
         }
       ],
-      "tips": [],
+      "tips": [
+        "08:30先去滨海南码头看海，再按09:15–10:00预留的地铁和步行时间返回市政区。公共通行区域以现场指示为准；这段停留不包含离岛船程，二楼海事展览馆也有独立开放日历。"
+      ],
       "dining": [],
       "mealStatus": "未新增餐厅；保留原稿用餐空档与自备便餐安排。"
     },
@@ -533,6 +597,37 @@
       "effort": "适中",
       "distanceNote": "",
       "slots": [
+        {
+          "id": "d4-tai-wah-breakfast",
+          "name": "大华肉脞面（芳林）· 早餐",
+          "time": "07:30–08:20",
+          "period": "morning",
+          "review": "在芳林熟食中心二楼#02-16吃Tai Wah Pork Noodle早餐，预留找摊位及排队时间。周一休息，售罄可能提早收档；按当天菜单选择。",
+          "mapRole": "poi",
+          "placeIds": [
+            "tai_wah_hong_lim"
+          ],
+          "photo": null,
+          "rating": null,
+          "needsBooking": false,
+          "leadDays": 0,
+          "meal": "breakfast",
+          "lat": 1.2853893,
+          "lng": 103.8458276
+        },
+        {
+          "id": "d4-hong-lim-to-chinatown",
+          "name": "从芳林步行前往牛车水",
+          "time": "08:20–08:30",
+          "period": "morning",
+          "review": "早餐后步行前往牛车水街区；十分钟为规划预留，按实际街区入口和路口调整。",
+          "mapRole": "event",
+          "placeIds": [],
+          "photo": null,
+          "rating": null,
+          "needsBooking": false,
+          "leadDays": 0
+        },
         {
           "id": "d4-s1",
           "name": "牛车水",
@@ -724,10 +819,11 @@
       ],
       "tips": [
         "这是街区较集中的一天，若更喜欢慢逛，可另加休整日拆成两天。",
-        "黄亚细晚餐安排在18:45，官网当前最后点单20:30；若街区游览延误，先确认能否及时抵店。"
+        "黄亚细晚餐安排在18:45，官网当前最后点单20:30；若街区游览延误，先确认能否及时抵店。",
+        "大华早餐安排在07:30–08:20，选择531A Upper Cross Street二楼#02-16的芳林店；官网列周一休息。日期确定后若Day 4为周一，单独调换这顿早餐到营业日，并同步重排首站交通。酒店到芳林的时间为人工规划估计，需比原牛车水安排更早出发。"
       ],
       "dining": [],
-      "mealStatus": "午餐：老巴刹；晚餐：黄亚细肉骨茶仰光路店（208 Rangoon Road）；早餐按当天节奏自选。"
+      "mealStatus": "早餐：芳林熟食中心大华肉脞面；午餐：老巴刹；晚餐：黄亚细肉骨茶仰光路店（208 Rangoon Road）。"
     },
     {
       "dayNumber": 5,
@@ -872,9 +968,40 @@
           "lng": 103.8379316
         },
         {
+          "id": "d6-to-feng-food",
+          "name": "步行前往高岛屋B2 Food Hall",
+          "time": "16:00–16:15",
+          "period": "noon",
+          "review": "从Design Orchard前往391 Orchard Road高岛屋，进入B2 Food Hall寻找Feng Food Express招牌；地图定位为百货商场参考点。",
+          "mapRole": "event",
+          "placeIds": [],
+          "photo": null,
+          "rating": null,
+          "needsBooking": false,
+          "leadDays": 0
+        },
+        {
+          "id": "d6-feng-food-snack",
+          "name": "豐富 Feng Food Express（高岛屋）· 下午加餐",
+          "time": "16:15–16:45",
+          "period": "noon",
+          "review": "在高岛屋B2 Food Hall的Feng Food Express外带档口吃下午加餐，可按当天供应选择截图中的花生冰淇淋卷；现做甜品拿到后及时吃。",
+          "mapRole": "poi",
+          "placeIds": [
+            "feng_food_express_takashimaya"
+          ],
+          "photo": null,
+          "rating": null,
+          "needsBooking": false,
+          "leadDays": 0,
+          "meal": "afternoon-tea",
+          "lat": 1.3025211,
+          "lng": 103.8353202
+        },
+        {
           "id": "d6-s5",
           "name": "继续乌节路散步与休息",
-          "time": "16:00–17:00",
+          "time": "16:45–17:00",
           "period": "noon",
           "review": "按兴趣继续周边街区或商场，给次日徒步保留体力。",
           "mapRole": "poi",
@@ -890,10 +1017,11 @@
         }
       ],
       "tips": [
-        "植物园主园免费，截图中的收费不能理解为整座植物园门票。"
+        "植物园主园免费，截图中的收费不能理解为整座植物园门票。",
+        "截图中的豐富台湾小吃对应高岛屋B2 Food Hall的Feng Food Express；按招牌找档口，地图仅定位到百货商场参考点。当前到店报道营业时段须临行复核；这里作为下午加餐，不计作早、午或晚正餐。"
       ],
       "dining": [],
-      "mealStatus": "未新增餐厅；保留原稿用餐空档与自备便餐安排。"
+      "mealStatus": "下午加餐：高岛屋B2 Food Hall的豐富 Feng Food Express；当天早餐、午餐和晚餐自选，未新增正餐店。"
     },
     {
       "dayNumber": 7,
@@ -1235,8 +1363,8 @@
       "dayNumber": 10,
       "date": null,
       "weekday": "",
-      "theme": "南部山脊",
-      "region": "南部山脊",
+      "theme": "南部山脊与丹戎海滩晚餐",
+      "region": "南部山脊 · 圣淘沙丹戎海滩",
       "kind": "hike",
       "effort": "偏累",
       "distanceNote": "主要连接线约8–10公里",
@@ -1299,7 +1427,7 @@
           "name": "亨德森波浪桥与花柏山观景",
           "time": "12:30–14:00",
           "period": "noon",
-          "review": "亨德森波浪桥与花柏山观景，途中留出补给休息。",
+          "review": "亨德森波浪桥与花柏山观景，途中留出自备午餐便餐、补水及遮阴休息时间；根据开放区域选择安全休息点。",
           "mapRole": "poi",
           "placeIds": [
             "henderson_waves",
@@ -1310,14 +1438,73 @@
           "needsBooking": false,
           "leadDays": 0,
           "lat": 1.2760507,
-          "lng": 103.8154142
+          "lng": 103.8154142,
+          "meal": "lunch"
+        },
+        {
+          "id": "d10-lunch-rest",
+          "name": "徒步后降温、补水与换洗休息",
+          "time": "14:00–15:00",
+          "period": "noon",
+          "review": "南部山脊收尾后，在花柏山或港湾一带休息、补水和降温，按需要整理衣物；给之后的圣淘沙转场和16:30晚餐保留体力。",
+          "mapRole": "event",
+          "placeIds": [],
+          "photo": null,
+          "rating": null,
+          "needsBooking": false,
+          "leadDays": 0
+        },
+        {
+          "id": "d10-to-tanjong",
+          "name": "前往圣淘沙丹戎海滩",
+          "time": "15:00–16:00",
+          "period": "noon",
+          "review": "从花柏山或港湾一带前往圣淘沙，再接驳至Tanjong Beach；可按当天交通选择地铁、岛内交通或打车，预留约一小时。此段未默认购买缆车票。",
+          "mapRole": "event",
+          "placeIds": [],
+          "photo": null,
+          "rating": null,
+          "needsBooking": false,
+          "leadDays": 0
+        },
+        {
+          "id": "d10-tanjong-rest",
+          "name": "丹戎海滩休息与降温",
+          "time": "16:00–16:30",
+          "period": "noon",
+          "review": "抵达后先休息、补水，按确认的餐区寻找Tanjong Beach Club；转场较慢时利用这段缓冲，不追加徒步。",
+          "mapRole": "event",
+          "placeIds": [],
+          "photo": null,
+          "rating": null,
+          "needsBooking": false,
+          "leadDays": 0
+        },
+        {
+          "id": "d10-tanjong-dinner",
+          "name": "Tanjong Beach Club · 海滩晚餐",
+          "time": "16:30–18:00",
+          "period": "noon",
+          "review": "在120 Tanjong Beach Walk安排一顿较早的晚餐，按预订确认的普通餐饮或Coastal Table席位和当天菜单用餐；当前仅安排时间，尚未订位。",
+          "mapRole": "poi",
+          "placeIds": [
+            "tanjong_beach_club"
+          ],
+          "photo": null,
+          "rating": null,
+          "needsBooking": true,
+          "leadDays": 0,
+          "meal": "dinner",
+          "lat": 1.2433821,
+          "lng": 103.8280275
         }
       ],
       "tips": [
-        "整体按约8–10公里、5–6.5小时含停留准备。部分坡面工程需绕行，Forest Walk旧关闭公告不视为当前仍全部关闭的证据。花柏山缆车保留为可选体验，未计为已购票项目；如要乘坐，需按选择的线路重排收尾交通。"
+        "整体按约8–10公里、5–6.5小时含停留准备。部分坡面工程需绕行，Forest Walk旧关闭公告不视为当前仍全部关闭的证据。花柏山缆车保留为可选体验，未计为已购票项目；如要乘坐，需按选择的线路重排收尾交通。",
+        "徒步途中已在12:30–14:00的观景时段留出自备午餐便餐，14:00后用于降温、补水和换洗休息，再于16:30–18:00到Tanjong Beach Club吃较早的晚餐。日期确定后建议通过官方入口预约普通餐饮或Coastal Table席位；沙滩床、躺椅及Cabana另有最低消费和时段政策。本计划不默认预约沙滩床，私人活动或天气变化时先核对店方公告。"
       ],
       "dining": [],
-      "mealStatus": "未新增餐厅；保留原稿用餐空档与自备便餐安排。"
+      "mealStatus": "午餐：12:30–14:00观景与途中休息时吃自备便餐；晚餐：Tanjong Beach Club，16:30–18:00，日期确定后订位。"
     },
     {
       "dayNumber": 11,
@@ -3510,6 +3697,123 @@
       ],
       "openingHours": "每日11:00–20:30，最后点单20:00；春节休息",
       "openingNote": "选择芽笼29 Lorong Bachok分店。官网说明堂食不接受订位，现场按先到先得入座；出发前核对节假日公告。"
+    },
+    "marina_south_pier": {
+      "name": "滨海南码头 Marina South Pier",
+      "lat": 1.2709034,
+      "lng": 103.8631954,
+      "sourceUrl": "https://www.openstreetmap.org/way/155110820",
+      "coordinateSourceUrl": "https://nominatim.openstreetmap.org/search?format=jsonv2&limit=3&q=Marina%20South%20Pier%20Singapore",
+      "accuracy": "building_reference",
+      "coordinateNote": "Live Nominatim centroid for OSM way155110820. Live OSM full-way read confirms ferry_terminal, 31 Marina Coastal Drive, postcode018988 and Chinese name; this is the terminal building, not the nearby MRT station way665451220. Official MPA gallery map links same building around1.2710567,103.8632231. Not a surveyed entrance.",
+      "kind": "attraction",
+      "address": "31 Marina Coastal Drive, Singapore 018988",
+      "postalCode": "018988",
+      "officialUrl": "https://www.mpa.gov.sg/port-marine-ops/operations/port-infrastructure/landing-points",
+      "sourceType": "OpenStreetMap ferry terminal building",
+      "sourceName": "Marina South Pier",
+      "checkedAt": "2026-12-16",
+      "names": [
+        "Marina South Pier",
+        "滨海南码头"
+      ],
+      "infoUrl": "https://www.mpa.gov.sg/events-careers/public-outreach/singapore-maritime-gallery",
+      "openingNote": "码头公共通行区域按现场指示开放；未据可靠来源确认全天开放。二楼海事展览馆有独立开放时间，本行程仅安排码头看海。"
+    },
+    "song_fa_new_bridge": {
+      "name": "松发肉骨茶（11 New Bridge Road）",
+      "lat": 1.2890187,
+      "lng": 103.8477137,
+      "sourceUrl": "https://www.openstreetmap.org/node/5698916957",
+      "coordinateSourceUrl": "https://api.openstreetmap.org/api/0.6/node/5698916957.json",
+      "accuracy": "poi_reference",
+      "coordinateNote": "实时OSM节点5698916957核对，节点门牌11 New Bridge Road、059383；餐馆点位，实际入口按门牌寻找。OSM旧营业时间与官网不同，营业信息采用官网。",
+      "kind": "restaurant",
+      "address": "11 New Bridge Road, #01-01, Singapore 059383",
+      "postalCode": "059383",
+      "officialUrl": "https://songfa.com.sg/pages/outlets",
+      "sourceType": "OpenStreetMap POI",
+      "sourceName": "Song Fa Bak Kut Teh (11 New Bridge Road)",
+      "checkedAt": "2026-12-16",
+      "names": [
+        "Song Fa Bak Kut Teh",
+        "Song Fa Bak Kut Teh (11 New Bridge Road)",
+        "松发肉骨茶",
+        "松發肉骨茶"
+      ],
+      "openingHours": "每日及公假09:30–21:30",
+      "openingNote": "官网11 New Bridge Road分店页列每日及公假09:30–21:30；临近出行再确认，预留现场排队。未在官网找到可用订位入口，不标成必须提前订位。"
+    },
+    "tanjong_beach_club": {
+      "name": "Tanjong Beach Club",
+      "lat": 1.2433821,
+      "lng": 103.8280275,
+      "sourceUrl": "https://www.openstreetmap.org/node/512090623",
+      "coordinateSourceUrl": "https://api.openstreetmap.org/api/0.6/node/512090623.json",
+      "accuracy": "poi_reference",
+      "coordinateNote": "Live OSMnode read2026-12-16 confirms exactnamedvenue,officialwebsite andphone; useofficialaddress120TanjongBeachWalk098942 because Nominatimdisplay_address is an inferred nearest-road/postcode not the venue mailing address.",
+      "kind": "restaurant",
+      "address": "120 Tanjong Beach Walk, Singapore 098942",
+      "postalCode": "098942",
+      "officialUrl": "https://www.tanjongbeachclub.com/",
+      "sourceType": "OpenStreetMap POI",
+      "sourceName": "Tanjong Beach Club",
+      "checkedAt": "2026-12-16",
+      "names": [
+        "Tanjong Beach Club",
+        "丹戎海滩俱乐部"
+      ],
+      "openingHours": "Beach Club：周一至周四10:00–20:00，周五10:00–21:00，周末及公假09:00–21:00",
+      "bookingUrl": "https://www.sevenrooms.com/explore/tanjongbeachclub/reservations/create/search",
+      "openingNote": "餐区和菜单按当天公告及订位确认；Fico餐厅另有营业时段，私人活动可能闭店。普通用餐与沙滩床是不同席位产品。"
+    },
+    "feng_food_express_takashimaya": {
+      "name": "丰富台湾小吃 Feng Food Express（高岛屋）",
+      "lat": 1.3025211,
+      "lng": 103.8353202,
+      "sourceUrl": "https://www.8days.sg/eatanddrink/newsandreviews/feng-food-express-takashimaya-taiwanese-peanut-ice-cream-roll-fried-rice-861351",
+      "coordinateSourceUrl": "https://www.openstreetmap.org/node/518281888",
+      "accuracy": "building_reference",
+      "coordinateNote": "未找到经核实的独立档口OSM点位。使用实时OSM Takashimaya百货参考点node518281888；这是商场定位，不是B2档口入口。到高岛屋B2 Food Hall后按Feng Food Express招牌寻找。该百货节点门牌391A与档口报道391号同属义安城，分店地址展示按档口实地报道。",
+      "kind": "restaurant",
+      "address": "391 Orchard Road, Takashimaya B2 Food Hall, Singapore 238872",
+      "postalCode": "238872",
+      "officialUrl": "https://www.facebook.com/fengfoodsingapore",
+      "sourceType": "OpenStreetMap building reference",
+      "sourceName": "Feng Food Express (Takashimaya B2 Food Hall)",
+      "checkedAt": "2026-12-16",
+      "names": [
+        "Feng Food Express",
+        "Feng Food",
+        "豐富",
+        "丰富台湾小吃"
+      ],
+      "infoUrl": "https://www.8days.sg/eatanddrink/newsandreviews/feng-food-express-takashimaya-taiwanese-peanut-ice-cream-roll-fried-rice-861351",
+      "openingNote": "近期到店报道列每日10:00–21:15，分店官方时段尚需出发前复核；定位为高岛屋百货参考点，档口在B2 Food Hall。"
+    },
+    "tai_wah_hong_lim": {
+      "name": "大华肉脞面（芳林熟食中心）",
+      "lat": 1.2853893,
+      "lng": 103.8458276,
+      "sourceUrl": "https://www.openstreetmap.org/node/4748218052",
+      "coordinateSourceUrl": "https://api.openstreetmap.org/api/0.6/node/4748218052.json",
+      "accuracy": "poi_reference",
+      "coordinateNote": "实时核对OSM双语餐馆点node4748218052；芳林中心范围内，实际入口及摊位按二楼#02-16寻找。附近另有重复节点11477329069，不新增第二个相同地点。",
+      "kind": "restaurant",
+      "address": "531A Upper Cross Street, #02-16 Hong Lim Market & Food Centre, Singapore 051531",
+      "postalCode": "051531",
+      "officialUrl": "https://taiwahnoodles.com/",
+      "sourceType": "OpenStreetMap POI",
+      "sourceName": "Tai Wah Pork Noodle (Hong Lim Market & Food Centre)",
+      "checkedAt": "2026-12-16",
+      "names": [
+        "Tai Wah Pork Noodle",
+        "大華肉脞麵",
+        "大华肉脞面"
+      ],
+      "openingHours": "周二至周日07:30–15:00，周一休息",
+      "openingNote": "官网明确Hong Lim档周二至周日07:30–15:00，周一休息；售罄可能提早收档，预留现场排队。",
+      "infoUrl": "https://taiwahnoodles.com/hour-footer/"
     }
   },
   "dataSources": [
@@ -3530,7 +3834,7 @@
     },
     {
       "name": "餐厅品牌、商场及景区官方页面与近期到店报道",
-      "scope": "新增正式餐饮与滑车点位、分店及游览提醒（2026-12-14核对）",
+      "scope": "新增正式餐饮、码头与滑车点位、分店及游览提醒（2026-12-16核对）",
       "realtime": false
     }
   ],
@@ -3778,6 +4082,54 @@
     {
       "name": "陈生成官方分店与堂食说明",
       "url": "https://tanserseng.sg/"
+    },
+    {
+      "name": "MPA滨海南码头",
+      "url": "https://www.mpa.gov.sg/port-marine-ops/operations/port-infrastructure/landing-points"
+    },
+    {
+      "name": "MPA码头地址与到达",
+      "url": "https://www.mpa.gov.sg/events-careers/public-outreach/singapore-maritime-gallery"
+    },
+    {
+      "name": "松发官方分店",
+      "url": "https://songfa.com.sg/pages/outlets"
+    },
+    {
+      "name": "Tanjong Beach Club官网",
+      "url": "https://www.tanjongbeachclub.com/"
+    },
+    {
+      "name": "Tanjong Beach Club官方营业与到达",
+      "url": "https://www.tanjongbeachclub.com/contact"
+    },
+    {
+      "name": "Tanjong Beach Club席位说明",
+      "url": "https://www.tanjongbeachclub.com/reservations-2026"
+    },
+    {
+      "name": "Tanjong Beach Club订位",
+      "url": "https://www.sevenrooms.com/explore/tanjongbeachclub/reservations/create/search"
+    },
+    {
+      "name": "Tanjong Beach Club场地政策",
+      "url": "https://www.tanjongbeachclub.com/venue-policy"
+    },
+    {
+      "name": "豐富高岛屋分店实地采访",
+      "url": "https://www.8days.sg/eatanddrink/newsandreviews/feng-food-express-takashimaya-taiwanese-peanut-ice-cream-roll-fried-rice-861351"
+    },
+    {
+      "name": "豐富官方社交页面",
+      "url": "https://www.facebook.com/fengfoodsingapore"
+    },
+    {
+      "name": "大华肉脞面官网",
+      "url": "https://taiwahnoodles.com/"
+    },
+    {
+      "name": "大华芳林分店营业时间",
+      "url": "https://taiwahnoodles.com/hour-footer/"
     }
   ],
   "progress": {
