@@ -50,31 +50,65 @@ await check('undated consecutive days preserve the original attractions with the
  assert.deepEqual(mandaiDays,[6,7,8]);
  assert.ok(html.includes('可点“标记已看过”或“取消已看过”，更改会公开同步'));
 });
-await check('meal badges show scheduled meals in breakfast-lunch-dinner order and remain accessible',()=>{
+await check('meal badges show named restaurant meals in breakfast-lunch-dinner order and remain accessible',()=>{
  const h=harness(),day=h.trip.days[0];
- day.slots=[{name:'咖喱饭 · 晚餐',time:'18:00–19:00',meal:'dinner',placeIds:[]},{name:'亚坤 · 早餐',time:'08:00–09:00',meal:'breakfast',placeIds:[]},{name:'园区用餐、休息与转场',time:'13:00–14:00',placeIds:[]}];
+ day.slots=[{name:'咖喱饭 · 晚餐',time:'18:00–19:00',meal:'dinner',placeIds:['scissors_cut_vivocity']},{name:'亚坤 · 早餐',time:'08:00–09:00',meal:'breakfast',placeIds:['ya_kun_vivocity']},{name:'老巴刹 · 午餐',time:'12:00–13:00',placeIds:['custom_way_45098520']}];
  h.api.renderNav();const button=h.getNode('dayNav').innerHTML.match(/<button[^>]*data-day="1"[\s\S]*?<\/button>/)[0];
  assert.match(button,/class="day-meals" aria-hidden="true"><span>早<\/span><span>午<\/span><span>晚<\/span>/);
  assert.match(button,/aria-label="[^"]*已安排早餐、午餐、晚餐/);assert.match(button,/title="[^"]*已安排早餐、午餐、晚餐/);
  assert.match(button,/class="day-category"/);assert.match(button,/class="day-effort /);
- assert.equal(h.api.scheduledMeal({name:'自备便餐、补水与遮阴休息',time:'12:00–13:00'}),'lunch');
- assert.equal(h.api.scheduledMeal({name:'留出用餐、室内休息及转场',time:'12:00–15:30'}),'lunch');
- assert.equal(h.api.scheduledMeal({name:'晚餐、休息与转场',time:'17:00–18:30'}),'dinner');
+ assert.equal(h.api.scheduledMeal({name:'亚坤 · 早餐',time:'08:00–09:00',placeIds:['ya_kun_vivocity']}),'breakfast');
+ assert.equal(h.api.scheduledMeal({name:'馆内观景与自备午餐',time:'12:00–13:00',meal:'lunch',placeIds:['mount_faber']}),null);
 });
-await check('desserts, bars, untimed candidates and dining suggestions do not invent meal badges',()=>{
+await check('generic meals, desserts, bars, untimed candidates and dining suggestions do not invent meal badges',()=>{
  const h=harness(),day=h.trip.days[0];
- day.slots=[{name:'一家人甜品',time:'14:00–15:00',meal:'afternoon-tea',placeIds:[]},{name:'酒吧之夜',time:'19:00–20:30',placeIds:[]},{name:'午餐后转往小印度',time:'12:15–13:00',placeIds:[]}];
+ day.slots=[{name:'一家人甜品',time:'14:00–15:00',meal:'afternoon-tea',placeIds:['yat_ka_yan_fortune']},{name:'酒吧之夜',time:'19:00–20:30',placeIds:['jigger_pony']},{name:'午餐后转往小印度',time:'12:15–13:00',placeIds:[]}];
  day.dining=['推荐亚坤早餐','附近午餐','晚餐可选'];day.tips=['早餐、午餐、晚餐自行选择'];
  h.api.renderNav();let button=h.getNode('dayNav').innerHTML.match(/<button[^>]*data-day="1"[\s\S]*?<\/button>/)[0];assert.doesNotMatch(button,/day-meals|已安排早餐|已安排午餐|已安排晚餐/);
- for(const slot of [{name:'甜品',time:'13:00–14:00'},{name:'Bar',time:'18:00–19:00'},{name:'候选餐厅',time:'时间待安排',dynamic:true},{name:'午餐',time:'时间待安排'},{name:'晚餐后回酒店',time:'20:00–21:00'},{name:'早午餐备选',time:'09:00–10:00',meal:'afternoon-tea'}])assert.equal(h.api.scheduledMeal(slot),null);
- day.slots.push({name:'明确午餐',time:'12:00–13:00',meal:'lunch',placeIds:[]});h.api.redrawProgress();button=h.getNode('dayNav').innerHTML.match(/<button[^>]*data-day="1"[\s\S]*?<\/button>/)[0];assert.match(button,/<span class="day-meals"[^>]*><span>午<\/span><\/span>/);
+ for(const slot of [
+  {name:'自备便餐、补水与遮阴休息',time:'12:00–13:00'},
+  {name:'留出用餐、室内休息及转场',time:'12:00–15:30',placeIds:[]},
+  {name:'午餐与岛内转场',time:'13:30–14:30',meal:'lunch',placeIds:[]},
+  {name:'晚餐、休息与转场',time:'17:00–18:30',meal:'dinner'},
+  {name:'早餐',time:'08:00–09:00',meal:'breakfast',placeIds:['jewel']},
+  {name:'甜品',time:'13:00–14:00',meal:'afternoon-tea',placeIds:['yat_ka_yan_fortune']},
+  {name:'Bar',time:'18:00–19:00',placeIds:['jigger_pony']},
+  {name:'候选餐厅 · 晚餐',time:'18:00–19:00',meal:'dinner',dynamic:true,placeIds:['song_fa_new_bridge']},
+  {name:'午餐',time:'时间待安排',meal:'lunch',placeIds:['custom_way_45098520']},
+  {name:'晚餐后回酒店',time:'20:00–21:00',placeIds:['song_fa_new_bridge']},
+  {name:'早午餐备选',time:'09:00–10:00',meal:'afternoon-tea',placeIds:['feng_food_express_takashimaya']}
+ ])assert.equal(h.api.scheduledMeal(slot),null,slot.name);
+ day.slots.push({name:'老巴刹 · 午餐',time:'12:00–13:00',meal:'lunch',placeIds:['custom_way_45098520']});h.api.redrawProgress();button=h.getNode('dayNav').innerHTML.match(/<button[^>]*data-day="1"[\s\S]*?<\/button>/)[0];assert.match(button,/<span class="day-meals"[^>]*><span>午<\/span><\/span>/);
 });
-await check('candidate snapshots keep meal badges tied to timed formal slots through rerenders',async()=>{
- const h=harness(),day=h.trip.days[0];day.slots=[{name:'早餐',time:'08:00–09:00',meal:'breakfast',placeIds:[]}];
+await check('candidate snapshots keep meal badges tied to timed named restaurants through rerenders',async()=>{
+ const h=harness(),day=h.trip.days[0];day.slots=[{name:'亚坤 · 早餐',time:'08:00–09:00',meal:'breakfast',placeIds:['ya_kun_vivocity']}];
  const extra={id:'meal-candidate',name:'晚餐候选',lat:1.296,lng:103.849,kind:'restaurant',dayNumber:1,afterPlaceId:null};
  h.reply(async()=>response({places:[extra]}));await h.api.refreshSharedPlaces();
  let button=h.getNode('dayNav').innerHTML.match(/<button[^>]*data-day="1"[\s\S]*?<\/button>/)[0];assert.match(button,/<span class="day-meals"[^>]*><span>早<\/span><\/span>/);assert.doesNotMatch(button,/已安排早餐、晚餐/);
  h.reply(async()=>response({places:[]}));await h.api.refreshSharedPlaces();button=h.getNode('dayNav').innerHTML.match(/<button[^>]*data-day="1"[\s\S]*?<\/button>/)[0];assert.match(button,/<span class="day-meals"[^>]*><span>早<\/span><\/span>/);assert.doesNotMatch(button,/已安排早餐、晚餐/);
+});
+await check('explicit named dining references support unmapped restaurant recommendations without generic meal badges',()=>{
+ const h=harness();h.trip.places.national_kitchen={...h.trip.places.national_kitchen,name:'National Kitchen by Violet Oon',kind:'restaurant'};
+ const slot={name:'National Kitchen by Violet Oon · 午餐',time:'13:15–14:30',meal:'lunch',mealPlaceId:'national_kitchen',placeIds:[]};
+ assert.equal(h.api.scheduledMeal(slot),'lunch');
+ for(const changed of [
+  {...slot,mealPlaceId:'unknown_restaurant'},
+  {...slot,mealPlaceId:'mount_faber'},
+  {...slot,mealPlaceId:null},
+  {...slot,mealPlaceId:undefined},
+  {...slot,time:'时间待安排'},
+  {...slot,dynamic:true},
+  {...slot,meal:'afternoon-tea'}
+ ])assert.equal(h.api.scheduledMeal(changed),null);
+});
+await check('actual itinerary badges include only named restaurant meals on their assigned days',()=>{
+ const h=harness(),expected={2:'午晚',3:'午',5:'早午晚',7:'晚',9:'晚',13:'晚',14:'早晚',15:'晚',16:'晚',20:'晚'};
+ for(const day of h.trip.days)assert.equal(Array.from(h.api.mealsForDay(day),meal=>meal.short).join(''),expected[day.dayNumber]||'','Day '+day.dayNumber);
+});
+await check('empty meal summaries render no blank or invented meal paragraph',()=>{
+ const h=harness(),day={...h.trip.days[0],slots:[],tips:[],effortNote:'',mealStatus:''};
+ assert.doesNotMatch(h.sandbox.notesHTML(day),/<p>\s*<\/p>/);
+ day.mealStatus='晚餐：松发肉骨茶';assert.match(h.sandbox.notesHTML(day),/<p>晚餐：松发肉骨茶<\/p>/);
 });
 await check('visited button is enabled, reversible and announces its state',()=>{
  const h=harness(),pid=h.api.dayPlaceIds(h.trip.days[0])[0];

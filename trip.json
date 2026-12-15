@@ -117,10 +117,10 @@
         },
         {
           "id": "d20-s2",
-          "name": "午餐、寄存行李与前往L5",
+          "name": "寄存行李与前往L5",
           "time": "12:00–12:45",
           "period": "noon",
-          "review": "留出午餐和上楼时间；滑梯不允许行李箱，先按需要寄存。",
+          "review": "滑梯不允许行李箱，按需要先寄存，再前往Jewel L5；预留上下楼和找入口的时间。",
           "mapRole": "event",
           "placeIds": [],
           "photo": null,
@@ -194,7 +194,7 @@
         "Day 1暂以10:30–15:30安排机场公共区游玩，未绑定具体航班；如当天抵达，先为入境和提取行李留足时间，再按实际到达顺延。若直接从机场开始，可游玩后前往酒店，无需先到酒店再折返；若另有当天航班，值机、安检和航站楼交通也须另留。"
       ],
       "dining": [],
-      "mealStatus": "未新增餐厅；保留原稿用餐空档与自备便餐安排。"
+      "mealStatus": ""
     },
     {
       "dayNumber": 2,
@@ -534,7 +534,9 @@
           "photo": null,
           "rating": null,
           "needsBooking": false,
-          "leadDays": 0
+          "leadDays": 0,
+          "meal": "lunch",
+          "mealPlaceId": "national_kitchen"
         },
         {
           "id": "d2-s4",
@@ -609,7 +611,7 @@
         "08:30先去滨海南码头看海，再按09:15–10:00预留的地铁和步行时间返回市政区。公共通行区域以现场指示为准；这段停留不包含离岛船程，二楼海事展览馆也有独立开放日历。"
       ],
       "dining": [],
-      "mealStatus": "未新增餐厅；保留原稿用餐空档与自备便餐安排。"
+      "mealStatus": "午餐可选National Kitchen by Violet Oon（国家美术馆内）。"
     },
     {
       "dayNumber": 4,
@@ -658,10 +660,10 @@
         },
         {
           "id": "d3-s3",
-          "name": "自备便餐、补水与遮阴休息",
+          "name": "补水与遮阴休息",
           "time": "12:00–13:00",
           "period": "noon",
-          "review": "自备便餐、补水与遮阴休息；不假定林间有随时营业的餐厅。",
+          "review": "沿途选择开放的遮阴区域休息、补水。",
           "mapRole": "event",
           "placeIds": [],
           "photo": null,
@@ -692,7 +694,7 @@
         "分界暂定碧山，方便第二段接续。这是两段中可能更长的一段，按约10–11小时的全天窗口准备；正式导航前需沿官方主线核算实际起终点和每日里程，不假定36公里刚好各半。当天不另上武吉知马山顶，也不额外绕麦里芝水库环线。"
       ],
       "dining": [],
-      "mealStatus": "未新增餐厅；保留原稿用餐空档与自备便餐安排。",
+      "mealStatus": "",
       "effortNote": "跨岛步道西段按全天约10–11小时准备，可能是两段中更长的一段，长时间户外行走的负担高。实际里程仍待确定起终点后核算。"
     },
     {
@@ -798,7 +800,8 @@
           "needsBooking": false,
           "leadDays": 0,
           "lat": 1.2806123,
-          "lng": 103.8504767
+          "lng": 103.8504767,
+          "meal": "lunch"
         },
         {
           "id": "d4-to-little-india",
@@ -922,7 +925,8 @@
           "needsBooking": false,
           "leadDays": 0,
           "lat": 1.3176252,
-          "lng": 103.8528521
+          "lng": 103.8528521,
+          "meal": "dinner"
         }
       ],
       "tips": [
@@ -962,10 +966,10 @@
         },
         {
           "id": "d5-s2",
-          "name": "园区用餐、休息与转场",
+          "name": "休息与园区转场",
           "time": "13:00–14:00",
           "period": "noon",
-          "review": "园区用餐、休息与转场，具体餐厅待补。",
+          "review": "休息后按当日开放指示转往河川生态园，预留步行或接驳缓冲。",
           "mapRole": "event",
           "placeIds": [],
           "photo": null,
@@ -995,7 +999,7 @@
         "亚马孙河探索是园内项目，受天气、身高与当日票务影响，不保证当日必能乘坐。夜间动物园安排在Day 8，避免从早玩到深夜。"
       ],
       "dining": [],
-      "mealStatus": "未新增餐厅；保留原稿用餐空档与自备便餐安排。"
+      "mealStatus": ""
     },
     {
       "dayNumber": 7,
@@ -1026,10 +1030,10 @@
         },
         {
           "id": "d9-s2",
-          "name": "跨区与午餐",
+          "name": "跨区转场",
           "time": "11:30–13:00",
           "period": "morning",
-          "review": "跨区与午餐；运营方提供园际免费接驳，亦有步行连接。",
+          "review": "跨区转场；运营方提供园际免费接驳，亦有步行连接。",
           "mapRole": "event",
           "placeIds": [],
           "photo": null,
@@ -1117,7 +1121,7 @@
         "陈生成安排在返城休息后，选择29 Lorong Bachok的芽笼店。官网列每日11:00–20:30、最后点单20:00，春节休息；堂食不接受订位，请给现场排队留余地。交通预留不是实时车程，若返城较慢可顺延晚餐，并先核对最后点单时间。"
       ],
       "dining": [],
-      "mealStatus": "午餐保留园区跨区用餐空档；晚餐安排陈生成山瑞补品芽笼店（29 Lorong Bachok），与Day 20明辉田鸡粥分开两天享用。",
+      "mealStatus": "晚餐：陈生成山瑞补品芽笼店（29 Lorong Bachok）。",
       "effortNote": "雨林游览仍在15:30收尾，返城后留出酒店休息，再去芽笼吃晚餐；增加一次晚间转场，未叠加新的长距离徒步。"
     },
     {
@@ -1149,10 +1153,10 @@
         },
         {
           "id": "d13-s2",
-          "name": "晚餐、休息与东西区转场",
+          "name": "休息与东西区转场",
           "time": "17:00–18:30",
           "period": "noon",
-          "review": "晚餐、休息与东西区转场；具体餐厅待补。",
+          "review": "休息与东西区转场，按现场开放路线和接驳指示出发。",
           "mapRole": "event",
           "placeIds": [],
           "photo": null,
@@ -1182,7 +1186,7 @@
         "夜间园区入口和步道／游园车启动时间不同，按19:00开始主要游览安排。翌日Day 9安排10:00开始的南洋理工大学参观，给晚归后保留休息，不紧接清晨长徒步。"
       ],
       "dining": [],
-      "mealStatus": "未新增餐厅；保留原稿用餐空档与自备便餐安排。"
+      "mealStatus": ""
     },
     {
       "dayNumber": 9,
@@ -1213,10 +1217,10 @@
         },
         {
           "id": "d19-s2",
-          "name": "午餐与校园公共空间慢逛",
+          "name": "校园公共空间慢逛",
           "time": "11:30–13:00",
           "period": "noon",
-          "review": "留出午餐及休息，按体力选择周边公共道路或云南园一带散步；不影响校园教学。之后从容返程。",
+          "review": "按体力选择周边公共道路或云南园一带散步，适当休息；不影响校园教学，之后从容返程。",
           "mapRole": "event",
           "placeIds": [],
           "photo": null,
@@ -1265,7 +1269,8 @@
           "needsBooking": false,
           "leadDays": 0,
           "lat": 1.3171615,
-          "lng": 103.8436059
+          "lng": 103.8436059,
+          "meal": "dinner"
         }
       ],
       "tips": [
@@ -1273,7 +1278,7 @@
         "328安排的是United Square #01-K1分店。品牌与商场关门时间表述略有差异，计划18:00–19:00用餐，避免临近最后点单才到店。"
       ],
       "dining": [],
-      "mealStatus": "午餐在校内或返程沿途自选；晚餐：United Square的328加东叻沙（101 Thomson Road，#01-K1）。"
+      "mealStatus": "晚餐：United Square的328加东叻沙（101 Thomson Road，#01-K1）。"
     },
     {
       "dayNumber": 10,
@@ -1407,7 +1412,7 @@
         "截图中的豐富台湾小吃对应高岛屋B2 Food Hall的Feng Food Express；按招牌找档口，地图仅定位到百货商场参考点。当前到店报道营业时段须临行复核；这里作为下午加餐，不计作早、午或晚正餐。"
       ],
       "dining": [],
-      "mealStatus": "下午加餐：高岛屋B2 Food Hall的豐富 Feng Food Express；当天早餐、午餐和晚餐自选，未新增正餐店。"
+      "mealStatus": "下午加餐：高岛屋B2 Food Hall的豐富 Feng Food Express。"
     },
     {
       "dayNumber": 11,
@@ -1441,7 +1446,7 @@
           "name": "武吉知马上段桁架桥",
           "time": "08:00–13:30",
           "period": "morning",
-          "review": "沿开放铁路走廊主线南行至Hillview／Upper Bukit Timah Truss Bridge一带，途中停留补水和自备便餐。",
+          "review": "沿开放铁路走廊主线南行至Hillview／Upper Bukit Timah Truss Bridge一带，途中停留补水与休息。",
           "mapRole": "poi",
           "placeIds": [
             "hillview_truss_bridge"
@@ -1471,7 +1476,7 @@
         "暂按约10–12公里量级加进出路程准备，实际距离须以确定入口后的地图核算。铁路历史主线的另一半放在Day 17。"
       ],
       "dining": [],
-      "mealStatus": "未新增餐厅；保留原稿用餐空档与自备便餐安排。"
+      "mealStatus": ""
     },
     {
       "dayNumber": 12,
@@ -1505,7 +1510,7 @@
           "name": "金沙建筑及商场",
           "time": "11:30–13:00",
           "period": "morning",
-          "review": "金沙建筑及商场，留出用餐空档；未默认包含空中花园门票。",
+          "review": "金沙建筑及商场；未默认包含空中花园门票。",
           "mapRole": "poi",
           "placeIds": [
             "marina_bay_sands"
@@ -1556,7 +1561,7 @@
           "name": "滨海湾花园户外区域、擎天树日景",
           "time": "17:00–18:00",
           "period": "noon",
-          "review": "滨海湾花园户外区域、擎天树日景，随后留出晚餐与休息空档。",
+          "review": "滨海湾花园户外区域、擎天树日景，随后留出休息空档。",
           "mapRole": "poi",
           "placeIds": [
             "supertree_grove"
@@ -1620,7 +1625,7 @@
         "2026-11-27至2027-01-03，擎天树区与Meadow每日17:30–23:00有Christmas Wonderland限制；无活动票可按官网提示从World of Plants看灯光秀。若不在此期间出行，按届时规则处理。"
       ],
       "dining": [],
-      "mealStatus": "未新增餐厅；保留原稿用餐空档与自备便餐安排。"
+      "mealStatus": ""
     },
     {
       "dayNumber": 13,
@@ -1690,7 +1695,7 @@
           "name": "亨德森波浪桥与花柏山观景",
           "time": "12:30–14:00",
           "period": "noon",
-          "review": "亨德森波浪桥与花柏山观景，途中留出自备午餐便餐、补水及遮阴休息时间；根据开放区域选择安全休息点。",
+          "review": "亨德森波浪桥与花柏山观景，途中留出补水及遮阴休息时间；根据开放区域选择安全休息点。",
           "mapRole": "poi",
           "placeIds": [
             "henderson_waves",
@@ -1701,8 +1706,7 @@
           "needsBooking": false,
           "leadDays": 0,
           "lat": 1.2760507,
-          "lng": 103.8154142,
-          "meal": "lunch"
+          "lng": 103.8154142
         },
         {
           "id": "d10-lunch-rest",
@@ -1764,10 +1768,10 @@
       ],
       "tips": [
         "整体按约8–10公里、5–6.5小时含停留准备。部分坡面工程需绕行，Forest Walk旧关闭公告不视为当前仍全部关闭的证据。花柏山缆车保留为可选体验，未计为已购票项目；如要乘坐，需按选择的线路重排收尾交通。",
-        "徒步途中已在12:30–14:00的观景时段留出自备午餐便餐，14:00后用于降温、补水和换洗休息，再于16:30–18:00到Tanjong Beach Club吃较早的晚餐。日期确定后建议通过官方入口预约普通餐饮或Coastal Table席位；沙滩床、躺椅及Cabana另有最低消费和时段政策。本计划不默认预约沙滩床，私人活动或天气变化时先核对店方公告。"
+        "14:00后预留降温、补水和换洗休息时间，再于16:30–18:00到Tanjong Beach Club吃较早的晚餐。日期确定后建议通过官方入口预约普通餐饮或Coastal Table席位；沙滩床、躺椅及Cabana另有最低消费和时段政策。本计划不默认预约沙滩床，私人活动或天气变化时先核对店方公告。"
       ],
       "dining": [],
-      "mealStatus": "午餐：12:30–14:00观景与途中休息时吃自备便餐；晚餐：Tanjong Beach Club，16:30–18:00，日期确定后订位。"
+      "mealStatus": "晚餐：Tanjong Beach Club，16:30–18:00，日期确定后订位。"
     },
     {
       "dayNumber": 14,
@@ -1794,7 +1798,8 @@
           "needsBooking": false,
           "leadDays": 0,
           "lat": 1.2643743,
-          "lng": 103.8220879
+          "lng": 103.8220879,
+          "meal": "breakfast"
         },
         {
           "id": "d11-to-sentosa",
@@ -1854,7 +1859,8 @@
           "needsBooking": false,
           "leadDays": 0,
           "lat": 1.2643743,
-          "lng": 103.8220879
+          "lng": 103.8220879,
+          "meal": "dinner"
         }
       ],
       "tips": [
@@ -1862,7 +1868,7 @@
         "早餐先在怡丰城亚坤吃，环球影城结束后再回怡丰城吃咖喱饭；不为用餐中途离岛再返园。若离园较晚，晚餐窗口相应顺延，并先确认餐厅当天营业。"
       ],
       "dining": [],
-      "mealStatus": "早餐：怡丰城亚坤（B2-K28）；晚餐：怡丰城美芝律剪刀剪咖喱饭（B2-23A）；午餐在园内自选。"
+      "mealStatus": "早餐：怡丰城亚坤（B2-K28）；晚餐：怡丰城美芝律剪刀剪咖喱饭（B2-23A）。"
     },
     {
       "dayNumber": 15,
@@ -1983,7 +1989,8 @@
           "needsBooking": false,
           "leadDays": 0,
           "lat": 1.296284,
-          "lng": 103.8555917
+          "lng": 103.8555917,
+          "meal": "dinner"
         },
         {
           "id": "d12-to-nutmeg",
@@ -2022,7 +2029,7 @@
         "津津餐室近期到店报道列周一休息，营业时段资料有差异；确定日期时与树顶吊桥的闭桥日一并核对。"
       ],
       "dining": [],
-      "mealStatus": "晚餐安排在津津餐室（19 Purvis Street），餐后步行接Nutmeg & Clove；早餐和徒步午餐按原计划自备或自选。"
+      "mealStatus": "晚餐安排在津津餐室（19 Purvis Street），餐后步行接Nutmeg & Clove。"
     },
     {
       "dayNumber": 16,
@@ -2053,10 +2060,10 @@
         },
         {
           "id": "d14-s2",
-          "name": "留出用餐、室内休息及转场",
+          "name": "室内休息及转场",
           "time": "12:00–15:30",
           "period": "noon",
-          "review": "留出用餐、室内休息及转场，不在正午追加长徒步。",
+          "review": "预留室内休息及转场，不在正午追加长徒步。",
           "mapRole": "event",
           "placeIds": [],
           "photo": null,
@@ -2109,7 +2116,8 @@
           "needsBooking": true,
           "leadDays": 0,
           "lat": 1.285903,
-          "lng": 103.8037672
+          "lng": 103.8037672,
+          "meal": "dinner"
         }
       ],
       "tips": [
@@ -2117,7 +2125,7 @@
         "琼荣记安排晚餐，不赶午餐最后点单。日期确定后通过官方入口选择Alexandra Village店订位；当前尚未预订。"
       ],
       "dining": [],
-      "mealStatus": "晚餐安排在琼荣记海鲜Alexandra Village店（124 Bukit Merah Lane 1，#01-136）；午餐按原行程的休息与转场位置自选。"
+      "mealStatus": "晚餐安排在琼荣记海鲜Alexandra Village店（124 Bukit Merah Lane 1，#01-136）。"
     },
     {
       "dayNumber": 17,
@@ -2181,10 +2189,10 @@
         },
         {
           "id": "d15-s4",
-          "name": "自备便餐、补水与休息",
+          "name": "补水与休息",
           "time": "12:00–13:00",
           "period": "noon",
-          "review": "自备便餐、补水与休息。",
+          "review": "途中补水与休息。",
           "mapRole": "event",
           "placeIds": [],
           "photo": null,
@@ -2215,7 +2223,7 @@
         "这是全程较累的一天，登山加铁路主线总行走距离可能超过15公里，待固定出入口后测距确认。若想从容拍照，可另加休整日安排登山。Henderson Road至Spooner Road南段现施工，预计2027-07-31完成；不绕入施工区，不宣称已经走完完整24公里。武吉知马中继站拆除工程不等于封顶，当前官方公告说明山顶仍可到达。"
       ],
       "dining": [],
-      "mealStatus": "未新增餐厅；保留原稿用餐空档与自备便餐安排。",
+      "mealStatus": "",
       "effortNote": "早晨登顶武吉知马后继续走铁路中南段，行走距离可能超过15公里；登山与长距离步行叠加，全天活动窗口约07:00–17:00。"
     },
     {
@@ -2247,10 +2255,10 @@
         },
         {
           "id": "d16-s2",
-          "name": "午餐与岛内转场",
+          "name": "岛内转场",
           "time": "13:30–14:30",
           "period": "noon",
-          "review": "在岛内用午餐并转场，餐厅按当天位置自选；不为吃饭离岛后再返岛。",
+          "review": "按岛内开放路线前往巴拉湾沙滩，预留步行或岛内交通时间。",
           "mapRole": "event",
           "placeIds": [],
           "photo": null,
@@ -2324,10 +2332,10 @@
         },
         {
           "id": "d16-s6",
-          "name": "留出晚餐、休息及前往心之音的时间",
+          "name": "休息并前往心之音",
           "time": "18:00–19:15",
           "period": "noon",
-          "review": "留出晚餐、休息及前往心之音的时间；具体餐厅按岛内路线自选。",
+          "review": "休息后前往Sentosa Sensoryscape心之音，预留岛内交通与找入口的缓冲。",
           "mapRole": "event",
           "placeIds": [],
           "photo": null,
@@ -2388,7 +2396,7 @@
         "天际滑车与Skyride预留约1.5–2小时，排队或雷暴可能影响游玩；出现延误时缩短沙滩停留，保留心之音与时光之翼的候场缓冲。"
       ],
       "dining": [],
-      "mealStatus": "午餐与晚餐在圣淘沙岛内按路线自选；怡丰城剪刀剪咖喱饭已排在Day 14返程晚餐。"
+      "mealStatus": ""
     },
     {
       "dayNumber": 19,
@@ -2423,7 +2431,7 @@
           "name": "Sengkang Floating Wetland一带",
           "time": "10:30–13:00",
           "period": "morning",
-          "review": "Sengkang Floating Wetland一带，途中安排补水、自备便餐及休息。",
+          "review": "Sengkang Floating Wetland一带，途中安排补水及休息。",
           "mapRole": "poi",
           "placeIds": [
             "sengkang_wetland"
@@ -2474,7 +2482,7 @@
         "Coney Island现行开放07:00–19:00。不得为赶终点进入封闭区域或留到关门后；遇雷雨可另加休整日接续。全程包含城市道路和公园连接道，无法按“36公里全是林荫山路”准备。"
       ],
       "dining": [],
-      "mealStatus": "未新增餐厅；保留原稿用餐空档与自备便餐安排。",
+      "mealStatus": "",
       "effortNote": "跨岛步道东段安排约07:30–17:00的长时间户外行走，包含城市道路和公园连接道；还需为终点及可能的入岛游览预留体力与时间。"
     },
     {
@@ -2492,7 +2500,7 @@
           "name": "沿东海岸公园开放海滨主线较完整步行",
           "time": "07:00–12:30",
           "period": "morning",
-          "review": "沿东海岸公园开放海滨主线较完整步行，方向暂定东向西；公园延伸超过13公里，按最终起终点核算，预留补水与早餐便餐。",
+          "review": "沿东海岸公园开放海滨主线较完整步行，方向暂定东向西；公园延伸超过13公里，按最终起终点核算，预留补水与休息。",
           "mapRole": "poi",
           "placeIds": [
             "east_coast_east_reference",
@@ -2509,10 +2517,10 @@
         },
         {
           "id": "d18-s2",
-          "name": "用餐、降温、休息并转往加东",
+          "name": "降温、休息并转往加东",
           "time": "12:30–15:00",
           "period": "noon",
-          "review": "用餐、降温、休息并转往加东；具体用餐落点待确定退出公园的位置后补。",
+          "review": "离开东海岸后降温、休息并转往加东；按实际开放出口选择交通衔接。",
           "mapRole": "event",
           "placeIds": [],
           "photo": null,
@@ -2566,7 +2574,8 @@
           "needsBooking": false,
           "leadDays": 0,
           "lat": 1.3125334,
-          "lng": 103.8792939
+          "lng": 103.8792939,
+          "meal": "dinner"
         }
       ],
       "tips": [
@@ -2574,7 +2583,7 @@
         "明辉的营业时间及周二是否休息有不同版本，出发前先确认。若上午徒步较累，可缩短加东慢逛，给转场和晚餐保留体力。"
       ],
       "dining": [],
-      "mealStatus": "晚餐安排在明辉田鸡粥Eminent（323 Geylang Road，Lorong 19）；早餐及东海岸徒步午餐按原计划自备或自选。"
+      "mealStatus": "晚餐安排在明辉田鸡粥Eminent（323 Geylang Road，Lorong 19）。"
     }
   ],
   "places": {
@@ -3260,18 +3269,6 @@
       "checkedAt": "2026-12-10",
       "accuracy": "area_reference"
     },
-    "national_kitchen": {
-      "name": "National Kitchen（国家美术馆内）",
-      "lat": 1.2902557,
-      "lng": 103.8514709,
-      "sourceUrl": "https://www.openstreetmap.org/node/4759240362",
-      "sourceType": "OpenStreetMap/Overpass",
-      "sourceName": "National Gallery Singapore",
-      "coordinateNote": "使用所在国家美术馆的已核验参考点，非餐厅门口坐标。",
-      "checkedAt": "2026-12-10",
-      "accuracy": "host_venue_reference",
-      "officialUrl": "https://violetoon.com/national-kitchen-by-violet-oon-national-gallery-singapore/"
-    },
     "kranji_rail_entry": {
       "name": "克兰芝铁路走廊节点",
       "lat": 1.4258357,
@@ -3814,6 +3811,19 @@
       "openingHours": "周二至周日07:30–15:00，周一休息",
       "openingNote": "官网明确Hong Lim档周二至周日07:30–15:00，周一休息；售罄可能提早收档，预留现场排队。",
       "infoUrl": "https://taiwahnoodles.com/hour-footer/"
+    },
+    "national_kitchen": {
+      "name": "National Kitchen（国家美术馆内）",
+      "lat": 1.2902557,
+      "lng": 103.8514709,
+      "sourceUrl": "https://www.openstreetmap.org/node/4759240362",
+      "sourceType": "OpenStreetMap/Overpass",
+      "sourceName": "National Gallery Singapore",
+      "coordinateNote": "使用所在国家美术馆的已核验参考点，非餐厅门口坐标。",
+      "checkedAt": "2026-12-10",
+      "accuracy": "host_venue_reference",
+      "officialUrl": "https://violetoon.com/national-kitchen-by-violet-oon-national-gallery-singapore/",
+      "kind": "restaurant"
     }
   },
   "dataSources": [
