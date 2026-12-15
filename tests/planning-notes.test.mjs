@@ -13,8 +13,7 @@ assert.ok(!html.includes('日期确定后，记得这些小事'));
 assert.ok(!html.includes('id="preTripCards"'));
 assert.ok(!html.includes('id="checklist"'));
 assert.ok(!html.includes('建议提前\' + leadDays'));
-const app=[...html.matchAll(/<script>([\s\S]*?)<\/script>/g)].at(-1)?.[1];
-assert.equal(typeof app,'string','the inline itinerary application is present');
+const app=html.slice(html.lastIndexOf('<script>')+8,html.lastIndexOf('</script>'));
 new vm.Script(app,{filename:'index.html'});
 const code=app.slice(app.indexOf('function planningNoteDays('),app.indexOf("\n$('dayNav').addEventListener"));
 const nodes=new Map(),calls=[];
@@ -30,9 +29,9 @@ for(const item of all){
  assert.ok(context.planningNoteDays(item).length,`day mapping for ${item.id}`);
  for(const source of item.sources)assert.equal(new URL(source.url).protocol,'https:');
 }
-assert.deepEqual([...context.planningNoteDays(notes.cautions.find(n=>n.id==='rail_corridor_daylight'))],[7,15]);
-assert.deepEqual([...context.planningNoteDays(notes.cautions.find(n=>n.id==='mandai_pass_validity'))],[5,9,13]);
-assert.deepEqual([...context.planningNoteDays(notes.cautions.find(n=>n.id==='c2c_route_guide'))],[3,17]);
+assert.deepEqual([...context.planningNoteDays(notes.cautions.find(n=>n.id==='rail_corridor_daylight'))],[11,17]);
+assert.deepEqual([...context.planningNoteDays(notes.cautions.find(n=>n.id==='mandai_pass_validity'))],[6,7,8]);
+assert.deepEqual([...context.planningNoteDays(notes.cautions.find(n=>n.id==='c2c_route_guide'))],[4,19]);
 context.renderPlanningNotes();
 assert.ok(node('planningGroups').innerHTML.includes('需要提前预订的景点'));
 assert.ok(node('planningGroups').innerHTML.includes('存在注意事项的景点'));

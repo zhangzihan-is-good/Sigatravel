@@ -10,6 +10,7 @@ const ORIGIN = 'https://zhangzihan-is-good.github.io';
 const expectedStatic = Object.keys(testing.PLAN.places).length;
 const planDays = new Set(testing.PLAN.days.map(day => day.dayNumber));
 const airportDay = testing.PLAN.days.find(day => day.placeIds.includes('jewel')).dayNumber;
+const nonAirportDay = testing.PLAN.days.find(day => day.dayNumber !== airportDay).dayNumber;
 const migrationNames = readdirSync(resolve(root, 'drizzle')).filter(name => name.endsWith('.sql')).sort();
 const sqlite = new DatabaseSync(':memory:');
 for (const name of migrationNames) sqlite.exec(readFileSync(resolve(root, 'drizzle', name), 'utf8'));
@@ -130,6 +131,60 @@ try {
       assert.equal(fixture.prepare('SELECT COUNT(*) AS c FROM search_results').get().c, 0);
     } finally { fixture.close(); }
   });
+  await test('airport-first day migration moves all saved days and preserves visits, chained anchors and other saved fields', async () => {
+    const fixture = new DatabaseSync(':memory:');
+    try {
+      const migration = '0008_airport_first_pass_days.sql';
+      assert.ok(migrationNames.includes(migration), 'the airport-first migration is appended');
+      for (const name of migrationNames.filter(name => name < migration)) fixture.exec(readFileSync(resolve(root, 'drizzle', name), 'utf8'));
+      const originalDaysByNewDay = [20, 1, 2, 3, 4, 5, 9, 13, 19, 6, 7, 8, 10, 11, 12, 14, 15, 16, 17, 18];
+      const newDayByOld = new Map(originalDaysByNewDay.map((oldDay, index) => [oldDay, index + 1]));
+      const originalAnchors = ['fort_canning', 'marina_south_pier', 'jurong_lake_gardens', 'tai_wah_hong_lim', 'singapore_zoo', 'botanic_gardens', 'kranji_rail_entry', 'artscience_museum', 'rainforest_east', 'kent_ridge', 'ya_kun_vivocity', 'macritchie_start', 'bird_paradise', 'haw_par_villa', 'bukit_timah_visitor', 'oceanarium', 'bishan', 'east_coast_east_reference', 'ntu_hive', 'jewel'];
+      const timestamp = '2026-12-15T01:02:03.000Z';
+      const insert = fixture.prepare('INSERT INTO custom_places (id, name, lat, lng, kind, day_number, after_place_id, source_url, osm_type, osm_id, added_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)');
+      for (let oldDay = 1; oldDay <= 20; oldDay++) {
+        const nodeId = String(93000000 + oldDay), wayId = String(94000000 + oldDay), savedId = 'custom_node_' + nodeId;
+        insert.run(savedId, 'Saved restaurant on original day ' + oldDay, 1.25 + oldDay / 1000, 103.8 + oldDay / 1000, 'restaurant', oldDay, originalAnchors[oldDay - 1], 'https://www.openstreetmap.org/node/' + nodeId, 'node', nodeId, timestamp);
+        insert.run('custom_way_' + wayId, 'Chained stop on original day ' + oldDay, 1.26 + oldDay / 1000, 103.81 + oldDay / 1000, 'attraction', oldDay, savedId, 'https://www.openstreetmap.org/way/' + wayId, 'way', wayId, `2026-12-15T01:03:${String(oldDay).padStart(2, '0')}.000Z`);
+        fixture.prepare('INSERT INTO visits (place_id, visited_at) VALUES (?, ?)').run(savedId, `2026-12-15T02:00:${String(oldDay).padStart(2, '0')}.000Z`);
+      }
+      for (const placeId of ['jewel', 'fort_canning', 'custom_way_478355767']) fixture.prepare('INSERT INTO visits (place_id, visited_at) VALUES (?, ?)').run(placeId, timestamp);
+      fixture.prepare('INSERT INTO progress_state (id, revision, updated_at) VALUES (1, ?, ?)').run(37, timestamp);
+      fixture.prepare('INSERT INTO search_cache (cache_key, payload, expires_at) VALUES (?, ?, ?)').run('old_day_order', '{"suggestedDay":20}', now + 100000);
+      fixture.prepare('INSERT INTO search_results (id, query_key, kind, payload, expires_at, created_at) VALUES (?, ?, ?, ?, ?, ?)').run('old_day_result', 'old_day_order', 'restaurant', '{"suggestedDay":20}', now + 100000, timestamp);
+      const before = fixture.prepare('SELECT * FROM custom_places ORDER BY id').all();
+      const visits = fixture.prepare('SELECT * FROM visits ORDER BY place_id').all();
+      fixture.exec(readFileSync(resolve(root, 'drizzle', migration), 'utf8'));
+      const after = fixture.prepare('SELECT * FROM custom_places ORDER BY id').all();
+      assert.deepEqual(after.map(row => ({ ...row })), before.map(row => ({ ...row, day_number: newDayByOld.get(row.day_number) })));
+      assert.equal(after.length, 40, 'every original day and its chained stop survive');
+      assert.equal(new Set(after.map(row => row.day_number)).size, 20, 'the remap remains a bijection');
+      for (let oldDay = 1; oldDay <= 20; oldDay++) {
+        const first = after.find(row => row.id === 'custom_node_' + (93000000 + oldDay));
+        const chained = after.find(row => row.id === 'custom_way_' + (94000000 + oldDay));
+        assert.equal(first.after_place_id, originalAnchors[oldDay - 1]);
+        assert.equal(chained.after_place_id, first.id); assert.equal(chained.day_number, first.day_number);
+      }
+      assert.equal(after.find(row => row.after_place_id === 'jewel').day_number, 1);
+      assert.deepEqual(['singapore_zoo', 'rainforest_east', 'bird_paradise'].map(anchor => after.find(row => row.after_place_id === anchor).day_number), [6, 7, 8]);
+      assert.deepEqual(fixture.prepare('SELECT * FROM visits ORDER BY place_id').all(), visits);
+      const revision = fixture.prepare('SELECT * FROM progress_state').get();
+      assert.equal(revision.revision, 38); assert.notEqual(revision.updated_at, timestamp);
+      assert.match(revision.updated_at, /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}\.\d{3}Z$/);
+      assert.equal(fixture.prepare('SELECT COUNT(*) AS c FROM search_cache').get().c, 0);
+      assert.equal(fixture.prepare('SELECT COUNT(*) AS c FROM search_results').get().c, 0);
+    } finally { fixture.close(); }
+  });
+  await test('airport-first day migration leaves a fresh database without seeded visits, saved places or progress state', async () => {
+    const fixture = new DatabaseSync(':memory:');
+    try {
+      const migration = '0008_airport_first_pass_days.sql';
+      for (const name of migrationNames.filter(name => name < migration)) fixture.exec(readFileSync(resolve(root, 'drizzle', name), 'utf8'));
+      assert.equal(fixture.prepare('SELECT COUNT(*) AS c FROM progress_state').get().c, 0);
+      fixture.exec(readFileSync(resolve(root, 'drizzle', migration), 'utf8'));
+      for (const table of ['visits', 'custom_places', 'progress_state']) assert.equal(fixture.prepare('SELECT COUNT(*) AS c FROM ' + table).get().c, 0, table + ' remains empty');
+    } finally { fixture.close(); }
+  });
   await test('promoted formal stops retain their original place IDs for shared marking without candidate rows', async () => {
     for (const placeId of ['custom_way_45098520', 'custom_way_478355767']) {
       assert.ok(testing.PLAN.places[placeId], placeId + ' is a formal itinerary place');
@@ -232,7 +287,7 @@ try {
     assert.equal((await api('/api/places', { searchResultId: 'sr_unknown', kind: 'attraction', dayNumber: 1, afterPlaceId: null })).status, 404);
     assert.equal((await api('/api/places', { searchResultId: attractionResult.id, kind: 'restaurant', dayNumber: 1 })).status, 400);
     assert.equal((await api('/api/places', { searchResultId: restaurantResult.id, kind: 'restaurant', dayNumber: 99 })).status, 400);
-    assert.equal((await api('/api/places', { searchResultId: restaurantResult.id, kind: 'restaurant', dayNumber: 1, afterPlaceId: 'jewel' })).status, 400);
+    assert.equal((await api('/api/places', { searchResultId: restaurantResult.id, kind: 'restaurant', dayNumber: nonAirportDay, afterPlaceId: 'jewel' })).status, 400);
     assert.equal((await api('/api/places', { searchResultId: restaurantResult.id, kind: 'restaurant', dayNumber: 1, lat: 2 })).status, 400);
   });
   await test('custom addition is idempotent and can be marked across separate reads', async () => {
@@ -281,12 +336,12 @@ try {
       assert.deepEqual((await api('/api/progress')).body.visited, before.visited);
     } finally { sqlite.exec('DROP TRIGGER fail_progress_update'); }
   });
-  await test('a verified custom place can be saved to the new Day 20 and marked normally', async () => {
-    assert.ok(planDays.has(20)); assert.equal(airportDay, 20);
-    const result = await api('/api/places', { searchResultId: restaurantResult.id, kind: 'restaurant', dayNumber: 20, afterPlaceId: 'jewel' });
-    assert.equal(result.status, 200); assert.equal(result.body.place.dayNumber, 20); assert.equal(result.body.place.afterPlaceId, 'jewel');
+  await test('a verified custom place can be saved to the first airport day and marked normally', async () => {
+    assert.ok(planDays.has(airportDay)); assert.equal(airportDay, 1);
+    const result = await api('/api/places', { searchResultId: restaurantResult.id, kind: 'restaurant', dayNumber: airportDay, afterPlaceId: 'jewel' });
+    assert.equal(result.status, 200); assert.equal(result.body.place.dayNumber, airportDay); assert.equal(result.body.place.afterPlaceId, 'jewel');
     const placeId = result.body.place.id;
-    assert.ok((await api('/api/places')).body.places.some(place => place.id === placeId && place.dayNumber === 20));
+    assert.ok((await api('/api/places')).body.places.some(place => place.id === placeId && place.dayNumber === airportDay));
     assert.equal((await api('/api/progress', { placeId })).status, 200);
     assert.equal((await api('/api/progress', { placeId }, undefined, 'DELETE')).status, 200);
     assert.equal((await api('/api/places', { searchResultId: restaurantResult.id, kind: 'restaurant', dayNumber: 21, afterPlaceId: null })).status, 400);

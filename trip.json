@@ -4,7 +4,7 @@
   "dateMode": "relative",
   "startDate": null,
   "colorScheme": "forest-cream-coral",
-  "sourceName": "新加坡19天共享旅行计划",
+  "sourceName": "新加坡20天共享旅行计划",
   "sourceVerifiedAt": "2026-12-16",
   "coordinateSystem": "WGS-84",
   "summary": {
@@ -36,9 +36,9 @@
   "hotelAreas": [],
   "disclaimer": "本页沿用已整理的旅行规划。景点开放、施工、演出、交通与地图坐标均为参考，可能随时间变化；请在实际出行前通过官方公告和地图核对。虚线只表示地点顺序，不是可直接导航的步行轨迹；当前没有已预订的机票、酒店或门票。 所有访客提交的已看过标记会汇总到同一份公开共享进度。",
   "tips": [
-    "Day 1按首个完整游玩日计算；抵离交通待定，机场半天可按航班另行调整。",
+    "Day 1先安排星耀樟宜与机场双滑梯，之后再进入市区行程；具体日期与抵离航班尚未确定，机场当天的时间窗口可按实际到达和交通安排调整。",
     "已移除原有两天休整安排；如遇疲劳或雷雨，可按需要另加休整日。",
-    "Day 15登山与铁路段较累，可另加休整日安排登山。",
+    "Day 17登山与铁路段较累，可另加休整日安排登山。",
     "徒步按现场封闭标识绕行；工程段不视为已经完成。",
     "地图显示真实地理点位与顺序示意；园内动线、出入口和门到门路线需另行核对。"
   ],
@@ -46,37 +46,37 @@
     {
       "item": "核对万礼动物园与河川生态园门票、展示和亚马孙河探索条件",
       "leadDays": 7,
-      "dayNumber": 5
-    },
-    {
-      "item": "核对Future World时段票、双温室维护日与夜间活动封区",
-      "leadDays": 7,
-      "dayNumber": 8
+      "dayNumber": 6
     },
     {
       "item": "确认雨林探险园东西两区开放与选做活动条件",
       "leadDays": 7,
-      "dayNumber": 9
-    },
-    {
-      "item": "核对环球影城营业时间、门票与项目维护",
-      "leadDays": 7,
-      "dayNumber": 11
-    },
-    {
-      "item": "核对TreeTop Walk开放日，避开非公假周一",
-      "leadDays": 3,
-      "dayNumber": 12
+      "dayNumber": 7
     },
     {
       "item": "确认飞禽公园、夜间动物园票务与游园时段",
       "leadDays": 7,
-      "dayNumber": 13
+      "dayNumber": 8
+    },
+    {
+      "item": "核对Future World时段票、双温室维护日与夜间活动封区",
+      "leadDays": 7,
+      "dayNumber": 12
+    },
+    {
+      "item": "核对环球影城营业时间、门票与项目维护",
+      "leadDays": 7,
+      "dayNumber": 14
+    },
+    {
+      "item": "核对TreeTop Walk开放日，避开非公假周一",
+      "leadDays": 3,
+      "dayNumber": 15
     },
     {
       "item": "匹配海洋馆营业日历、心之音与时光之翼场次",
       "leadDays": 7,
-      "dayNumber": 16
+      "dayNumber": 18
     },
     {
       "item": "复核铁路走廊、南部山脊、拉柏多和东海岸施工公告",
@@ -90,6 +90,114 @@
   "days": [
     {
       "dayNumber": 1,
+      "date": null,
+      "weekday": "",
+      "theme": "雨漩涡与机场双滑梯",
+      "region": "Jewel·樟宜T3公共区",
+      "kind": "city",
+      "effort": "适中",
+      "distanceNote": "机场公共区大半日；Jewel与T3转场已留30分钟",
+      "slots": [
+        {
+          "id": "d20-s1",
+          "name": "星耀樟宜 · Rain Vortex雨漩涡",
+          "time": "10:30–12:00",
+          "period": "morning",
+          "review": "看Rain Vortex室内瀑布与Shiseido Forest Valley，原机场喷泉项目在此明确列出。",
+          "mapRole": "poi",
+          "placeIds": [
+            "jewel"
+          ],
+          "photo": null,
+          "rating": null,
+          "needsBooking": false,
+          "leadDays": 0,
+          "lat": 1.3602194,
+          "lng": 103.9896831
+        },
+        {
+          "id": "d20-s2",
+          "name": "午餐、寄存行李与前往L5",
+          "time": "12:00–12:45",
+          "period": "noon",
+          "review": "留出午餐和上楼时间；滑梯不允许行李箱，先按需要寄存。",
+          "mapRole": "event",
+          "placeIds": [],
+          "photo": null,
+          "rating": null,
+          "needsBooking": false,
+          "leadDays": 0
+        },
+        {
+          "id": "d20-s3",
+          "name": "Jewel L5 · Discovery Slides",
+          "time": "12:45–13:30",
+          "period": "noon",
+          "review": "在Canopy Park体验Discovery Slides，需Canopy Park门票；最低身高110厘米，包脚鞋，行李先寄存。此时间段沿用Jewel建筑范围点，滑梯位于L5。",
+          "mapRole": "poi",
+          "placeIds": [
+            "jewel"
+          ],
+          "photo": null,
+          "rating": null,
+          "needsBooking": true,
+          "leadDays": 0,
+          "lat": 1.3602194,
+          "lng": 103.9896831
+        },
+        {
+          "id": "d20-s4",
+          "name": "Jewel → T3公共区连廊转场",
+          "time": "13:30–14:00",
+          "period": "noon",
+          "review": "按T3／Crowne Plaza连廊指示步行；30分钟含上下楼及找滑梯入口的缓冲，不是纯步行时间。",
+          "mapRole": "event",
+          "placeIds": [],
+          "photo": null,
+          "rating": null,
+          "needsBooking": false,
+          "leadDays": 0
+        },
+        {
+          "id": "d20-s5",
+          "name": "The Slide@T3 · 四层高大滑梯",
+          "time": "14:00–15:00",
+          "period": "noon",
+          "review": "到T3公共区L1主滑梯；需Changi App中的Changi Rewards二维码兑换。穿长裤和包脚鞋，不穿短裤、裙子、凉鞋或Crocs；按身高及现场规则体验。",
+          "mapRole": "poi",
+          "placeIds": [
+            "slide_t3"
+          ],
+          "photo": null,
+          "rating": null,
+          "needsBooking": false,
+          "leadDays": 0,
+          "lat": 1.3545752,
+          "lng": 103.9854051
+        },
+        {
+          "id": "d20-s6",
+          "name": "取行李与前往酒店的出发缓冲",
+          "time": "15:00–15:30",
+          "period": "noon",
+          "review": "取回寄存行李，准备前往酒店或下一站。15:00–15:30只作出发前缓冲，机场至酒店的完整交通时间另留；本日作为行程开场，尚未绑定具体抵达航班。",
+          "mapRole": "event",
+          "placeIds": [],
+          "photo": null,
+          "rating": null,
+          "needsBooking": false,
+          "leadDays": 0
+        }
+      ],
+      "tips": [
+        "两个滑梯不是同一处：Discovery Slides在Jewel L5，The Slide@T3在T3公共区。穿长裤和包脚鞋可兼顾两处，T3明确不接受短裤、裙子或洞洞鞋。",
+        "Day 1暂以10:30–15:30安排机场公共区游玩，未绑定具体航班；如当天抵达，先为入境和提取行李留足时间，再按实际到达顺延。若直接从机场开始，可游玩后前往酒店，无需先到酒店再折返；若另有当天航班，值机、安检和航站楼交通也须另留。"
+      ],
+      "dining": [],
+      "mealStatus": "未新增餐厅；保留原稿用餐空档与自备便餐安排。"
+    },
+    {
+      "dayNumber": 2,
       "date": null,
       "weekday": "",
       "theme": "历史城区与Jigger & Pony之夜",
@@ -334,15 +442,15 @@
         }
       ],
       "tips": [
-        "Jigger & Pony安排在克拉码头与松发晚餐之后，计划19:00–20:30；具体日期确定后通过官方入口订位，当前尚未预订。翌日08:30从滨海南码头开始，晚间适时回酒店休息。",
-        "午餐选90 Stamford Road #01-73的SMU Ayam Taliwang分店，随后到Fortune Centre二楼#02-08吃一家人甜品。甜品是下午加餐，不替代正餐；周二休息，确定日期后若Day 1为周二，应把甜品移到有空档的非周二城市日，并复核门店当日公告。各段步行时间为规划预留，排队较长时优先保证后续转场。",
+        "Jigger & Pony安排在克拉码头与松发晚餐之后，计划19:00–20:30；具体日期确定后通过官方入口订位，当前尚未预订。翌日Day 3于08:30从滨海南码头开始，晚间适时回酒店休息。",
+        "午餐选90 Stamford Road #01-73的SMU Ayam Taliwang分店，随后到Fortune Centre二楼#02-08吃一家人甜品。甜品是下午加餐，不替代正餐；周二休息，确定日期后若Day 2为周二，应把甜品移到有空档的非周二城市日，并复核门店当日公告。各段步行时间为规划预留，排队较长时优先保证后续转场。",
         "松发选择11 New Bridge Road #01-01店。17:30–18:30是计划用餐窗口，现场可能排队；若等位较长，优先保证后续酒吧已确认的订位时间，必要时提前结束河畔散步。"
       ],
       "dining": [],
       "mealStatus": "午餐：SMU Ayam Taliwang椰浆饭；晚餐：新桥路松发肉骨茶；Fortune Centre一家人甜品作为下午加餐。"
     },
     {
-      "dayNumber": 2,
+      "dayNumber": 3,
       "date": null,
       "weekday": "",
       "theme": "滨海南码头、市政区与海湾地标",
@@ -504,7 +612,7 @@
       "mealStatus": "未新增餐厅；保留原稿用餐空档与自备便餐安排。"
     },
     {
-      "dayNumber": 3,
+      "dayNumber": 4,
       "date": null,
       "weekday": "",
       "theme": "跨岛步道西半程",
@@ -588,7 +696,7 @@
       "effortNote": "跨岛步道西段按全天约10–11小时准备，可能是两段中更长的一段，长时间户外行走的负担高。实际里程仍待确定起终点后核算。"
     },
     {
-      "dayNumber": 4,
+      "dayNumber": 5,
       "date": null,
       "weekday": "",
       "theme": "文化街区",
@@ -820,13 +928,13 @@
       "tips": [
         "这是街区较集中的一天，若更喜欢慢逛，可另加休整日拆成两天。",
         "黄亚细晚餐安排在18:45，官网当前最后点单20:30；若街区游览延误，先确认能否及时抵店。",
-        "大华早餐安排在07:30–08:20，选择531A Upper Cross Street二楼#02-16的芳林店；官网列周一休息。日期确定后若Day 4为周一，单独调换这顿早餐到营业日，并同步重排首站交通。酒店到芳林的时间为人工规划估计，需比原牛车水安排更早出发。"
+        "大华早餐安排在07:30–08:20，选择531A Upper Cross Street二楼#02-16的芳林店；官网列周一休息。日期确定后若Day 5为周一，单独调换这顿早餐到营业日，并同步重排首站交通。酒店到芳林的时间为人工规划估计，需比原牛车水安排更早出发。"
       ],
       "dining": [],
       "mealStatus": "早餐：芳林熟食中心大华肉脞面；午餐：老巴刹；晚餐：黄亚细肉骨茶仰光路店（208 Rangoon Road）。"
     },
     {
-      "dayNumber": 5,
+      "dayNumber": 6,
       "date": null,
       "weekday": "",
       "theme": "动物园与河川生态园",
@@ -884,13 +992,291 @@
         }
       ],
       "tips": [
-        "亚马孙河探索是园内项目，受天气、身高与当日票务影响，不保证当日必能乘坐。夜间动物园安排在Day 13，避免从早玩到深夜。"
+        "亚马孙河探索是园内项目，受天气、身高与当日票务影响，不保证当日必能乘坐。夜间动物园安排在Day 8，避免从早玩到深夜。"
       ],
       "dining": [],
       "mealStatus": "未新增餐厅；保留原稿用餐空档与自备便餐安排。"
     },
     {
-      "dayNumber": 6,
+      "dayNumber": 7,
+      "date": null,
+      "weekday": "",
+      "theme": "雨林探险园",
+      "region": "万礼东西区",
+      "kind": "wildlife",
+      "effort": "适中，晚间安排",
+      "distanceNote": "",
+      "slots": [
+        {
+          "id": "d9-s1",
+          "name": "Rainforest Wild Adventure EAST",
+          "time": "09:00–11:30",
+          "period": "morning",
+          "review": "Rainforest Wild Adventure EAST，动物栖息地与开放步道。",
+          "mapRole": "poi",
+          "placeIds": [
+            "rainforest_east"
+          ],
+          "photo": null,
+          "rating": null,
+          "needsBooking": true,
+          "leadDays": 7,
+          "lat": 1.4045637,
+          "lng": 103.7858712
+        },
+        {
+          "id": "d9-s2",
+          "name": "跨区与午餐",
+          "time": "11:30–13:00",
+          "period": "morning",
+          "review": "跨区与午餐；运营方提供园际免费接驳，亦有步行连接。",
+          "mapRole": "event",
+          "placeIds": [],
+          "photo": null,
+          "rating": null,
+          "needsBooking": false,
+          "leadDays": 0
+        },
+        {
+          "id": "d9-s3",
+          "name": "WEST",
+          "time": "13:00–15:30",
+          "period": "noon",
+          "review": "WEST，林间路线、洞穴与当天适合的观察点。",
+          "mapRole": "poi",
+          "placeIds": [
+            "rainforest_west"
+          ],
+          "photo": null,
+          "rating": null,
+          "needsBooking": true,
+          "leadDays": 7,
+          "lat": 1.4093902,
+          "lng": 103.7817387
+        },
+        {
+          "id": "d9-return-hotel",
+          "name": "从万礼返城回酒店",
+          "time": "15:30–16:30",
+          "period": "noon",
+          "review": "结束雨林探险园后返回Days Inn Novena酒店一带；此处为规划交通预留，并非实时导航。若公共交通耗时较长，相应顺延休息与晚餐。",
+          "mapRole": "event",
+          "placeIds": [],
+          "photo": null,
+          "rating": null,
+          "needsBooking": false,
+          "leadDays": 0
+        },
+        {
+          "id": "d9-hotel-rest",
+          "name": "回酒店休息与降温",
+          "time": "16:30–17:30",
+          "period": "noon",
+          "review": "预留一小时室内休息、补水与整理，恢复体力后再出发去芽笼吃晚餐。",
+          "mapRole": "event",
+          "placeIds": [],
+          "photo": null,
+          "rating": null,
+          "needsBooking": false,
+          "leadDays": 0
+        },
+        {
+          "id": "d9-to-tan-ser-seng",
+          "name": "前往芽笼陈生成",
+          "time": "17:30–18:15",
+          "period": "evening",
+          "review": "从诺维娜酒店一带前往29 Lorong Bachok，预留公共交通、步行与找店缓冲；时长为规划估计。",
+          "mapRole": "event",
+          "placeIds": [],
+          "photo": null,
+          "rating": null,
+          "needsBooking": false,
+          "leadDays": 0
+        },
+        {
+          "id": "d9-tan-ser-seng-dinner",
+          "name": "陈生成山瑞补品（芽笼）· 晚餐",
+          "time": "18:15–19:15",
+          "period": "evening",
+          "review": "选择29 Lorong Bachok的芽笼店，按口味点汤品及配餐。店方目前列最后点单20:00；堂食不接受订位，需现场排队。",
+          "mapRole": "poi",
+          "placeIds": [
+            "tan_ser_seng_geylang"
+          ],
+          "photo": null,
+          "rating": null,
+          "needsBooking": false,
+          "leadDays": 0,
+          "lat": 1.3140899,
+          "lng": 103.8799322,
+          "meal": "dinner"
+        }
+      ],
+      "tips": [
+        "截图中的Rainforest Wild ASIA现对应WEST，官网现为东西两区。Adventure+活动可按体力选择，未默认安排所有高空项目或额外付费体验；下午不再叠飞禽公园。",
+        "陈生成安排在返城休息后，选择29 Lorong Bachok的芽笼店。官网列每日11:00–20:30、最后点单20:00，春节休息；堂食不接受订位，请给现场排队留余地。交通预留不是实时车程，若返城较慢可顺延晚餐，并先核对最后点单时间。"
+      ],
+      "dining": [],
+      "mealStatus": "午餐保留园区跨区用餐空档；晚餐安排陈生成山瑞补品芽笼店（29 Lorong Bachok），与Day 20明辉田鸡粥分开两天享用。",
+      "effortNote": "雨林游览仍在15:30收尾，返城后留出酒店休息，再去芽笼吃晚餐；增加一次晚间转场，未叠加新的长距离徒步。"
+    },
+    {
+      "dayNumber": 8,
+      "date": null,
+      "weekday": "",
+      "theme": "飞禽公园与夜间动物园",
+      "region": "万礼",
+      "kind": "wildlife",
+      "effort": "适中，晚归",
+      "distanceNote": "",
+      "slots": [
+        {
+          "id": "d13-s1",
+          "name": "Bird Paradise",
+          "time": "13:00–17:00",
+          "period": "noon",
+          "review": "Bird Paradise，覆盖企鹅湾、红鹳相关栖息地、开放鸟舍与一场当天合适的鸟类展示。",
+          "mapRole": "poi",
+          "placeIds": [
+            "bird_paradise"
+          ],
+          "photo": null,
+          "rating": null,
+          "needsBooking": true,
+          "leadDays": 7,
+          "lat": 1.4054734,
+          "lng": 103.7814311
+        },
+        {
+          "id": "d13-s2",
+          "name": "晚餐、休息与东西区转场",
+          "time": "17:00–18:30",
+          "period": "noon",
+          "review": "晚餐、休息与东西区转场；具体餐厅待补。",
+          "mapRole": "event",
+          "placeIds": [],
+          "photo": null,
+          "rating": null,
+          "needsBooking": false,
+          "leadDays": 0
+        },
+        {
+          "id": "d13-s3",
+          "name": "Night Safari",
+          "time": "19:00–22:00",
+          "period": "evening",
+          "review": "Night Safari，游园车及开放夜间步道。",
+          "mapRole": "poi",
+          "placeIds": [
+            "night_safari"
+          ],
+          "photo": null,
+          "rating": null,
+          "needsBooking": true,
+          "leadDays": 7,
+          "lat": 1.4037894,
+          "lng": 103.7891236
+        }
+      ],
+      "tips": [
+        "夜间园区入口和步道／游园车启动时间不同，按19:00开始主要游览安排。翌日Day 9安排10:00开始的南洋理工大学参观，给晚归后保留休息，不紧接清晨长徒步。"
+      ],
+      "dining": [],
+      "mealStatus": "未新增餐厅；保留原稿用餐空档与自备便餐安排。"
+    },
+    {
+      "dayNumber": 9,
+      "date": null,
+      "weekday": "",
+      "theme": "南洋理工大学与诺维娜叻沙",
+      "region": "南洋理工大学 · 诺维娜",
+      "kind": "city",
+      "effort": "适中",
+      "distanceNote": "校园外观与公共区域自助散步；下午返城休息，傍晚在诺维娜用餐",
+      "slots": [
+        {
+          "id": "d19-s1",
+          "name": "南洋理工大学 · The Hive／UOB Innovation Hub",
+          "time": "10:00–11:30",
+          "period": "morning",
+          "review": "参观NTU标志性蜂巢建筑外观及当天开放公共区域，沿官方校园自助路线散步；教学、实验与受控楼层不默认开放。",
+          "mapRole": "poi",
+          "placeIds": [
+            "ntu_hive"
+          ],
+          "photo": null,
+          "rating": null,
+          "needsBooking": false,
+          "leadDays": 0,
+          "lat": 1.34323345,
+          "lng": 103.6827198
+        },
+        {
+          "id": "d19-s2",
+          "name": "午餐与校园公共空间慢逛",
+          "time": "11:30–13:00",
+          "period": "noon",
+          "review": "留出午餐及休息，按体力选择周边公共道路或云南园一带散步；不影响校园教学。之后从容返程。",
+          "mapRole": "event",
+          "placeIds": [],
+          "photo": null,
+          "rating": null,
+          "needsBooking": false,
+          "leadDays": 0
+        },
+        {
+          "id": "d19-return-and-rest",
+          "name": "返城并回酒店休息",
+          "time": "13:00–17:15",
+          "period": "noon",
+          "review": "保留从NTU云南校区返回市区、回酒店及下午休息的时间，不在返程后追加长距离游览。",
+          "mapRole": "event",
+          "placeIds": [],
+          "photo": null,
+          "rating": null,
+          "needsBooking": false,
+          "leadDays": 0
+        },
+        {
+          "id": "d19-to-united-square",
+          "name": "前往United Square",
+          "time": "17:15–18:00",
+          "period": "noon",
+          "review": "从酒店前往诺维娜附近的United Square，留出步行或公共交通与寻找#01-K1店铺的缓冲。",
+          "mapRole": "event",
+          "placeIds": [],
+          "photo": null,
+          "rating": null,
+          "needsBooking": false,
+          "leadDays": 0
+        },
+        {
+          "id": "d19-laksa-dinner",
+          "name": "328加东叻沙（United Square）· 晚餐",
+          "time": "18:00–19:00",
+          "period": "evening",
+          "review": "在United Square、101 Thomson Road #01-K1吃328叻沙晚餐；选择这家分店，按19:30前结束用餐留出缓冲。",
+          "mapRole": "poi",
+          "placeIds": [
+            "laksa328_united_square"
+          ],
+          "photo": null,
+          "rating": null,
+          "needsBooking": false,
+          "leadDays": 0,
+          "lat": 1.3171615,
+          "lng": 103.8436059
+        }
+      ],
+      "tips": [
+        "南洋理工大学在西部，校园参观保留半天，下午返城休息后再去诺维娜早点吃晚餐。校园建筑内是否可进入以现场开放范围为准，尊重上课、办公及拍摄限制。",
+        "328安排的是United Square #01-K1分店。品牌与商场关门时间表述略有差异，计划18:00–19:00用餐，避免临近最后点单才到店。"
+      ],
+      "dining": [],
+      "mealStatus": "午餐在校内或返程沿途自选；晚餐：United Square的328加东叻沙（101 Thomson Road，#01-K1）。"
+    },
+    {
+      "dayNumber": 10,
       "date": null,
       "weekday": "",
       "theme": "植物园、乌节路与本土设计",
@@ -1024,7 +1410,7 @@
       "mealStatus": "下午加餐：高岛屋B2 Food Hall的豐富 Feng Food Express；当天早餐、午餐和晚餐自选，未新增正餐店。"
     },
     {
-      "dayNumber": 7,
+      "dayNumber": 11,
       "date": null,
       "weekday": "",
       "theme": "铁路走廊北段",
@@ -1082,13 +1468,13 @@
         }
       ],
       "tips": [
-        "暂按约10–12公里量级加进出路程准备，实际距离须以确定入口后的地图核算。铁路历史主线的另一半放在Day 15。"
+        "暂按约10–12公里量级加进出路程准备，实际距离须以确定入口后的地图核算。铁路历史主线的另一半放在Day 17。"
       ],
       "dining": [],
       "mealStatus": "未新增餐厅；保留原稿用餐空档与自备便餐安排。"
     },
     {
-      "dayNumber": 8,
+      "dayNumber": 12,
       "date": null,
       "weekday": "",
       "theme": "金沙、双温室与两场夜景",
@@ -1237,130 +1623,7 @@
       "mealStatus": "未新增餐厅；保留原稿用餐空档与自备便餐安排。"
     },
     {
-      "dayNumber": 9,
-      "date": null,
-      "weekday": "",
-      "theme": "雨林探险园",
-      "region": "万礼东西区",
-      "kind": "wildlife",
-      "effort": "适中，晚间安排",
-      "distanceNote": "",
-      "slots": [
-        {
-          "id": "d9-s1",
-          "name": "Rainforest Wild Adventure EAST",
-          "time": "09:00–11:30",
-          "period": "morning",
-          "review": "Rainforest Wild Adventure EAST，动物栖息地与开放步道。",
-          "mapRole": "poi",
-          "placeIds": [
-            "rainforest_east"
-          ],
-          "photo": null,
-          "rating": null,
-          "needsBooking": true,
-          "leadDays": 7,
-          "lat": 1.4045637,
-          "lng": 103.7858712
-        },
-        {
-          "id": "d9-s2",
-          "name": "跨区与午餐",
-          "time": "11:30–13:00",
-          "period": "morning",
-          "review": "跨区与午餐；运营方提供园际免费接驳，亦有步行连接。",
-          "mapRole": "event",
-          "placeIds": [],
-          "photo": null,
-          "rating": null,
-          "needsBooking": false,
-          "leadDays": 0
-        },
-        {
-          "id": "d9-s3",
-          "name": "WEST",
-          "time": "13:00–15:30",
-          "period": "noon",
-          "review": "WEST，林间路线、洞穴与当天适合的观察点。",
-          "mapRole": "poi",
-          "placeIds": [
-            "rainforest_west"
-          ],
-          "photo": null,
-          "rating": null,
-          "needsBooking": true,
-          "leadDays": 7,
-          "lat": 1.4093902,
-          "lng": 103.7817387
-        },
-        {
-          "id": "d9-return-hotel",
-          "name": "从万礼返城回酒店",
-          "time": "15:30–16:30",
-          "period": "noon",
-          "review": "结束雨林探险园后返回Days Inn Novena酒店一带；此处为规划交通预留，并非实时导航。若公共交通耗时较长，相应顺延休息与晚餐。",
-          "mapRole": "event",
-          "placeIds": [],
-          "photo": null,
-          "rating": null,
-          "needsBooking": false,
-          "leadDays": 0
-        },
-        {
-          "id": "d9-hotel-rest",
-          "name": "回酒店休息与降温",
-          "time": "16:30–17:30",
-          "period": "noon",
-          "review": "预留一小时室内休息、补水与整理，恢复体力后再出发去芽笼吃晚餐。",
-          "mapRole": "event",
-          "placeIds": [],
-          "photo": null,
-          "rating": null,
-          "needsBooking": false,
-          "leadDays": 0
-        },
-        {
-          "id": "d9-to-tan-ser-seng",
-          "name": "前往芽笼陈生成",
-          "time": "17:30–18:15",
-          "period": "evening",
-          "review": "从诺维娜酒店一带前往29 Lorong Bachok，预留公共交通、步行与找店缓冲；时长为规划估计。",
-          "mapRole": "event",
-          "placeIds": [],
-          "photo": null,
-          "rating": null,
-          "needsBooking": false,
-          "leadDays": 0
-        },
-        {
-          "id": "d9-tan-ser-seng-dinner",
-          "name": "陈生成山瑞补品（芽笼）· 晚餐",
-          "time": "18:15–19:15",
-          "period": "evening",
-          "review": "选择29 Lorong Bachok的芽笼店，按口味点汤品及配餐。店方目前列最后点单20:00；堂食不接受订位，需现场排队。",
-          "mapRole": "poi",
-          "placeIds": [
-            "tan_ser_seng_geylang"
-          ],
-          "photo": null,
-          "rating": null,
-          "needsBooking": false,
-          "leadDays": 0,
-          "lat": 1.3140899,
-          "lng": 103.8799322,
-          "meal": "dinner"
-        }
-      ],
-      "tips": [
-        "截图中的Rainforest Wild ASIA现对应WEST，官网现为东西两区。Adventure+活动可按体力选择，未默认安排所有高空项目或额外付费体验；下午不再叠飞禽公园。",
-        "陈生成安排在返城休息后，选择29 Lorong Bachok的芽笼店。官网列每日11:00–20:30、最后点单20:00，春节休息；堂食不接受订位，请给现场排队留余地。交通预留不是实时车程，若返城较慢可顺延晚餐，并先核对最后点单时间。"
-      ],
-      "dining": [],
-      "mealStatus": "午餐保留园区跨区用餐空档；晚餐安排陈生成山瑞补品芽笼店（29 Lorong Bachok），与Day 18明辉田鸡粥分开两天享用。",
-      "effortNote": "雨林游览仍在15:30收尾，返城后留出酒店休息，再去芽笼吃晚餐；增加一次晚间转场，未叠加新的长距离徒步。"
-    },
-    {
-      "dayNumber": 10,
+      "dayNumber": 13,
       "date": null,
       "weekday": "",
       "theme": "南部山脊与丹戎海滩晚餐",
@@ -1507,7 +1770,7 @@
       "mealStatus": "午餐：12:30–14:00观景与途中休息时吃自备便餐；晚餐：Tanjong Beach Club，16:30–18:00，日期确定后订位。"
     },
     {
-      "dayNumber": 11,
+      "dayNumber": 14,
       "date": null,
       "weekday": "",
       "theme": "环球影城与怡丰城美食",
@@ -1595,14 +1858,14 @@
         }
       ],
       "tips": [
-        "实际营业时间、项目维护与排队影响很大，10:00–18:00仅为全天游玩窗口。当天不再赶海洋馆；海滩和夜间演出放在Day 16。",
+        "实际营业时间、项目维护与排队影响很大，10:00–18:00仅为全天游玩窗口。当天不再赶海洋馆；海滩和夜间演出放在Day 18。",
         "早餐先在怡丰城亚坤吃，环球影城结束后再回怡丰城吃咖喱饭；不为用餐中途离岛再返园。若离园较晚，晚餐窗口相应顺延，并先确认餐厅当天营业。"
       ],
       "dining": [],
       "mealStatus": "早餐：怡丰城亚坤（B2-K28）；晚餐：怡丰城美芝律剪刀剪咖喱饭（B2-23A）；午餐在园内自选。"
     },
     {
-      "dayNumber": 12,
+      "dayNumber": 15,
       "date": null,
       "weekday": "",
       "theme": "麦里芝徒步与Nutmeg & Clove之夜",
@@ -1755,78 +2018,14 @@
       ],
       "tips": [
         "完整环线约10.3公里，不能把吊桥250米当成整个项目距离。周一非公假吊桥关闭，这一天须与室内或街区日调换。若需减量，可改Windsor起终点约7公里路线，约3–4小时。",
-        "徒步后先回酒店休息，再到津津餐室吃晚餐，之后去Nutmeg & Clove；翌日飞禽公园从13:00开始。本晚约20:30收尾，具体日期确定后再订位。",
+        "徒步后先回酒店休息，再到津津餐室吃晚餐，之后去Nutmeg & Clove；翌日Day 16从10:00开始游览虎豹别墅。本晚约20:30收尾，具体日期确定后再订位。",
         "津津餐室近期到店报道列周一休息，营业时段资料有差异；确定日期时与树顶吊桥的闭桥日一并核对。"
       ],
       "dining": [],
       "mealStatus": "晚餐安排在津津餐室（19 Purvis Street），餐后步行接Nutmeg & Clove；早餐和徒步午餐按原计划自备或自选。"
     },
     {
-      "dayNumber": 13,
-      "date": null,
-      "weekday": "",
-      "theme": "飞禽公园与夜间动物园",
-      "region": "万礼",
-      "kind": "wildlife",
-      "effort": "适中，晚归",
-      "distanceNote": "",
-      "slots": [
-        {
-          "id": "d13-s1",
-          "name": "Bird Paradise",
-          "time": "13:00–17:00",
-          "period": "noon",
-          "review": "Bird Paradise，覆盖企鹅湾、红鹳相关栖息地、开放鸟舍与一场当天合适的鸟类展示。",
-          "mapRole": "poi",
-          "placeIds": [
-            "bird_paradise"
-          ],
-          "photo": null,
-          "rating": null,
-          "needsBooking": true,
-          "leadDays": 7,
-          "lat": 1.4054734,
-          "lng": 103.7814311
-        },
-        {
-          "id": "d13-s2",
-          "name": "晚餐、休息与东西区转场",
-          "time": "17:00–18:30",
-          "period": "noon",
-          "review": "晚餐、休息与东西区转场；具体餐厅待补。",
-          "mapRole": "event",
-          "placeIds": [],
-          "photo": null,
-          "rating": null,
-          "needsBooking": false,
-          "leadDays": 0
-        },
-        {
-          "id": "d13-s3",
-          "name": "Night Safari",
-          "time": "19:00–22:00",
-          "period": "evening",
-          "review": "Night Safari，游园车及开放夜间步道。",
-          "mapRole": "poi",
-          "placeIds": [
-            "night_safari"
-          ],
-          "photo": null,
-          "rating": null,
-          "needsBooking": true,
-          "leadDays": 7,
-          "lat": 1.4037894,
-          "lng": 103.7891236
-        }
-      ],
-      "tips": [
-        "夜间园区入口和步道／游园车启动时间不同，按19:00开始主要游览安排。次日不设早晨长徒步。"
-      ],
-      "dining": [],
-      "mealStatus": "未新增餐厅；保留原稿用餐空档与自备便餐安排。"
-    },
-    {
-      "dayNumber": 14,
+      "dayNumber": 16,
       "date": null,
       "weekday": "",
       "theme": "虎豹别墅与拉柏多",
@@ -1921,7 +2120,7 @@
       "mealStatus": "晚餐安排在琼荣记海鲜Alexandra Village店（124 Bukit Merah Lane 1，#01-136）；午餐按原行程的休息与转场位置自选。"
     },
     {
-      "dayNumber": 15,
+      "dayNumber": 17,
       "date": null,
       "weekday": "",
       "theme": "武吉知马与铁路走廊中南段",
@@ -1951,10 +2150,10 @@
         },
         {
           "id": "d15-s2",
-          "name": "休息并转往Day 7收尾的Hillview／Upper Bukit Timah Truss Bridge一带",
+          "name": "休息并转往Day 11收尾的Hillview／Upper Bukit Timah Truss Bridge一带",
           "time": "09:15–10:15",
           "period": "morning",
-          "review": "休息并转往Day 7收尾的Hillview／Upper Bukit Timah Truss Bridge一带。",
+          "review": "休息并转往Day 11收尾的Hillview／Upper Bukit Timah Truss Bridge一带。",
           "mapRole": "event",
           "placeIds": [],
           "photo": null,
@@ -2020,7 +2219,7 @@
       "effortNote": "早晨登顶武吉知马后继续走铁路中南段，行走距离可能超过15公里；登山与长距离步行叠加，全天活动窗口约07:00–17:00。"
     },
     {
-      "dayNumber": 16,
+      "dayNumber": 18,
       "date": null,
       "weekday": "",
       "theme": "海洋馆、天际滑车与双沙滩夜景",
@@ -2189,24 +2388,24 @@
         "天际滑车与Skyride预留约1.5–2小时，排队或雷暴可能影响游玩；出现延误时缩短沙滩停留，保留心之音与时光之翼的候场缓冲。"
       ],
       "dining": [],
-      "mealStatus": "午餐与晚餐在圣淘沙岛内按路线自选；怡丰城剪刀剪咖喱饭已排在Day 11返程晚餐。"
+      "mealStatus": "午餐与晚餐在圣淘沙岛内按路线自选；怡丰城剪刀剪咖喱饭已排在Day 14返程晚餐。"
     },
     {
-      "dayNumber": 17,
+      "dayNumber": 19,
       "date": null,
       "weekday": "",
       "theme": "跨岛步道东半程",
       "region": "中部 → 东北",
       "kind": "hike",
       "effort": "最累",
-      "distanceNote": "跨岛步道东段，与Day 3合计官方36公里主线",
+      "distanceNote": "跨岛步道东段，与Day 4合计官方36公里主线",
       "slots": [
         {
           "id": "d17-s1",
-          "name": "从Day 3结束的Bishan–Ang Mo Kio Park接续",
+          "name": "从Day 4结束的Bishan–Ang Mo Kio Park接续",
           "time": "07:30–10:30",
           "period": "morning",
-          "review": "从Day 3结束的Bishan–Ang Mo Kio Park接续，沿C2C主线向Luxus Hills方向。",
+          "review": "从Day 4结束的Bishan–Ang Mo Kio Park接续，沿C2C主线向Luxus Hills方向。",
           "mapRole": "poi",
           "placeIds": [
             "bishan",
@@ -2279,7 +2478,7 @@
       "effortNote": "跨岛步道东段安排约07:30–17:00的长时间户外行走，包含城市道路和公园连接道；还需为终点及可能的入岛游览预留体力与时间。"
     },
     {
-      "dayNumber": 18,
+      "dayNumber": 20,
       "date": null,
       "weekday": "",
       "theme": "东海岸与加东如切",
@@ -2376,205 +2575,6 @@
       ],
       "dining": [],
       "mealStatus": "晚餐安排在明辉田鸡粥Eminent（323 Geylang Road，Lorong 19）；早餐及东海岸徒步午餐按原计划自备或自选。"
-    },
-    {
-      "dayNumber": 19,
-      "date": null,
-      "weekday": "",
-      "theme": "南洋理工大学与诺维娜叻沙",
-      "region": "南洋理工大学 · 诺维娜",
-      "kind": "city",
-      "effort": "适中",
-      "distanceNote": "校园外观与公共区域自助散步；下午返城休息，傍晚在诺维娜用餐",
-      "slots": [
-        {
-          "id": "d19-s1",
-          "name": "南洋理工大学 · The Hive／UOB Innovation Hub",
-          "time": "10:00–11:30",
-          "period": "morning",
-          "review": "参观NTU标志性蜂巢建筑外观及当天开放公共区域，沿官方校园自助路线散步；教学、实验与受控楼层不默认开放。",
-          "mapRole": "poi",
-          "placeIds": [
-            "ntu_hive"
-          ],
-          "photo": null,
-          "rating": null,
-          "needsBooking": false,
-          "leadDays": 0,
-          "lat": 1.34323345,
-          "lng": 103.6827198
-        },
-        {
-          "id": "d19-s2",
-          "name": "午餐与校园公共空间慢逛",
-          "time": "11:30–13:00",
-          "period": "noon",
-          "review": "留出午餐及休息，按体力选择周边公共道路或云南园一带散步；不影响校园教学。之后从容返程。",
-          "mapRole": "event",
-          "placeIds": [],
-          "photo": null,
-          "rating": null,
-          "needsBooking": false,
-          "leadDays": 0
-        },
-        {
-          "id": "d19-return-and-rest",
-          "name": "返城并回酒店休息",
-          "time": "13:00–17:15",
-          "period": "noon",
-          "review": "保留从NTU云南校区返回市区、回酒店及下午休息的时间，不在返程后追加长距离游览。",
-          "mapRole": "event",
-          "placeIds": [],
-          "photo": null,
-          "rating": null,
-          "needsBooking": false,
-          "leadDays": 0
-        },
-        {
-          "id": "d19-to-united-square",
-          "name": "前往United Square",
-          "time": "17:15–18:00",
-          "period": "noon",
-          "review": "从酒店前往诺维娜附近的United Square，留出步行或公共交通与寻找#01-K1店铺的缓冲。",
-          "mapRole": "event",
-          "placeIds": [],
-          "photo": null,
-          "rating": null,
-          "needsBooking": false,
-          "leadDays": 0
-        },
-        {
-          "id": "d19-laksa-dinner",
-          "name": "328加东叻沙（United Square）· 晚餐",
-          "time": "18:00–19:00",
-          "period": "evening",
-          "review": "在United Square、101 Thomson Road #01-K1吃328叻沙晚餐；选择这家分店，按19:30前结束用餐留出缓冲。",
-          "mapRole": "poi",
-          "placeIds": [
-            "laksa328_united_square"
-          ],
-          "photo": null,
-          "rating": null,
-          "needsBooking": false,
-          "leadDays": 0,
-          "lat": 1.3171615,
-          "lng": 103.8436059
-        }
-      ],
-      "tips": [
-        "南洋理工大学在西部，校园参观保留半天，下午返城休息后再去诺维娜早点吃晚餐。校园建筑内是否可进入以现场开放范围为准，尊重上课、办公及拍摄限制。",
-        "328安排的是United Square #01-K1分店。品牌与商场关门时间表述略有差异，计划18:00–19:00用餐，避免临近最后点单才到店。"
-      ],
-      "dining": [],
-      "mealStatus": "午餐在校内或返程沿途自选；晚餐：United Square的328加东叻沙（101 Thomson Road，#01-K1）。"
-    },
-    {
-      "dayNumber": 20,
-      "date": null,
-      "weekday": "",
-      "theme": "雨漩涡与机场双滑梯",
-      "region": "Jewel·樟宜T3公共区",
-      "kind": "city",
-      "effort": "适中",
-      "distanceNote": "机场公共区大半日；Jewel与T3转场已留30分钟",
-      "slots": [
-        {
-          "id": "d20-s1",
-          "name": "星耀樟宜 · Rain Vortex雨漩涡",
-          "time": "10:30–12:00",
-          "period": "morning",
-          "review": "看Rain Vortex室内瀑布与Shiseido Forest Valley，原机场喷泉项目在此明确列出。",
-          "mapRole": "poi",
-          "placeIds": [
-            "jewel"
-          ],
-          "photo": null,
-          "rating": null,
-          "needsBooking": false,
-          "leadDays": 0,
-          "lat": 1.3602194,
-          "lng": 103.9896831
-        },
-        {
-          "id": "d20-s2",
-          "name": "午餐、寄存行李与前往L5",
-          "time": "12:00–12:45",
-          "period": "noon",
-          "review": "留出午餐和上楼时间；滑梯不允许行李箱，先按需要寄存。",
-          "mapRole": "event",
-          "placeIds": [],
-          "photo": null,
-          "rating": null,
-          "needsBooking": false,
-          "leadDays": 0
-        },
-        {
-          "id": "d20-s3",
-          "name": "Jewel L5 · Discovery Slides",
-          "time": "12:45–13:30",
-          "period": "noon",
-          "review": "在Canopy Park体验Discovery Slides，需Canopy Park门票；最低身高110厘米，包脚鞋，行李先寄存。此时间段沿用Jewel建筑范围点，滑梯位于L5。",
-          "mapRole": "poi",
-          "placeIds": [
-            "jewel"
-          ],
-          "photo": null,
-          "rating": null,
-          "needsBooking": true,
-          "leadDays": 0,
-          "lat": 1.3602194,
-          "lng": 103.9896831
-        },
-        {
-          "id": "d20-s4",
-          "name": "Jewel → T3公共区连廊转场",
-          "time": "13:30–14:00",
-          "period": "noon",
-          "review": "按T3／Crowne Plaza连廊指示步行；30分钟含上下楼及找滑梯入口的缓冲，不是纯步行时间。",
-          "mapRole": "event",
-          "placeIds": [],
-          "photo": null,
-          "rating": null,
-          "needsBooking": false,
-          "leadDays": 0
-        },
-        {
-          "id": "d20-s5",
-          "name": "The Slide@T3 · 四层高大滑梯",
-          "time": "14:00–15:00",
-          "period": "noon",
-          "review": "到T3公共区L1主滑梯；需Changi App中的Changi Rewards二维码兑换。穿长裤和包脚鞋，不穿短裤、裙子、凉鞋或Crocs；按身高及现场规则体验。",
-          "mapRole": "poi",
-          "placeIds": [
-            "slide_t3"
-          ],
-          "photo": null,
-          "rating": null,
-          "needsBooking": false,
-          "leadDays": 0,
-          "lat": 1.3545752,
-          "lng": 103.9854051
-        },
-        {
-          "id": "d20-s6",
-          "name": "机场收尾与后续交通缓冲",
-          "time": "15:00–15:30",
-          "period": "noon",
-          "review": "根据后续安排返程或前往航站楼；不把此时间窗口视为已确定的离境或登机安排。",
-          "mapRole": "event",
-          "placeIds": [],
-          "photo": null,
-          "rating": null,
-          "needsBooking": false,
-          "leadDays": 0
-        }
-      ],
-      "tips": [
-        "两个滑梯不是同一处：Discovery Slides在Jewel L5，The Slide@T3在T3公共区。穿长裤和包脚鞋可兼顾两处，T3明确不接受短裤、裙子或洞洞鞋。",
-        "本日约10:30–15:30，另加酒店往返交通；没有绑定具体航班。若当天乘机，值机、安检和航站楼交通仍需另留，不能把公共区项目当作过关后的候机项目。"
-      ],
-      "dining": [],
-      "mealStatus": "未新增餐厅；保留原稿用餐空档与自备便餐安排。"
     }
   ],
   "places": {
@@ -4130,6 +4130,18 @@
     {
       "name": "大华芳林分店营业时间",
       "url": "https://taiwahnoodles.com/hour-footer/"
+    },
+    {
+      "name": "Mandai通票条款与居民定义",
+      "url": "https://www.mandai.com/en/park-terms.html"
+    },
+    {
+      "name": "Mandai Destination Pass官方产品",
+      "url": "https://buy.mandai.com/web-storefront/en/products/6-attractions-destination-pass-5-day"
+    },
+    {
+      "name": "圣淘沙Fun Discovery Pass适用项目",
+      "url": "https://www.sentosa.com.sg/en/deals/fun-discovery-pass/"
     }
   ],
   "progress": {

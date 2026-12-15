@@ -1,8 +1,8 @@
 # Shared backend
 
-Cloudflare Worker ES module + D1. The production deployment uses ChatGPT Sites to provision the D1 binding and apply the eight ordered schema migrations.
+Cloudflare Worker ES module + D1. The production deployment uses ChatGPT Sites to provision the D1 binding and apply the nine ordered schema migrations.
 
-Production API base is configured in the repository root `config.js`. It is public and contains no credentials. GitHub Pages serves the frontend, while this backend persists shared records.
+Production API base is configured in the repository root `config.js`. It is public and contains no credentials. The Worker serves the independent web interface and persists shared records; this repository retains the frontend and backend sources.
 
 ## API
 
@@ -38,12 +38,8 @@ Recommendations compare geographic distance and insertion detour against the cur
 
 ## Updating the catalog
 
-Decompress `data/catalog.json.gz` to JSON, update it from appropriately bounded public OSM data, then run `node tests/embed-catalog.mjs ../trip.json PATH_TO_CATALOG_JSON`. Commit the updated Worker, compressed dataset and snapshot metadata together. The embedding command also refreshes the route plan and static place aliases from `trip.json`. The database migrations do not seed or overwrite shared progress. Migration `0006_twenty_day_plan.sql` extends saved-place validation to Day 20 and moves existing airport-day additions from Day 19 to Day 20, preserving visit records and progress revisions.
+Decompress `data/catalog.json.gz` to JSON, update it from appropriately bounded public OSM data, then run `node tests/embed-catalog.mjs ../trip.json PATH_TO_CATALOG_JSON`. Commit the updated Worker, compressed dataset and snapshot metadata together. The embedding command also refreshes the route plan and static place aliases from `trip.json`. The database migrations do not seed shared progress. Historical migration `0006_twenty_day_plan.sql` extended saved-place validation to Day 20 and moved existing airport-day additions from Day 19 to Day 20. Migration `0008_airport_first_pass_days.sql` now moves the airport to Day 1 and groups the Mandai visits on Days 6–8; saved custom places follow their original days while place IDs, insertion anchors and visit timestamps stay unchanged. Derived search recommendations are cleared, and any existing progress revision advances once so clients refresh their snapshots.
 
 ## Shared progress synchronization
 
 Visit mutations and their revision updates commit in a single transaction. The frontend treats progress reads as full snapshots, ignores stale revisions, and refreshes all day completion states after a change. A day is blue only while all its mapped places are marked; cancelling any of them removes the blue state. Saved custom restaurants and attractions both count toward that day’s shared completion.
-
-## Curated shared places
-
-Migration `0007_curated_places.sql` removes the requested Gardens by the Bay and old Ya Kun candidates, and promotes Lau Pa Sat and Skyline Luge under their original place IDs. Their visit timestamps remain intact. Other saved places and visits are preserved. The Worker now also serves the independent web interface; shared writes still use the same D1 database.

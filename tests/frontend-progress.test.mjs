@@ -41,11 +41,13 @@ function harness(){
 const checks=[];
 async function check(name,run){await run();checks.push(name)}
 
-await check('undated consecutive days preserve the original attractions and keep the airport last',()=>{
+await check('undated consecutive days preserve the original attractions with the airport first and Mandai days adjacent',()=>{
  const h=harness();assert.ok(h.trip.days.every((d,i)=>d.dayNumber===i+1&&d.date===null&&d.kind!=='rest'));
  assert.deepEqual([...h.api.allPlaceIds].sort(),[...mappedPlaceIds].sort());
  for(const id of originalPlaceIds)assert.ok(h.api.allPlaceIds.has(id),'original attraction '+id+' stays in the route');
- assert.ok(h.trip.days.at(-1).slots.some(slot=>slot.placeIds.includes('jewel')));
+ assert.ok(h.trip.days[0].slots.some(slot=>slot.placeIds.includes('jewel')));
+ const mandaiDays=['singapore_zoo','rainforest_east','bird_paradise'].map(id=>h.trip.days.find(day=>day.slots.some(slot=>slot.placeIds.includes(id))).dayNumber);
+ assert.deepEqual(mandaiDays,[6,7,8]);
  assert.ok(html.includes('可点“标记已看过”或“取消已看过”，更改会公开同步'));
 });
 await check('meal badges show scheduled meals in breakfast-lunch-dinner order and remain accessible',()=>{
@@ -191,7 +193,11 @@ await check('a shorter authoritative place snapshot removes deleted candidates f
  assert.equal(h.getNode('sharedPlacesSummary').hidden,true);assert.equal(h.getNode('sharedPlacesSummary').innerHTML,'');assert.equal(h.api.allPlaceIds.size,baseCount);assert.equal(h.api.progress.visited.has(baseId),true);
 });
 await check('formalized place IDs ignore legacy candidate rows and retain formal cards, details and progress',async()=>{
- const h=harness(),formal=[['custom_way_45098520',4],['custom_way_478355767',16]];
+ const h=harness(),formal=['custom_way_45098520','custom_way_478355767'].map(id=>{
+  const day=h.trip.days.find(day=>day.slots.some(slot=>slot.placeIds.includes(id)));
+  assert.ok(day,'promoted ID stays attached to a formal itinerary day');
+  return [id,day.dayNumber];
+ });
  const before=new Map(formal.map(([id])=>{assert.ok(h.trip.places[id],'promoted ID is in the formal itinerary');return [id,JSON.stringify(h.trip.places[id])]}));
  const routeSlots=new Map(formal.map(([,day])=>[day,JSON.stringify(h.trip.days[day-1].slots)]));
  const candidates=formal.map(([id,dayNumber])=>({id,name:'legacy candidate must not overwrite formal place',lat:1.296,lng:103.849,kind:'attraction',dayNumber,afterPlaceId:null}));
