@@ -5,7 +5,7 @@
   "startDate": null,
   "colorScheme": "forest-cream-coral",
   "sourceName": "新加坡20天共享旅行计划",
-  "sourceVerifiedAt": "2026-12-16",
+  "sourceVerifiedAt": "2026-12-20",
   "coordinateSystem": "WGS-84",
   "summary": {
     "totalDays": 20,
@@ -1816,10 +1816,10 @@
         },
         {
           "id": "d11-s1",
-          "name": "Universal Studios Singapore",
-          "time": "10:00–18:00",
+          "name": "Universal Studios Singapore · 上午游玩",
+          "time": "10:00–12:15",
           "period": "morning",
-          "review": "Universal Studios Singapore，含小黄人乐园及当天开放的主要主题区。",
+          "review": "Universal Studios Singapore上午游玩，按当天开园和排队情况选择小黄人乐园及其他开放主题区，午餐前往失落的世界区。",
           "mapRole": "poi",
           "placeIds": [
             "universal_studios"
@@ -1828,6 +1828,42 @@
           "rating": null,
           "needsBooking": true,
           "leadDays": 7,
+          "lat": 1.2542331,
+          "lng": 103.8229909
+        },
+        {
+          "id": "d11-lost-world-lunch",
+          "name": "Discovery Food Court＋Fossil Fuels · 园内午餐",
+          "time": "12:15–13:30",
+          "period": "noon",
+          "review": "两家都安排在失落的世界区午餐段：Discovery Food Court可参考海鲜叻沙、酱油鸡饭，Fossil Fuels品尝热狗。按人数和胃口分享餐点、控制份量；具体菜品与价格以当天菜单为准，排队较久时灵活调整游园节奏。",
+          "mapRole": "poi",
+          "placeIds": [
+            "discovery_food_court",
+            "fossil_fuels"
+          ],
+          "photo": null,
+          "rating": null,
+          "needsBooking": false,
+          "leadDays": 0,
+          "meal": "lunch",
+          "lat": 1.2541845,
+          "lng": 103.8235143
+        },
+        {
+          "id": "d11-uss-afternoon",
+          "name": "Universal Studios Singapore · 下午游玩",
+          "time": "13:30–18:00",
+          "period": "noon",
+          "review": "午餐后继续园内开放项目与主题区，按排队、天气和实际闭园时间安排，18:00左右预留离园返回怡丰城。",
+          "mapRole": "poi",
+          "placeIds": [
+            "universal_studios"
+          ],
+          "photo": null,
+          "rating": null,
+          "needsBooking": false,
+          "leadDays": 0,
           "lat": 1.2542331,
           "lng": 103.8229909
         },
@@ -1865,10 +1901,11 @@
       ],
       "tips": [
         "实际营业时间、项目维护与排队影响很大，10:00–18:00仅为全天游玩窗口。当天不再赶海洋馆；海滩和夜间演出放在Day 18。",
-        "早餐先在怡丰城亚坤吃，环球影城结束后再回怡丰城吃咖喱饭；不为用餐中途离岛再返园。若离园较晚，晚餐窗口相应顺延，并先确认餐厅当天营业。"
+        "早餐先在怡丰城亚坤吃，环球影城结束后再回怡丰城吃咖喱饭；不为用餐中途离岛再返园。若离园较晚，晚餐窗口相应顺延，并先确认餐厅当天营业。",
+        "12:15–13:30留给失落的世界区两家午餐，园内就餐后继续游玩。餐厅营业和菜单到园后查看官方App或现场公告，排队时间计入午餐窗口。Discovery地图使用食阁建筑范围点，Fossil Fuels使用失落的世界区参考点，按园内地图和招牌寻找实际入口。"
       ],
       "dining": [],
-      "mealStatus": "早餐：怡丰城亚坤（B2-K28）；晚餐：怡丰城美芝律剪刀剪咖喱饭（B2-23A）。"
+      "mealStatus": "早餐：怡丰城亚坤（B2-K28）；午餐：失落的世界区Discovery Food Court＋Fossil Fuels热狗；晚餐：怡丰城美芝律剪刀剪咖喱饭（B2-23A）。"
     },
     {
       "dayNumber": 15,
@@ -3824,6 +3861,55 @@
       "accuracy": "host_venue_reference",
       "officialUrl": "https://violetoon.com/national-kitchen-by-violet-oon-national-gallery-singapore/",
       "kind": "restaurant"
+    },
+    "discovery_food_court": {
+      "name": "Discovery Food Court 探索新之味",
+      "lat": 1.2541845,
+      "lng": 103.8235143,
+      "address": "Universal Studios Singapore, The Lost World, 30 Sentosa Gateway, Singapore 098140",
+      "postalCode": "098140",
+      "sourceUrl": "https://www.openstreetmap.org/way/176839403",
+      "coordinateSourceUrl": "https://api.openstreetmap.org/api/0.6/way/176839403/full.json",
+      "sourceType": "OpenStreetMap food-court building",
+      "accuracy": "building_reference",
+      "checkedAt": "2026-12-20",
+      "coordinateNote": "实时OSM way176839403完整几何核对，amenity=food_court、building=yes、name=Discovery Food Court。坐标取建筑边界范围中心：纬度[1.2539501,1.2544189]、经度[103.8232887,103.8237399]；不是精确入口。现有本地目录同一点。",
+      "officialUrl": "https://www.rwsentosa.com/en/play/universal-studios-singapore#ShopandDine",
+      "kind": "restaurant",
+      "sourceName": "Discovery Food Court",
+      "names": [
+        "Discovery Food Court",
+        "探索新之味",
+        "环球影城叻沙"
+      ],
+      "menuUrl": "https://www.rwsentosa.com/-/jssmedia/project/play/universal-studios-singapore/dining/discovery-food-court-menu.pdf?hash=E4F60D86A9BEF955087269693DF00B1C&rev=83d8dc190f704b5e809eee7c38173ff2&sc_lang=en",
+      "menuNote": "官方菜单可参考海鲜叻沙和酱油鸡饭，菜品与价格以当天菜单为准。",
+      "openingNote": "位于环球影城失落的世界区；具体营业时段以当天USS官方App或现场公告为准。"
+    },
+    "fossil_fuels": {
+      "name": "Fossil Fuels 化石燃料小吃店",
+      "lat": 1.2539038,
+      "lng": 103.8238526,
+      "address": "Universal Studios Singapore, The Lost World, 30 Sentosa Gateway, Singapore 098140",
+      "postalCode": "098140",
+      "sourceUrl": "https://www.rwsentosa.com/en/play/universal-studios-singapore#ShopandDine",
+      "coordinateSourceUrl": "https://www.openstreetmap.org/node/1873233383",
+      "sourceType": "RWS official named restaurant; OSM themed-zone reference",
+      "accuracy": "zone_reference",
+      "checkedAt": "2026-12-20",
+      "coordinateNote": "未找到经独立核实的Fossil Fuels餐厅门位OSM点。明确使用失落的世界/侏罗纪园区范围参考点node1873233383：OSM名称Jurassic World、中文失落的世界区，实时节点坐标1.2539038,103.8238526。不是Fossil Fuels精确入口；入园后按官方地图及招牌找店。餐厅身份由RWS官方目录及餐饮指南确认，不把此园区节点当成餐厅身份证明。",
+      "officialUrl": "https://www.rwsentosa.com/en/play/universal-studios-singapore#ShopandDine",
+      "kind": "restaurant",
+      "sourceName": "Fossil Fuels",
+      "names": [
+        "Fossil Fuels",
+        "化石燃料小吃店",
+        "侏罗纪公园热狗",
+        "环球影城热狗"
+      ],
+      "infoUrl": "https://www.rwsentosa.com/-/jssmedia/project/dine/rws-dining-guide-v2.pdf?hash=D0CD7493073048AA5538248FBAE879CF&rev=6a9e7edd52184b1b89c2de80fe0fbb17&sc_lang=en#page=8",
+      "menuNote": "主打大份热狗与薯条，具体口味按当天菜单选择。",
+      "openingNote": "位于环球影城失落的世界区；具体营业时段以当天USS官方App或现场公告为准。"
     }
   },
   "dataSources": [
@@ -3845,6 +3931,11 @@
     {
       "name": "餐厅品牌、商场及景区官方页面与近期到店报道",
       "scope": "新增正式餐饮、码头与滑车点位、分店及游览提醒（2026-12-16核对）",
+      "realtime": false
+    },
+    {
+      "name": "Resorts World Sentosa环球影城官方餐饮目录与菜单",
+      "scope": "Discovery Food Court与Fossil Fuels园内午餐、失落的世界位置及当前菜单参考（2026-12-20核对）",
       "realtime": false
     }
   ],
@@ -4152,6 +4243,18 @@
     {
       "name": "圣淘沙Fun Discovery Pass适用项目",
       "url": "https://www.sentosa.com.sg/en/deals/fun-discovery-pass/"
+    },
+    {
+      "name": "环球影城官方餐饮目录",
+      "url": "https://www.rwsentosa.com/en/play/universal-studios-singapore#ShopandDine"
+    },
+    {
+      "name": "Discovery Food Court官方菜单",
+      "url": "https://www.rwsentosa.com/-/jssmedia/project/play/universal-studios-singapore/dining/discovery-food-court-menu.pdf?hash=E4F60D86A9BEF955087269693DF00B1C&rev=83d8dc190f704b5e809eee7c38173ff2&sc_lang=en"
+    },
+    {
+      "name": "RWS官方餐饮指南与Fossil Fuels热狗",
+      "url": "https://www.rwsentosa.com/-/jssmedia/project/dine/rws-dining-guide-v2.pdf?hash=D0CD7493073048AA5538248FBAE879CF&rev=6a9e7edd52184b1b89c2de80fe0fbb17&sc_lang=en#page=8"
     }
   ],
   "progress": {

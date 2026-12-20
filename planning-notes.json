@@ -1,5 +1,5 @@
 {
-  "verifiedAt": "2026-12-16",
+  "verifiedAt": "2026-12-20",
   "booking": [
     {
       "id": "mandai_admission_dates",
@@ -1142,6 +1142,30 @@
         {
           "label": "大华官方主页",
           "url": "https://taiwahnoodles.com/"
+        }
+      ]
+    },
+    {
+      "id": "uss_lunch_dining",
+      "title": "环球影城失落的世界区午餐",
+      "placeIds": [
+        "discovery_food_court",
+        "fossil_fuels"
+      ],
+      "tag": "园内午餐 · 按当天菜单",
+      "note": "Day 14安排12:15–13:30在Discovery Food Court和Fossil Fuels用午餐，两家均在The Lost World失落的世界区。Discovery可参考官方菜单的海鲜叻沙和酱油鸡饭，Fossil Fuels主打热狗与薯条，可按人数分享。用餐需在已入园后进行；营业、菜品、价格及排队以当天信息为准，午餐后继续园内游玩。Discovery地图为食阁建筑范围点；Fossil Fuels为失落的世界区参考点，按官方地图和现场招牌找店。",
+      "sources": [
+        {
+          "label": "RWS官方环球影城餐饮目录",
+          "url": "https://www.rwsentosa.com/en/play/universal-studios-singapore#ShopandDine"
+        },
+        {
+          "label": "Discovery官方菜单",
+          "url": "https://www.rwsentosa.com/-/jssmedia/project/play/universal-studios-singapore/dining/discovery-food-court-menu.pdf?hash=E4F60D86A9BEF955087269693DF00B1C&rev=83d8dc190f704b5e809eee7c38173ff2&sc_lang=en"
+        },
+        {
+          "label": "RWS官方餐饮指南",
+          "url": "https://www.rwsentosa.com/-/jssmedia/project/dine/rws-dining-guide-v2.pdf?hash=D0CD7493073048AA5538248FBAE879CF&rev=6a9e7edd52184b1b89c2de80fe0fbb17&sc_lang=en#page=8"
         }
       ]
     }
