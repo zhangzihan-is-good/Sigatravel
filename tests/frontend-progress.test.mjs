@@ -13,6 +13,9 @@ const originalPlaceIds='adam_road alexandra_arch artscience_museum bird_paradise
 const app=[...html.matchAll(/<script>([\s\S]*?)<\/script>/g)].at(-1)?.[1];
 assert.equal(typeof app,'string','the inline itinerary application is present');
 new vm.Script(app,{filename:'Sigatravel/index.html'});
+const labelDefinition=app.match(/^const labels=.*;$/m)?.[0];
+assert.ok(labelDefinition,'the application category labels are present');
+const appLabels=vm.runInNewContext(labelDefinition+'\nlabels');
 const shared=app.slice(app.indexOf('const dynamicPlaces='),app.indexOf('function safeUrl('));
 const fn=name=>{const a=app.indexOf('function '+name+'(');assert.ok(a>=0,name);const b=app.indexOf('\nfunction ',a+1);return app.slice(a,b<0?app.length:b)};
 const renderers=['scheduledMeal','mealsForDay','visibleDays','pointsForDay','renderNav','renderTimeline','hotelTransferForDay','hotelMinutes','hotelDirections','hotelTransferSummaryHTML','hotelTransferCardHTML','planningNotesForDay','dayPlanningNoteHTML','notesHTML','renderMap'].map(fn).join('\n');
@@ -28,7 +31,7 @@ function harness(){
   window:{SIGATRAVEL_CONFIG:{progressApiBase:'https://example.test'},addEventListener(){}},
   document:{visibilityState:'visible',addEventListener(){},querySelectorAll(){return []}},location:{href:'https://example.test/'},
   $:getNode,e:s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;'),
-  showToast(){},selectDay(number){sandbox.state.day=number},state:{day:1,category:'all',query:'',showRoute:false},colors:{city:'#1c5948',hike:'#356a33',wildlife:'#8b5b28',themepark:'#8f3477'},labels:{},
+  showToast(){},selectDay(number){sandbox.state.day=number},state:{day:1,category:'all',query:'',showRoute:false},colors:{city:'#1c5948',hike:'#356a33',wildlife:'#8b5b28',themepark:'#8f3477'},labels:structuredClone(appLabels),
   map:{},pointLayer:{clearLayers(){markers.length=0}},routeLayer:{clearLayers(){}},markerIndex:new Map(),currentPoints:[],
   safeUrl:s=>s||'',buildMapAppLinks:()=>[],reminderBadgeHTML:()=>'',highlightSlot(){},fitMap(){},routeCoordinates:p=>p,
   L:{divIcon:x=>x,marker:(coords,options)=>{const marker={coords,options,popup:'',addTo(){markers.push(this);return this},bindPopup(popup){this.popup=popup;return this},bindTooltip(){return this},on(){return this}};return marker}}
@@ -49,6 +52,25 @@ await check('undated consecutive days preserve the original attractions with the
  const mandaiDays=['singapore_zoo','rainforest_east','bird_paradise'].map(id=>h.trip.days.find(day=>day.slots.some(slot=>slot.placeIds.includes(id))).dayNumber);
  assert.deepEqual(mandaiDays,[6,7,8]);
  assert.ok(html.includes('可点“标记已看过”或“取消已看过”，更改会公开同步'));
+});
+await check('amusement and the Day 9 custom label render consistently while geographic names and city filtering stay intact',()=>{
+ const h=harness(),day9=h.trip.days.find(day=>day.dayNumber===9),originalDay9=originalTrip.days.find(day=>day.dayNumber===9);
+ day9.categoryLabel='小当的一天';
+ const buttonFor=(nav,n)=>nav.match(new RegExp('<button[^>]*data-day="'+n+'"[\\s\\S]*?<\\/button>'))[0];
+ h.api.renderNav();let nav=h.getNode('dayNav').innerHTML,button=buttonFor(nav,9);
+ assert.match(button,/<span class="day-category">小当的一天<\/span>/);
+ assert.match(button,/title="[^"]*小当的一天/);assert.match(button,/aria-label="[^"]*小当的一天/);
+ assert.equal(day9.kind,'city');assert.equal(day9.theme,originalDay9.theme);assert.equal(day9.region,originalDay9.region);
+ assert.match(html,/data-category="themepark">游乐<\/button>/);
+ const amusementDays=h.trip.days.filter(day=>day.kind==='themepark');assert.ok(amusementDays.length);
+ for(const day of amusementDays){button=buttonFor(nav,day.dayNumber);assert.match(button,/<span class="day-category">游乐<\/span>/);assert.equal(day.region,originalTrip.days.find(item=>item.dayNumber===day.dayNumber).region)}
+ assert.ok(amusementDays.some(day=>day.region.includes('圣淘沙')),'Sentosa remains a geographic name');
+ h.sandbox.state.day='all';h.sandbox.state.category='themepark';h.api.renderTimeline();
+ assert.match(h.getNode('timelineHead').innerHTML,/<h2>游乐<\/h2>/);
+ assert.deepEqual(Array.from(h.sandbox.visibleDays(),day=>day.dayNumber),amusementDays.map(day=>day.dayNumber));
+ h.sandbox.state.category='city';h.api.renderNav();nav=h.getNode('dayNav').innerHTML;button=buttonFor(nav,9);
+ assert.ok(h.sandbox.visibleDays().some(day=>day.dayNumber===9));assert.doesNotMatch(button,/class="day-button [^"]*dimmed/);
+ h.sandbox.state.query='小当的一天';assert.deepEqual(Array.from(h.sandbox.visibleDays(),day=>day.dayNumber),[9]);
 });
 await check('meal badges show named restaurant meals in breakfast-lunch-dinner order and remain accessible',()=>{
  const h=harness(),day=h.trip.days[0];

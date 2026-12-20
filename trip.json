@@ -5,7 +5,7 @@
   "startDate": null,
   "colorScheme": "forest-cream-coral",
   "sourceName": "新加坡20天共享旅行计划",
-  "sourceVerifiedAt": "2026-12-20",
+  "sourceVerifiedAt": "2026-12-21",
   "coordinateSystem": "WGS-84",
   "summary": {
     "totalDays": 20,
@@ -1313,7 +1313,8 @@
         "328安排的是United Square #01-K1分店。品牌与商场关门时间表述略有差异，计划18:00–19:00用餐，避免临近最后点单才到店。"
       ],
       "dining": [],
-      "mealStatus": "晚餐：United Square的328加东叻沙（101 Thomson Road，#01-K1）。"
+      "mealStatus": "晚餐：United Square的328加东叻沙（101 Thomson Road，#01-K1）。",
+      "categoryLabel": "小当的一天"
     },
     {
       "dayNumber": 10,
@@ -2334,65 +2335,18 @@
       "dayNumber": 18,
       "date": null,
       "weekday": "",
-      "theme": "海洋馆、天际滑车与双沙滩夜景",
+      "theme": "天际滑车、海洋馆与双沙滩夜景",
       "region": "圣淘沙",
       "kind": "themepark",
       "effort": "偏累，晚归",
       "distanceNote": "",
       "slots": [
         {
-          "id": "d16-s1",
-          "name": "Singapore Oceanarium新加坡海洋生态馆",
-          "time": "10:00–13:30",
-          "period": "morning",
-          "review": "Singapore Oceanarium新加坡海洋生态馆，原S.E.A.海洋馆的升级项目。",
-          "mapRole": "poi",
-          "placeIds": [
-            "oceanarium"
-          ],
-          "photo": null,
-          "rating": null,
-          "needsBooking": true,
-          "leadDays": 7,
-          "lat": 1.2583449,
-          "lng": 103.8204563
-        },
-        {
-          "id": "d16-s2",
-          "name": "岛内转场",
-          "time": "13:30–14:30",
-          "period": "noon",
-          "review": "按岛内开放路线前往巴拉湾沙滩，预留步行或岛内交通时间。",
-          "mapRole": "event",
-          "placeIds": [],
-          "photo": null,
-          "rating": null,
-          "needsBooking": false,
-          "leadDays": 0
-        },
-        {
-          "id": "d16-s3",
-          "name": "巴拉湾沙滩",
-          "time": "14:30–15:00",
-          "period": "noon",
-          "review": "巴拉湾沙滩短暂停留与散步，给后续滑车留足排队时间。",
-          "mapRole": "poi",
-          "placeIds": [
-            "palawan_beach"
-          ],
-          "photo": null,
-          "rating": null,
-          "needsBooking": false,
-          "leadDays": 0,
-          "lat": 1.2485543,
-          "lng": 103.8220033
-        },
-        {
           "id": "d16-s4",
-          "name": "转往天际滑车入口",
-          "time": "15:00–15:30",
-          "period": "noon",
-          "review": "按选定入口安排岛内交通与步行；从Siloso Beach下端可先乘Skyride上山再滑下。",
+          "name": "前往天际滑车入口与入场准备",
+          "time": "09:30–10:00",
+          "period": "morning",
+          "review": "按最终选定入口安排岛内交通、步行和入场准备；本计划优先按Beach Station／Siloso Beach下端入口找店，从下端先乘Skyride上山再滑下。30分钟是到岛后找入口与准备的规划缓冲，酒店至岛内的完整交通另留。",
           "mapRole": "event",
           "placeIds": [],
           "photo": null,
@@ -2403,9 +2357,9 @@
         {
           "id": "d16-luge",
           "name": "圣淘沙天际滑车与Skyride",
-          "time": "15:30–17:30",
-          "period": "noon",
-          "review": "体验Skyline Luge与Skyride，约两小时包含安全讲解、乘坐及排队缓冲；按实际购买的下午场次微调。",
+          "time": "10:00–12:00",
+          "period": "morning",
+          "review": "上午体验Skyline Luge与Skyride，约两小时包含安全讲解、所选乘坐趟数及排队缓冲。日期未定，先核对所选日的开门时间与上午可售场次，再按实际出票时段入场。",
           "mapRole": "poi",
           "placeIds": [
             "custom_way_478355767"
@@ -2420,9 +2374,9 @@
         {
           "id": "d16-s5",
           "name": "西乐索沙滩",
-          "time": "17:30–18:00",
+          "time": "12:00–12:30",
           "period": "noon",
-          "review": "西乐索沙滩短暂停留；若滑车排队延长，优先缩短这一段，不压缩夜间演出检票时间。",
+          "review": "滑车结束后在附近西乐索沙滩短暂停留与散步；若上午排队延长，可缩短这一段，优先保证后续海洋馆的已确认入场时段。",
           "mapRole": "poi",
           "placeIds": [
             "siloso_beach"
@@ -2435,11 +2389,71 @@
           "lng": 103.8129954
         },
         {
+          "id": "d16-s2",
+          "name": "从西乐索转往新加坡海洋生态馆",
+          "time": "12:30–13:15",
+          "period": "noon",
+          "review": "从西乐索一带转往名胜世界的新加坡海洋生态馆，预留岛内交通、步行和找入口的缓冲；具体按当日开放线路安排。",
+          "mapRole": "event",
+          "placeIds": [],
+          "photo": null,
+          "rating": null,
+          "needsBooking": false,
+          "leadDays": 0
+        },
+        {
+          "id": "d16-s1",
+          "name": "Singapore Oceanarium新加坡海洋生态馆",
+          "time": "13:15–16:45",
+          "period": "noon",
+          "review": "下午游览Singapore Oceanarium新加坡海洋生态馆，原S.E.A.海洋馆的升级项目，保留约3.5小时。须先确认所选日期营业至16:45之后，并按票面预约入场时段到场；提前闭馆日需另行调整日期或全日顺序。",
+          "mapRole": "poi",
+          "placeIds": [
+            "oceanarium"
+          ],
+          "photo": null,
+          "rating": null,
+          "needsBooking": true,
+          "leadDays": 7,
+          "lat": 1.2583449,
+          "lng": 103.8204563
+        },
+        {
+          "id": "d18-oceanarium-to-palawan",
+          "name": "从海洋馆转往巴拉湾沙滩",
+          "time": "16:45–17:15",
+          "period": "noon",
+          "review": "离开海洋馆后，按开放步行线或岛内交通前往巴拉湾沙滩，预留换乘、步行和找出口的缓冲。",
+          "mapRole": "event",
+          "placeIds": [],
+          "photo": null,
+          "rating": null,
+          "needsBooking": false,
+          "leadDays": 0
+        },
+        {
+          "id": "d16-s3",
+          "name": "巴拉湾沙滩",
+          "time": "17:15–17:45",
+          "period": "noon",
+          "review": "巴拉湾沙滩短暂停留与散步；按体力和天气决定停留范围，为随后休息及夜间活动保留缓冲。",
+          "mapRole": "poi",
+          "placeIds": [
+            "palawan_beach"
+          ],
+          "photo": null,
+          "rating": null,
+          "needsBooking": false,
+          "leadDays": 0,
+          "lat": 1.2485543,
+          "lng": 103.8220033
+        },
+        {
           "id": "d16-s6",
           "name": "休息并前往心之音",
-          "time": "18:00–19:15",
-          "period": "noon",
-          "review": "休息后前往Sentosa Sensoryscape心之音，预留岛内交通与找入口的缓冲。",
+          "time": "17:45–19:15",
+          "period": "evening",
+          "review": "沙滩散步后休息、补水，再前往Sentosa Sensoryscape心之音，保留岛内交通、找入口与夜间活动开始前的缓冲。",
           "mapRole": "event",
           "placeIds": [],
           "photo": null,
@@ -2496,8 +2510,9 @@
         }
       ],
       "tips": [
-        "海洋馆有特殊闭馆／提前闭馆日，先匹配营业日历，再确认这一天。原S.E.A.与新海洋馆不重复购票。",
-        "天际滑车与Skyride预留约1.5–2小时，排队或雷暴可能影响游玩；出现延误时缩短沙滩停留，保留心之音与时光之翼的候场缓冲。"
+        "上午先玩天际滑车，再顺路短逛西乐索沙滩；下午转往海洋馆，之后到巴拉湾沙滩及夜间演出。10:00–12:00为规划窗口，先核对所选日期的滑车营业日历和可选场次，再确认票型与入场时段。",
+        "海洋馆有特殊闭馆／提前闭馆日，先匹配营业日历，再确认这一天。13:15–16:45的约3.5小时安排只适用于当日营业时间允许的日期；如提前闭馆，应另换适用日期或调整全日顺序。原S.E.A.与新海洋馆不重复购票。",
+        "天际滑车与Skyride预留约1.5–2小时，排队或雷暴可能影响游玩；出现延误时优先缩短沙滩停留，保留海洋馆入场、心之音与时光之翼的候场缓冲。"
       ],
       "dining": [],
       "mealStatus": ""
@@ -4419,6 +4434,14 @@
     {
       "name": "商家定位与营业时间参考",
       "url": "https://www.waze.com/live-map/directions/sg/singapore/yy-kafei-dian?to=place.ChIJd7lvgqUZ2jERuLJ1BkIDsV0"
+    },
+    {
+      "name": "天际滑车官方营业日历",
+      "url": "https://sentosa.skylineluge.com/visiting-us/opening-hours/"
+    },
+    {
+      "name": "海洋生态馆官方营业日历",
+      "url": "https://www.singaporeoceanarium.com/en/visit/operating-hours.html"
     }
   ],
   "progress": {

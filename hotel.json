@@ -6,7 +6,7 @@
   "lng": 103.8427199,
   "sourceUrl": "https://www.wyndhamhotels.com/days-inn/singapore-singapore/days-inn-singapore-novena",
   "coordinateSourceUrl": "https://www.openstreetmap.org/node/4302906610",
-  "verifiedAt": "2026-12-16",
+  "verifiedAt": "2026-12-21",
   "distanceMethod": "straight_line",
   "timeEstimateNote": "交通时间为人工规划估计，未查询实时导航。公共交通含步行、候车与接驳缓冲；出租车按一般交通状况估计，早晚高峰可能超出范围。距离为酒店到首站地图参考点的直线距离，并非道路里程；出发前请按实际入口和当天导航复核。",
   "transfers": [
@@ -250,17 +250,17 @@
     },
     {
       "dayNumber": 18,
-      "startPlaceId": "oceanarium",
-      "distanceKm": 8.0,
+      "startPlaceId": "custom_way_478355767",
+      "distanceKm": 8.5,
       "transitMinutes": [
-        50,
-        80
+        60,
+        90
       ],
       "taxiMinutes": [
-        25,
-        40
+        30,
+        45
       ],
-      "note": "公共交通包含圣淘沙岛内接驳或步行；打车以名胜世界落客点附近计。"
+      "note": "按Beach Station／Siloso Beach下端入口规划：公共交通含HarbourFront／VivoCity转乘Sentosa Express及末段步行或接驳；出租车需按选定落客点再步行找入口。交通时间为人工规划估计，非实时导航。直线距离沿用滑车景区范围参考点，并非道路里程或精确入口距离；如改选Imbiah Lookout上端，应重新核对到达路线。"
     },
     {
       "dayNumber": 19,

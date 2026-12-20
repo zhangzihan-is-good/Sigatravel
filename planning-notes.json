@@ -1,5 +1,5 @@
 {
-  "verifiedAt": "2026-12-20",
+  "verifiedAt": "2026-12-21",
   "booking": [
     {
       "id": "mandai_admission_dates",
@@ -160,7 +160,7 @@
         "oceanarium"
       ],
       "tag": "先选日期·核对入场时段",
-      "note": "门票通常为指定日期票。购票时核对当天是否采用分时入场；若票面含时段，按所选时段到场。官网说明已确认时段不可更改，迟到超过15分钟后的入场取决于人流；当天仍可买票但以余量为准，建议提前确认。 如选择圣淘沙通票，先核对所购产品是否覆盖本日海洋馆和时光之翼、兑换要求及票面有效期；不要把环球影城、天际滑车或Tanjong Beach Club默认视为同一通票覆盖。",
+      "note": "Day 18安排13:15–16:45参观约3.5小时，先核对所选日期营业至16:45之后；提前闭馆或闭馆日应另行调整日期或全日顺序。门票通常为指定日期票。购票时核对当天是否采用分时入场；若票面含时段，按所选时段到场。官网说明已确认时段不可更改，迟到超过15分钟后的入场取决于人流；当天仍可买票但以余量为准，建议提前确认。如选择圣淘沙通票，先核对所购产品是否覆盖本日海洋馆和时光之翼、兑换要求及票面有效期；不要把环球影城、天际滑车或Tanjong Beach Club默认视为同一通票覆盖。",
       "sources": [
         {
           "label": "海洋生态馆官方FAQ",
@@ -173,6 +173,10 @@
         {
           "label": "圣淘沙Fun Discovery Pass适用项目",
           "url": "https://www.sentosa.com.sg/en/deals/fun-discovery-pass/"
+        },
+        {
+          "label": "海洋生态馆官方营业日历",
+          "url": "https://www.singaporeoceanarium.com/en/visit/operating-hours.html"
         }
       ]
     },
@@ -271,7 +275,7 @@
       ],
       "tag": "建议提前选日期与时段购票",
       "actionType": "ticket",
-      "note": "Day 18计划15:30–17:30游玩，先选适用该下午窗口的日期、票型与可售入场时段，再按确认信息入场。Smart Saver仅适用所选日期10:00–12:00，不适用于本计划的下午窗口；其他票型的改期和使用规则按购票页核对。当前仅安排时间，未实际购票。",
+      "note": "Day 18改为上午10:00–12:00游玩。先核对所选日期的官方营业日历、上午可售入场时段和票型，再按出票信息到场。Smart Saver可作为上午票型比较：目前适用所选日期10:00–12:00，日期和时段固定且不可更改；是否适用仍以实际购票条款为准，不强制购买该票型。当前仅安排时间，未实际购票。",
       "sources": [
         {
           "label": "Luge官方购票",
@@ -280,6 +284,10 @@
         {
           "label": "官方票型与价格说明",
           "url": "https://sentosa.skylineluge.com/pricing-packages/"
+        },
+        {
+          "label": "Luge官方营业日历",
+          "url": "https://sentosa.skylineluge.com/visiting-us/opening-hours/"
         }
       ]
     },
@@ -909,7 +917,7 @@
         "custom_way_478355767"
       ],
       "tag": "排队 · 天气 · 入口",
-      "note": "官方有Imbiah Lookout上端和Siloso Beach下端两个入口；45 Siloso Beach Walk为官方地址，地图为景区范围参考点。小雨通常可运营，雷暴可能暂停；一轮Luge与Skyride约15–20分钟，计划约两小时另含讲解与排队，不保证完成次数。出发前按官方规则核对参与条件与当天营业日历；若延误，缩短沙滩停留并保留夜间演出检票时间。",
+      "note": "官方有Imbiah Lookout上端和Siloso Beach下端两个入口；45 Siloso Beach Walk为官方地址，地图为景区范围参考点。本次上午先按Beach Station／Siloso Beach下端到达，先乘Skyride上山再滑下；如选择上端入口需按官方到达指引调整。小雨通常可运营，雷暴可能暂停；一轮Luge与Skyride约15–20分钟，计划约两小时另含讲解与排队，不保证完成次数。出发前核对所选日期上午开门时间、参与条件及营业日历；若延误，缩短沙滩停留并保留后续海洋馆入场和夜间演出检票时间。",
       "sources": [
         {
           "label": "Luge官方FAQ",
