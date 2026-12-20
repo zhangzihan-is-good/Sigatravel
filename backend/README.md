@@ -1,6 +1,6 @@
 # Shared backend
 
-Cloudflare Worker ES module + D1. The production deployment uses ChatGPT Sites to provision the D1 binding and apply the nine ordered schema migrations.
+Cloudflare Worker ES module + D1. The production deployment uses ChatGPT Sites to provision the D1 binding and apply the ten ordered schema migrations.
 
 Production API base is configured in the repository root `config.js`. It is public and contains no credentials. The Worker serves the independent web interface and persists shared records; this repository retains the frontend and backend sources.
 
@@ -39,6 +39,8 @@ Recommendations compare geographic distance and insertion detour against the cur
 ## Updating the catalog
 
 Decompress `data/catalog.json.gz` to JSON, update it from appropriately bounded public OSM data, then run `node tests/embed-catalog.mjs ../trip.json PATH_TO_CATALOG_JSON`. Commit the updated Worker, compressed dataset and snapshot metadata together. The embedding command also refreshes the route plan and static place aliases from `trip.json`. The database migrations do not seed shared progress. Historical migration `0006_twenty_day_plan.sql` extended saved-place validation to Day 20 and moved existing airport-day additions from Day 19 to Day 20. Migration `0008_airport_first_pass_days.sql` now moves the airport to Day 1 and groups the Mandai visits on Days 6–8; saved custom places follow their original days while place IDs, insertion anchors and visit timestamps stay unchanged. Derived search recommendations are cleared, and any existing progress revision advances once so clients refresh their snapshots.
+
+Migration `0009_lau_pa_sat_dinner.sql` moves saved Day 5 places anchored to Lau Pa Sat, including their Day 5 descendants, to its new Day 3 dinner. Other saved places stay on their chosen days. Place IDs, insertion anchors and visit timestamps remain unchanged; derived search recommendations are cleared and an existing progress revision advances once.
 
 ## Shared progress synchronization
 

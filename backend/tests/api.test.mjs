@@ -185,6 +185,61 @@ try {
       for (const table of ['visits', 'custom_places', 'progress_state']) assert.equal(fixture.prepare('SELECT COUNT(*) AS c FROM ' + table).get().c, 0, table + ' remains empty');
     } finally { fixture.close(); }
   });
+  await test('Lau Pa Sat dinner migration moves only its Day 5 saved descendants and preserves all visit records', async () => {
+    const fixture = new DatabaseSync(':memory:');
+    try {
+      const migration = '0009_lau_pa_sat_dinner.sql';
+      assert.ok(migrationNames.includes(migration), 'the dinner migration is appended');
+      for (const name of migrationNames.filter(name => name < migration)) fixture.exec(readFileSync(resolve(root, 'drizzle', name), 'utf8'));
+      const timestamp = '2026-12-19T01:02:03.000Z';
+      const insert = fixture.prepare('INSERT INTO custom_places (id, name, lat, lng, kind, day_number, after_place_id, source_url, osm_type, osm_id, added_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)');
+      const saved = [
+        ['custom_node_95000001', 5, 'custom_way_45098520'],
+        ['custom_node_95000002', 5, 'custom_node_95000001'],
+        ['custom_node_95000003', 5, 'custom_node_95000002'],
+        ['custom_node_95000004', 5, 'custom_way_45098520'],
+        ['custom_node_95000005', 5, 'tai_wah_hong_lim'],
+        ['custom_node_95000006', 5, 'custom_node_95000005'],
+        ['custom_node_95000007', 6, 'custom_way_45098520'],
+        ['custom_node_95000008', 5, 'custom_node_95000007'],
+        ['custom_node_95000009', 3, 'custom_way_45098520'],
+        ['custom_node_95000010', 5, 'custom_node_95000011'],
+        ['custom_node_95000011', 5, 'custom_node_95000010'],
+        ['custom_node_95000012', 5, null],
+      ];
+      for (const [index, [id, day, anchor]] of saved.entries()) {
+        const osmId = id.slice('custom_node_'.length);
+        insert.run(id, 'Saved dinner fixture ' + index, 1.28 + index / 10000, 103.85 + index / 10000, index % 2 ? 'attraction' : 'restaurant', day, anchor, 'https://www.openstreetmap.org/node/' + osmId, 'node', osmId, `2026-12-19T01:03:${String(index).padStart(2, '0')}.000Z`);
+        fixture.prepare('INSERT INTO visits (place_id, visited_at) VALUES (?, ?)').run(id, `2026-12-19T02:00:${String(index).padStart(2, '0')}.000Z`);
+      }
+      for (const placeId of ['custom_way_45098520', 'tai_wah_hong_lim', 'jewel']) fixture.prepare('INSERT INTO visits (place_id, visited_at) VALUES (?, ?)').run(placeId, timestamp);
+      fixture.prepare('INSERT INTO progress_state (id, revision, updated_at) VALUES (1, ?, ?)').run(41, timestamp);
+      fixture.prepare('INSERT INTO search_cache (cache_key, payload, expires_at) VALUES (?, ?, ?)').run('old_lau_pa_sat_lunch', '{"suggestedDay":5}', now + 100000);
+      fixture.prepare('INSERT INTO search_results (id, query_key, kind, payload, expires_at, created_at) VALUES (?, ?, ?, ?, ?, ?)').run('old_lau_pa_sat_result', 'old_lau_pa_sat_lunch', 'restaurant', '{"suggestedDay":5}', now + 100000, timestamp);
+      const before = fixture.prepare('SELECT * FROM custom_places ORDER BY id').all();
+      const visits = fixture.prepare('SELECT * FROM visits ORDER BY place_id').all();
+      const movedIds = new Set(saved.slice(0, 4).map(([id]) => id));
+      fixture.exec(readFileSync(resolve(root, 'drizzle', migration), 'utf8'));
+      const after = fixture.prepare('SELECT * FROM custom_places ORDER BY id').all();
+      assert.deepEqual(after.map(row => ({ ...row })), before.map(row => ({ ...row, day_number: movedIds.has(row.id) ? 3 : row.day_number })));
+      assert.equal(after.filter(row => movedIds.has(row.id)).length, 4, 'both direct additions and the deep chain move with dinner');
+      assert.deepEqual(fixture.prepare('SELECT * FROM visits ORDER BY place_id').all(), visits, 'static and custom timestamps remain intact');
+      const revision = fixture.prepare('SELECT * FROM progress_state').get();
+      assert.equal(revision.revision, 42); assert.notEqual(revision.updated_at, timestamp);
+      assert.match(revision.updated_at, /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}\.\d{3}Z$/);
+      assert.equal(fixture.prepare('SELECT COUNT(*) AS c FROM search_cache').get().c, 0);
+      assert.equal(fixture.prepare('SELECT COUNT(*) AS c FROM search_results').get().c, 0);
+    } finally { fixture.close(); }
+  });
+  await test('Lau Pa Sat dinner migration does not seed places, visits or progress state in an empty database', async () => {
+    const fixture = new DatabaseSync(':memory:');
+    try {
+      const migration = '0009_lau_pa_sat_dinner.sql';
+      for (const name of migrationNames.filter(name => name < migration)) fixture.exec(readFileSync(resolve(root, 'drizzle', name), 'utf8'));
+      fixture.exec(readFileSync(resolve(root, 'drizzle', migration), 'utf8'));
+      for (const table of ['custom_places', 'visits', 'progress_state']) assert.equal(fixture.prepare('SELECT COUNT(*) AS c FROM ' + table).get().c, 0, table + ' remains empty');
+    } finally { fixture.close(); }
+  });
   await test('promoted formal stops retain their original place IDs for shared marking without candidate rows', async () => {
     for (const placeId of ['custom_way_45098520', 'custom_way_478355767']) {
       assert.ok(testing.PLAN.places[placeId], placeId + ' is a formal itinerary place');
@@ -197,7 +252,7 @@ try {
     assert.deepEqual((await api('/api/progress')).body.visited, []);
   });
   await test('formal attractions and restaurants can be marked and cancelled as static itinerary places', async () => {
-    for (const placeId of ['ntu_hive', 'design_orchard', 'jigger_pony', 'nutmeg_clove', 'ya_kun_vivocity', 'chin_chin_eating_house', 'scissors_cut_vivocity', 'eminent_frog_porridge', 'laksa328_united_square', 'ng_ah_sio_rangoon', 'keng_eng_kee_alexandra', 'nasi_lemak_taliwang_smu', 'yat_ka_yan_fortune', 'tan_ser_seng_geylang', 'marina_south_pier', 'song_fa_new_bridge', 'tanjong_beach_club', 'feng_food_express_takashimaya', 'tai_wah_hong_lim', 'discovery_food_court', 'fossil_fuels']) {
+    for (const placeId of ['ntu_hive', 'design_orchard', 'jigger_pony', 'nutmeg_clove', 'ya_kun_vivocity', 'chin_chin_eating_house', 'scissors_cut_vivocity', 'eminent_frog_porridge', 'laksa328_united_square', 'ng_ah_sio_rangoon', 'keng_eng_kee_alexandra', 'nasi_lemak_taliwang_smu', 'yat_ka_yan_fortune', 'tan_ser_seng_geylang', 'marina_south_pier', 'song_fa_new_bridge', 'tanjong_beach_club', 'feng_food_express_takashimaya', 'tai_wah_hong_lim', 'discovery_food_court', 'fossil_fuels', 'hong_lim_food_centre', 'blanco_court_prawn_mee', 'yy_kafei_dian']) {
       assert.ok(testing.PLAN.places[placeId], placeId + ' is in the current itinerary');
       const marked = await api('/api/progress', { placeId }); assert.equal(marked.status, 200); assert.equal(marked.body.visited, true);
       assert.ok((await api('/api/progress')).body.visited.some(mark => mark.placeId === placeId));

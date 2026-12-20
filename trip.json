@@ -453,10 +453,10 @@
       "dayNumber": 3,
       "date": null,
       "weekday": "",
-      "theme": "滨海南码头、市政区与海湾地标",
-      "region": "滨海南码头 · 市政区 · 滨海湾",
+      "theme": "滨海南码头、市政区、海湾地标与老巴刹晚餐",
+      "region": "滨海南码头 · 市政区 · 滨海湾 · 老巴刹",
       "kind": "city",
-      "effort": "适中，早出发",
+      "effort": "偏累，晚归",
       "distanceNote": "",
       "slots": [
         {
@@ -594,7 +594,7 @@
           "name": "螺旋桥",
           "time": "18:45–19:15",
           "period": "evening",
-          "review": "螺旋桥，步行拍照后结束；当天不再赶花园灯光秀。",
+          "review": "螺旋桥步行拍照，之后转往老巴刹晚餐；当天不再赶花园灯光秀。",
           "mapRole": "poi",
           "placeIds": [
             "helix_bridge"
@@ -605,13 +605,46 @@
           "leadDays": 0,
           "lat": 1.2874768,
           "lng": 103.8604428
+        },
+        {
+          "id": "d4-to-lau-pa-sat",
+          "name": "从螺旋桥前往老巴刹",
+          "time": "19:15–19:45",
+          "period": "evening",
+          "review": "螺旋桥拍照后转往18 Raffles Quay的老巴刹；预留公共交通、步行和找摊位的缓冲，实际交通按当天导航调整。",
+          "mapRole": "event",
+          "placeIds": [],
+          "photo": null,
+          "rating": null,
+          "needsBooking": false,
+          "leadDays": 0
+        },
+        {
+          "id": "d4-lau-pa-sat",
+          "name": "老巴刹 Lau Pa Sat · 晚餐",
+          "time": "19:45–20:45",
+          "period": "evening",
+          "review": "在老巴刹吃晚餐、看历史建筑，按当天营业摊位选餐；想尝沙爹可前往Satay Street。官方目前列沙爹街工作日19:00、周末15:00开始，具体摊位与营业以当天为准。",
+          "mapRole": "poi",
+          "placeIds": [
+            "custom_way_45098520"
+          ],
+          "photo": null,
+          "rating": null,
+          "needsBooking": false,
+          "leadDays": 0,
+          "lat": 1.2806123,
+          "lng": 103.8504767,
+          "meal": "dinner"
         }
       ],
       "tips": [
-        "08:30先去滨海南码头看海，再按09:15–10:00预留的地铁和步行时间返回市政区。公共通行区域以现场指示为准；这段停留不包含离岛船程，二楼海事展览馆也有独立开放日历。"
+        "08:30先去滨海南码头看海，再按09:15–10:00预留的地铁和步行时间返回市政区。公共通行区域以现场指示为准；这段停留不包含离岛船程，二楼海事展览馆也有独立开放日历。",
+        "本日19:45在老巴刹吃晚餐，工作日也能衔接19:00开始的沙爹街；大厅营业不代表所有摊位全天营业，按现场摊位选餐。"
       ],
       "dining": [],
-      "mealStatus": "午餐可选National Kitchen by Violet Oon（国家美术馆内）。"
+      "mealStatus": "午餐可选National Kitchen by Violet Oon（国家美术馆内）；晚餐：老巴刹，19:45–20:45。",
+      "effortNote": "08:30从码头开始，白天含美术馆、海湾步行及观景轮，19:45再到老巴刹晚餐，整体时段较长；按体力利用室内参观和转场间隙休息。"
     },
     {
       "dayNumber": 4,
@@ -709,13 +742,14 @@
       "slots": [
         {
           "id": "d4-tai-wah-breakfast",
-          "name": "大华肉脞面（芳林）· 早餐",
+          "name": "芳林巴刹与大华肉脞面 · 早餐",
           "time": "07:30–08:20",
           "period": "morning",
-          "review": "在芳林熟食中心二楼#02-16吃Tai Wah Pork Noodle早餐，预留找摊位及排队时间。周一休息，售罄可能提早收档；按当天菜单选择。",
+          "review": "在芳林巴刹与熟食中心吃大华肉脞面早餐，并看看中心摊档；大华位于531A Upper Cross Street二楼#02-16。大华周一休息，售罄可能提早收档；中心各摊位的营业并不统一。芳林与18 Raffles Quay的老巴刹是两处不同的熟食中心。",
           "mapRole": "poi",
           "placeIds": [
-            "tai_wah_hong_lim"
+            "tai_wah_hong_lim",
+            "hong_lim_food_centre"
           ],
           "photo": null,
           "rating": null,
@@ -773,42 +807,11 @@
           "lng": 103.8442306
         },
         {
-          "id": "d4-to-lau-pa-sat",
-          "name": "步行前往老巴刹",
-          "time": "11:00–11:30",
-          "period": "morning",
-          "review": "从佛牙寺一带前往老巴刹，留出过街和找座位的缓冲。",
-          "mapRole": "event",
-          "placeIds": [],
-          "photo": null,
-          "rating": null,
-          "needsBooking": false,
-          "leadDays": 0
-        },
-        {
-          "id": "d4-lau-pa-sat",
-          "name": "老巴刹 Lau Pa Sat · 午餐",
-          "time": "11:30–12:15",
-          "period": "morning",
-          "review": "在老巴刹用午餐，看看历史建筑；按当天营业摊位自选餐食。",
-          "mapRole": "poi",
-          "placeIds": [
-            "custom_way_45098520"
-          ],
-          "photo": null,
-          "rating": null,
-          "needsBooking": false,
-          "leadDays": 0,
-          "lat": 1.2806123,
-          "lng": 103.8504767,
-          "meal": "lunch"
-        },
-        {
           "id": "d4-to-little-india",
-          "name": "午餐后转往小印度",
-          "time": "12:15–13:00",
-          "period": "noon",
-          "review": "留出前往小印度的公共交通、步行与候车时间。",
+          "name": "从佛牙寺一带转往小印度",
+          "time": "11:00–11:45",
+          "period": "morning",
+          "review": "佛牙寺参观后前往小印度，留出公共交通、候车和步行时间；本日午餐改在后续Beach Road的白兰阁街虾面。",
           "mapRole": "event",
           "placeIds": [],
           "photo": null,
@@ -819,7 +822,7 @@
         {
           "id": "d4-s3",
           "name": "小印度",
-          "time": "13:00–14:15",
+          "time": "11:45–12:45",
           "period": "noon",
           "review": "小印度，街区步行与建筑观察。",
           "mapRole": "poi",
@@ -835,10 +838,41 @@
         },
         {
           "id": "d4-s4",
-          "name": "转往甘榜格南",
-          "time": "14:15–15:00",
+          "name": "前往Beach Road白兰阁街虾面",
+          "time": "12:45–13:15",
           "period": "noon",
-          "review": "转往甘榜格南，预留公共交通和步行时间。",
+          "review": "从小印度前往243 Beach Road，预留公共交通或步行、过街及找店缓冲。",
+          "mapRole": "event",
+          "placeIds": [],
+          "photo": null,
+          "rating": null,
+          "needsBooking": false,
+          "leadDays": 0
+        },
+        {
+          "id": "d4-blanco-prawn-lunch",
+          "name": "白兰阁街虾面 · 午餐",
+          "time": "13:15–14:15",
+          "period": "noon",
+          "review": "到243 Beach Road #01-01的Blanco Court Prawn Mee吃虾面，可按当天菜单选择汤面、干面或配料。店铺参考资料列周二休息，实际营业与供应出发前复核；餐后步行接苏丹回教堂与甘榜格南。",
+          "mapRole": "poi",
+          "placeIds": [
+            "blanco_court_prawn_mee"
+          ],
+          "photo": null,
+          "rating": null,
+          "needsBooking": false,
+          "leadDays": 0,
+          "meal": "lunch",
+          "lat": 1.3001978,
+          "lng": 103.8595808
+        },
+        {
+          "id": "d4-blanco-to-sultan",
+          "name": "步行前往苏丹回教堂",
+          "time": "14:15–14:30",
+          "period": "noon",
+          "review": "午餐后前往苏丹回教堂一带；十五分钟为含过街和找入口的规划缓冲。",
           "mapRole": "event",
           "placeIds": [],
           "photo": null,
@@ -849,7 +883,7 @@
         {
           "id": "d4-s5",
           "name": "苏丹回教堂",
-          "time": "15:00–15:45",
+          "time": "14:30–15:15",
           "period": "noon",
           "review": "苏丹回教堂，按游客时段参观；周五改为外观或调换整天。",
           "mapRole": "poi",
@@ -866,7 +900,7 @@
         {
           "id": "d4-s6",
           "name": "甘榜格南店屋街区",
-          "time": "15:45–17:00",
+          "time": "15:15–17:00",
           "period": "noon",
           "review": "甘榜格南店屋街区。",
           "mapRole": "poi",
@@ -932,10 +966,11 @@
       "tips": [
         "这是街区较集中的一天，若更喜欢慢逛，可另加休整日拆成两天。",
         "黄亚细晚餐安排在18:45，官网当前最后点单20:30；若街区游览延误，先确认能否及时抵店。",
-        "大华早餐安排在07:30–08:20，选择531A Upper Cross Street二楼#02-16的芳林店；官网列周一休息。日期确定后若Day 5为周一，单独调换这顿早餐到营业日，并同步重排首站交通。酒店到芳林的时间为人工规划估计，需比原牛车水安排更早出发。"
+        "大华早餐安排在07:30–08:20，选择531A Upper Cross Street二楼#02-16的芳林店；官网列周一休息。日期确定后若Day 5为周一，单独调换这顿早餐到营业日，并同步重排首站交通。酒店到芳林的时间为人工规划估计，需比原牛车水安排更早出发。",
+        "芳林巴刹（531A Upper Cross Street）与老巴刹（18 Raffles Quay）不同；本日保留芳林与大华早餐，老巴刹晚餐已安排在Day 3。白兰阁街虾面参考资料列周二休息，日期确定后核对该餐的营业日。"
       ],
       "dining": [],
-      "mealStatus": "早餐：芳林熟食中心大华肉脞面；午餐：老巴刹；晚餐：黄亚细肉骨茶仰光路店（208 Rangoon Road）。"
+      "mealStatus": "早餐：芳林巴刹内大华肉脞面；午餐：白兰阁街虾面（243 Beach Road）；晚餐：黄亚细肉骨茶仰光路店（208 Rangoon Road）。"
     },
     {
       "dayNumber": 6,
@@ -1988,9 +2023,9 @@
         {
           "id": "d12-s5",
           "name": "回酒店休息",
-          "time": "14:00–16:45",
+          "time": "14:00–16:00",
           "period": "noon",
-          "review": "徒步后先回酒店休息、补水和整理，保留完整下午休息段。",
+          "review": "徒步后先回酒店休息、降温与整理，保留约两小时室内休息，再前往Beach Road喝咖啡。",
           "mapRole": "event",
           "placeIds": [],
           "photo": null,
@@ -2000,10 +2035,41 @@
         },
         {
           "id": "d12-to-purvis",
-          "name": "前往Purvis Street",
-          "time": "16:45–17:30",
+          "name": "前往Beach Road喜园咖啡店",
+          "time": "16:00–16:45",
           "period": "noon",
-          "review": "留出从酒店前往Purvis Street的交通及步行缓冲。",
+          "review": "从酒店前往37 Beach Road #01-01的喜园YY Kafei Dian，预留公共交通、步行和找店时间；此处为规划估计。",
+          "mapRole": "event",
+          "placeIds": [],
+          "photo": null,
+          "rating": null,
+          "needsBooking": false,
+          "leadDays": 0
+        },
+        {
+          "id": "d12-yy-kafei-tea",
+          "name": "喜园 YY Kafei Dian · 咖啡加餐",
+          "time": "16:45–17:15",
+          "period": "noon",
+          "review": "在37 Beach Road的喜园喝咖啡、茶或按口味分享咖椰吐司等轻食，给随后津津餐室晚餐保留胃口；实际菜单和营业出发前复核。",
+          "mapRole": "poi",
+          "placeIds": [
+            "yy_kafei_dian"
+          ],
+          "photo": null,
+          "rating": null,
+          "needsBooking": false,
+          "leadDays": 0,
+          "meal": "afternoon-tea",
+          "lat": 1.2961147,
+          "lng": 103.8558237
+        },
+        {
+          "id": "d12-yy-to-chin-chin",
+          "name": "步行前往津津餐室",
+          "time": "17:15–17:30",
+          "period": "noon",
+          "review": "从Beach Road喜园前往19 Purvis Street的津津餐室；两店在同一街区，十五分钟包含短步行、找店及等候缓冲。",
           "mapRole": "event",
           "placeIds": [],
           "photo": null,
@@ -2062,11 +2128,12 @@
       ],
       "tips": [
         "完整环线约10.3公里，不能把吊桥250米当成整个项目距离。周一非公假吊桥关闭，这一天须与室内或街区日调换。若需减量，可改Windsor起终点约7公里路线，约3–4小时。",
-        "徒步后先回酒店休息，再到津津餐室吃晚餐，之后去Nutmeg & Clove；翌日Day 16从10:00开始游览虎豹别墅。本晚约20:30收尾，具体日期确定后再订位。",
-        "津津餐室近期到店报道列周一休息，营业时段资料有差异；确定日期时与树顶吊桥的闭桥日一并核对。"
+        "徒步后先回酒店休息至16:00，16:45到喜园喝咖啡，17:30到津津餐室吃晚餐，之后去Nutmeg & Clove；翌日Day 16从10:00开始游览虎豹别墅。本晚约20:30收尾，具体日期确定后再订位。",
+        "津津餐室近期到店报道列周一休息，营业时段资料有差异；确定日期时与树顶吊桥的闭桥日一并核对。",
+        "喜园加餐与津津晚餐位于同一街区，按食量少量分享；喜园的营业时间有不同资料，出发前核对37 Beach Road这家店的当日公告。"
       ],
       "dining": [],
-      "mealStatus": "晚餐安排在津津餐室（19 Purvis Street），餐后步行接Nutmeg & Clove。"
+      "mealStatus": "下午加餐：喜园YY Kafei Dian（37 Beach Road）；晚餐：津津餐室（19 Purvis Street），之后步行接Nutmeg & Clove。"
     },
     {
       "dayNumber": 16,
@@ -3910,6 +3977,71 @@
       "infoUrl": "https://www.rwsentosa.com/-/jssmedia/project/dine/rws-dining-guide-v2.pdf?hash=D0CD7493073048AA5538248FBAE879CF&rev=6a9e7edd52184b1b89c2de80fe0fbb17&sc_lang=en#page=8",
       "menuNote": "主打大份热狗与薯条，具体口味按当天菜单选择。",
       "openingNote": "位于环球影城失落的世界区；具体营业时段以当天USS官方App或现场公告为准。"
+    },
+    "hong_lim_food_centre": {
+      "name": "芳林巴刹与熟食中心 Hong Lim Market & Food Centre",
+      "lat": 1.28529125,
+      "lng": 103.8458218,
+      "address": "531A Upper Cross Street, Singapore 051531",
+      "postalCode": "051531",
+      "sourceUrl": "https://www.openstreetmap.org/way/125836967",
+      "coordinateSourceUrl": "https://api.openstreetmap.org/api/0.6/way/125836967/full.json",
+      "sourceType": "OpenStreetMap named food-centre building",
+      "accuracy": "building_reference",
+      "coordinateNote": "Live OSM map API verified way125836967: name Hong Lim Market and Food Centre, name:zh芳林巴刹与熟食中心, addr531AUpperCrossStreet051531. Coordinates are boundary bbox centre: lat[1.2849574,1.2856251],lng[103.8454503,103.8461933], not surveyed entrance. Prefer this clean whole-building way over node1837544313, which mixes centre English with an Outram Park Fried Kway Teow Chinese tag. Do not use Hong Lim Park way44414597.",
+      "officialUrl": "https://www.nea.gov.sg/docs/default-source/hawker-centres-documents/list-of-hcs_-16-november-2026.pdf",
+      "openingNote": "各摊位营业时间、休息日不同，出发前核对NEA清洗/维修公告；不把截图06:00–20:00当作全部摊档统一营业保证。",
+      "kind": "restaurant",
+      "sourceName": "Hong Lim Market & Food Centre",
+      "checkedAt": "2026-12-20",
+      "names": [
+        "Hong Lim Market & Food Centre",
+        "芳林巴刹与熟食中心"
+      ]
+    },
+    "blanco_court_prawn_mee": {
+      "name": "白兰阁街虾面 Blanco Court Prawn Mee",
+      "lat": 1.3001978,
+      "lng": 103.8595808,
+      "address": "243 Beach Road, #01-01, Singapore 189754",
+      "postalCode": "189754",
+      "sourceUrl": "https://www.openstreetmap.org/node/5394858322",
+      "coordinateSourceUrl": "https://api.openstreetmap.org/api/0.6/node/5394858322.json",
+      "sourceType": "OpenStreetMap named restaurant POI",
+      "accuracy": "poi_reference",
+      "coordinateNote": "Live OSM API node5394858322 confirms bilingual name白蘭閣街蝦麵, addr243BeachRoad189754. Restaurant POI, not surveyed door. Not Blanco Court Fresh Fish Soup or East Coast Road Beach Road Prawn Noodle.",
+      "officialUrl": "https://www.facebook.com/BlancoCourtPrawnMee/",
+      "openingNote": "截图、Village Hotel Bugis周边指南（2025年6月版）及商家目录列周二休息、早午市约07:30–16:00；实际出游前向店家复核营业与供应。",
+      "kind": "restaurant",
+      "sourceName": "Blanco Court Prawn Mee",
+      "checkedAt": "2026-12-20",
+      "names": [
+        "Blanco Court Prawn Mee",
+        "白兰阁街虾面"
+      ],
+      "hoursReference": "周一、周三至周日约07:30–16:00；周二休息。"
+    },
+    "yy_kafei_dian": {
+      "name": "喜园咖啡店 YY Kafei Dian",
+      "lat": 1.2961147,
+      "lng": 103.8558237,
+      "address": "37 Beach Road, #01-01, Singapore 189678",
+      "postalCode": "189678",
+      "sourceUrl": "https://www.openstreetmap.org/node/4620811697",
+      "coordinateSourceUrl": "https://api.openstreetmap.org/api/0.6/node/4620811697.json",
+      "sourceType": "OpenStreetMap named cafe POI",
+      "accuracy": "poi_reference",
+      "coordinateNote": "Live OSM API node4620811697 confirms nameYYKafeiDian/name:zh喜园咖啡店, addr37BeachRoad, amenitycafe, level0. Use exact37BeachRoad branch; postal189678 from merchant listings, not erroneous189768 copied in some old reviews.",
+      "officialUrl": "https://www.facebook.com/yykafeidian/",
+      "openingNote": "截图、商家目录及到店报道常列工作日约07:30–19:00、周末08:00–19:00；旧目录有不同晚收资料，实际日期确定后向店家复核。",
+      "kind": "restaurant",
+      "sourceName": "YY Kafei Dian",
+      "checkedAt": "2026-12-20",
+      "names": [
+        "YY Kafei Dian",
+        "喜园咖啡店"
+      ],
+      "hoursReference": "工作日约07:30–19:00；周末约08:00–19:00。"
     }
   },
   "dataSources": [
@@ -4255,6 +4387,38 @@
     {
       "name": "RWS官方餐饮指南与Fossil Fuels热狗",
       "url": "https://www.rwsentosa.com/-/jssmedia/project/dine/rws-dining-guide-v2.pdf?hash=D0CD7493073048AA5538248FBAE879CF&rev=6a9e7edd52184b1b89c2de80fe0fbb17&sc_lang=en#page=8"
+    },
+    {
+      "name": "NEA官方熟食中心清单（2026年11月）",
+      "url": "https://www.nea.gov.sg/docs/default-source/hawker-centres-documents/list-of-hcs_-16-november-2026.pdf"
+    },
+    {
+      "name": "OpenStreetMap芳林中心建筑",
+      "url": "https://www.openstreetmap.org/way/125836967"
+    },
+    {
+      "name": "店方Facebook入口",
+      "url": "https://www.facebook.com/BlancoCourtPrawnMee/"
+    },
+    {
+      "name": "Village Hotel Bugis官方周边指南（2025年6月）",
+      "url": "https://www.villagehotels.asia/globalassets/media-library/stayfareast/images/village/files/village-passport/vhb/vhb-passport_jun2025.pdf"
+    },
+    {
+      "name": "NHB甘榜格南历史商家名录",
+      "url": "https://www.roots.gov.sg/-/media/Roots/Files/Kampong-Gelam-Citizen-Engagement-Project/Kampong-Gelam-Citizen-Engagement-Booklet.ashx"
+    },
+    {
+      "name": "店方Facebook入口",
+      "url": "https://www.facebook.com/yykafeidian/"
+    },
+    {
+      "name": "到店报道与营业时间参考（2025）",
+      "url": "https://danielfooddiary.com/2025/04/27/yykafeidian/"
+    },
+    {
+      "name": "商家定位与营业时间参考",
+      "url": "https://www.waze.com/live-map/directions/sg/singapore/yy-kafei-dian?to=place.ChIJd7lvgqUZ2jERuLJ1BkIDsV0"
     }
   ],
   "progress": {

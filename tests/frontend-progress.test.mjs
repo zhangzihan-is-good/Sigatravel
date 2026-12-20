@@ -102,7 +102,7 @@ await check('explicit named dining references support unmapped restaurant recomm
  ])assert.equal(h.api.scheduledMeal(changed),null);
 });
 await check('actual itinerary badges include only named restaurant meals on their assigned days',()=>{
- const h=harness(),expected={2:'午晚',3:'午',5:'早午晚',7:'晚',9:'晚',13:'晚',14:'早午晚',15:'晚',16:'晚',20:'晚'};
+ const h=harness(),expected={2:'午晚',3:'午晚',5:'早午晚',7:'晚',9:'晚',13:'晚',14:'早午晚',15:'晚',16:'晚',20:'晚'};
  for(const day of h.trip.days)assert.equal(Array.from(h.api.mealsForDay(day),meal=>meal.short).join(''),expected[day.dayNumber]||'','Day '+day.dayNumber);
 });
 await check('empty meal summaries render no blank or invented meal paragraph',()=>{
