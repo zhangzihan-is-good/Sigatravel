@@ -1,5 +1,5 @@
 {
-  "verifiedAt": "2026-12-21",
+  "verifiedAt": "2026-12-22",
   "booking": [
     {
       "id": "mandai_admission_dates",
@@ -338,6 +338,26 @@
         }
       ],
       "actionType": "reservation"
+    },
+    {
+      "id": "mbs_skypark_ticket",
+      "title": "金沙SkyPark空中花园观景台门票",
+      "placeIds": [
+        "mbs_skypark_observation_deck"
+      ],
+      "tag": "提前购票 · 选择入场时段",
+      "actionType": "ticket",
+      "note": "Day 12计划12:00–13:00，日期确定后在金沙官网选择可售的相近入场时段；游览约45–60分钟。当前仅列入行程，尚未购票。",
+      "sources": [
+        {
+          "label": "金沙观景台官方票务与须知",
+          "url": "https://www.marinabaysands.com/attractions/skypark-observation-deck.html"
+        },
+        {
+          "label": "金沙官方购票入口",
+          "url": "https://www.marinabaysands.com/attractions/search.html"
+        }
+      ]
     }
   ],
   "cautions": [
@@ -1243,6 +1263,25 @@
         {
           "label": "商家定位与营业时间参考",
           "url": "https://www.waze.com/live-map/directions/sg/singapore/yy-kafei-dian?to=place.ChIJd7lvgqUZ2jERuLJ1BkIDsV0"
+        }
+      ]
+    },
+    {
+      "id": "mbs_skypark_visit",
+      "title": "金沙SkyPark观景台入口与天气",
+      "placeIds": [
+        "mbs_skypark_observation_deck"
+      ],
+      "tag": "56层 · 按日期核对入口",
+      "note": "观景台位于酒店Tower 3的56层。Bayfront站C/D出口可步行至金沙，再跟随观景台指引。2027年1月6日至7月底Tower 3大堂及车道施工，官方改指引至Tower 1附近指定外部步道。露天区域可能因强降雨或雷电临时关闭，出发前核对当日公告。",
+      "sources": [
+        {
+          "label": "金沙官方观景台与入口公告",
+          "url": "https://www.marinabaysands.com/attractions/skypark-observation-deck.html"
+        },
+        {
+          "label": "金沙官方交通指引",
+          "url": "https://www.marinabaysands.com/company-information/directions-to-marina-bay-sands.html"
         }
       ]
     }

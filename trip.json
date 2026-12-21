@@ -5,7 +5,7 @@
   "startDate": null,
   "colorScheme": "forest-cream-coral",
   "sourceName": "新加坡20天共享旅行计划",
-  "sourceVerifiedAt": "2026-12-21",
+  "sourceVerifiedAt": "2026-12-22",
   "coordinateSystem": "WGS-84",
   "summary": {
     "totalDays": 20,
@@ -85,6 +85,11 @@
     {
       "item": "查看天气与雷雨预警，下载官方步道地图，准备饮水和补给",
       "leadDays": 1
+    },
+    {
+      "item": "确认金沙SkyPark观景台门票、入场时段与指定入口",
+      "leadDays": 0,
+      "dayNumber": 12
     }
   ],
   "days": [
@@ -1518,7 +1523,7 @@
       "dayNumber": 12,
       "date": null,
       "weekday": "",
-      "theme": "金沙、双温室与两场夜景",
+      "theme": "金沙观景台、双温室与两场夜景",
       "region": "金沙 · 滨海湾花园",
       "kind": "city",
       "effort": "适中，晚归",
@@ -1543,10 +1548,10 @@
         },
         {
           "id": "d8-s2",
-          "name": "金沙建筑及商场",
-          "time": "11:30–13:00",
+          "name": "金沙建筑、商场与观景台入场准备",
+          "time": "11:30–12:00",
           "period": "morning",
-          "review": "金沙建筑及商场；未默认包含空中花园门票。",
+          "review": "从艺术科学博物馆一带前往金沙观景台指定入口，沿途看建筑或短逛商场，预留找入口及等候入场的时间。",
           "mapRole": "poi",
           "placeIds": [
             "marina_bay_sands"
@@ -1557,6 +1562,36 @@
           "leadDays": 0,
           "lat": 1.2836965,
           "lng": 103.8607226
+        },
+        {
+          "photo": null,
+          "rating": null,
+          "leadDays": 0,
+          "id": "d8-skypark",
+          "name": "滨海湾金沙 SkyPark 空中花园观景台",
+          "time": "12:00–13:00",
+          "period": "noon",
+          "review": "到金沙酒店Tower 3的56层公共观景台俯瞰滨海湾与市区；约一小时含电梯及观景时间，按实际购买的入场时段微调。",
+          "mapRole": "poi",
+          "placeIds": [
+            "mbs_skypark_observation_deck"
+          ],
+          "needsBooking": true,
+          "lat": 1.2849182,
+          "lng": 103.861157
+        },
+        {
+          "photo": null,
+          "rating": null,
+          "leadDays": 0,
+          "id": "d8-skypark-to-cloud-forest",
+          "name": "下楼并前往云雾林",
+          "time": "13:00–13:30",
+          "period": "noon",
+          "review": "从观景台下楼，按开放连通路线前往滨海湾花园云雾林，预留步行与寻找入口的缓冲。",
+          "mapRole": "event",
+          "placeIds": [],
+          "needsBooking": false
         },
         {
           "id": "d8-s3",
@@ -1658,7 +1693,8 @@
         }
       ],
       "tips": [
-        "2026-11-27至2027-01-03，擎天树区与Meadow每日17:30–23:00有Christmas Wonderland限制；无活动票可按官网提示从World of Plants看灯光秀。若不在此期间出行，按届时规则处理。"
+        "2026-11-27至2027-01-03，擎天树区与Meadow每日17:30–23:00有Christmas Wonderland限制；无活动票可按官网提示从World of Plants看灯光秀。若不在此期间出行，按届时规则处理。",
+        "SkyPark安排12:00–13:00，日期确定后确认对应入场时段。入口可能因施工绕行，预留11:30后的步行与入场准备时间。"
       ],
       "dining": [],
       "mealStatus": ""
@@ -4057,6 +4093,30 @@
         "喜园咖啡店"
       ],
       "hoursReference": "工作日约07:30–19:00；周末约08:00–19:00。"
+    },
+    "mbs_skypark_observation_deck": {
+      "name": "滨海湾金沙空中花园观景台 SkyPark Observation Deck",
+      "lat": 1.2849182,
+      "lng": 103.861157,
+      "kind": "attraction",
+      "address": "10 Bayfront Avenue, Hotel Tower 3, Level 56, Singapore 018956",
+      "postalCode": "018956",
+      "sourceUrl": "https://www.openstreetmap.org/node/1315968963",
+      "coordinateSourceUrl": "https://api.openstreetmap.org/api/0.6/node/1315968963.json",
+      "sourceType": "OpenStreetMap viewpoint POI",
+      "sourceName": "SkyPark Observation Deck",
+      "accuracy": "poi_reference",
+      "coordinateNote": "观景台同名地图点，非地面入口；公共观景台层数按金沙官网为56层，现场入口按当日指引。",
+      "checkedAt": "2026-12-22",
+      "officialUrl": "https://www.marinabaysands.com/attractions/skypark-observation-deck.html",
+      "bookingUrl": "https://www.marinabaysands.com/attractions/search.html",
+      "names": [
+        "SkyPark Observation Deck",
+        "Sands SkyPark Observation Deck",
+        "滨海湾金沙观景台",
+        "金沙空中花园观景台"
+      ],
+      "openingNote": "实际营业时间、可售入场时段及临时关闭以出行日期的官方公告为准。"
     }
   },
   "dataSources": [
@@ -4442,6 +4502,18 @@
     {
       "name": "海洋生态馆官方营业日历",
       "url": "https://www.singaporeoceanarium.com/en/visit/operating-hours.html"
+    },
+    {
+      "name": "金沙SkyPark观景台官方须知",
+      "url": "https://www.marinabaysands.com/attractions/skypark-observation-deck.html"
+    },
+    {
+      "name": "金沙SkyPark官方购票",
+      "url": "https://www.marinabaysands.com/attractions/search.html"
+    },
+    {
+      "name": "金沙官方到达指引",
+      "url": "https://www.marinabaysands.com/company-information/directions-to-marina-bay-sands.html"
     }
   ],
   "progress": {
