@@ -1314,6 +1314,51 @@
           "url": "https://dashijiabigprawnmee.oddle.me/en_SG/stores"
         }
       ]
+    },
+    {
+      "id": "sheng_siong_649486_visit",
+      "title": "升菘Jalan Bahar购物",
+      "placeIds": [
+        "sheng_siong_649486"
+      ],
+      "tag": "649486 · 上午购物",
+      "note": "Day 9安排09:30–11:00，地址7 Jurong West Avenue 5、#01-01/08。官网列07:00–00:00，实际日期复核门店公告。购物后前往648361公寓午饭。",
+      "sources": [
+        {
+          "label": "升菘官方门店信息",
+          "url": "https://corporate.shengsiong.com.sg/stores/jalan-bahar-jurong-west-ave-5/"
+        }
+      ]
+    },
+    {
+      "id": "floravale_648361_lunch",
+      "title": "648361公寓午餐",
+      "placeIds": [
+        "floravale_lunch_648361"
+      ],
+      "tag": "11:30午饭 · 确认到访入口",
+      "note": "按你的安排在234 Westwood Avenue、The Floravale、邮编648361吃午饭。地图使用楼栋建筑中心参考点；具体门禁及到访入口到达前确认。餐后先去南洋CC，再前往NTU。",
+      "sources": [
+        {
+          "label": "对应邮编楼栋地图",
+          "url": "https://www.openstreetmap.org/way/256159945"
+        }
+      ]
+    },
+    {
+      "id": "nanyang_cc_visit",
+      "title": "南洋CC Nanyang Community Club",
+      "placeIds": [
+        "nanyang_cc"
+      ],
+      "tag": "先CC后NTU · 柜台时段复核",
+      "note": "Day 9安排13:30–14:15，地址60 Jurong West Street 91，649040。onePA列柜台服务10:00–18:00；各设施、活动及实际开放区域另行确认。14:15后转往NTU。",
+      "sources": [
+        {
+          "label": "onePA官方南洋CC资料",
+          "url": "https://www.onepa.gov.sg/cc/nanyang-cc"
+        }
+      ]
     }
   ]
 }

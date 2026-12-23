@@ -123,8 +123,16 @@ await check('explicit named dining references support unmapped restaurant recomm
   {...slot,meal:'afternoon-tea'}
  ])assert.equal(h.api.scheduledMeal(changed),null);
 });
+await check('a scheduled apartment meal shows lunch only with a confirmed residential address and explicit meal',()=>{
+ const h=harness(),day=h.trip.days.find(d=>d.dayNumber===9),meal=day.slots.find(s=>s.mealLocation==='residence');
+ assert.equal(h.api.scheduledMeal(meal),'lunch');h.sandbox.state.day=9;h.api.renderNav();
+ const button=h.getNode('dayNav').innerHTML.match(/<button[^>]*data-day="9"[\s\S]*?<\/button>/)[0];
+ assert.match(button,/<span class="day-meals"[^>]*><span>午<\/span><span>晚<\/span>/);
+ for(const changed of [{...meal,mealLocation:undefined},{...meal,meal:undefined},{...meal,meal:'afternoon-tea'},{...meal,placeIds:[]},{...meal,placeIds:['nanyang_cc']},{...meal,time:'时间待安排'},{...meal,dynamic:true}])assert.equal(h.api.scheduledMeal(changed),null);
+ h.trip.places.floravale_lunch_648361.postalCode='';assert.equal(h.api.scheduledMeal(meal),null);
+});
 await check('actual itinerary badges include only named restaurant meals on their assigned days',()=>{
- const h=harness(),expected={2:'午晚',3:'午晚',5:'早午晚',7:'晚',8:'早',9:'晚',10:'晚',13:'晚',14:'早午晚',15:'晚',16:'晚',20:'晚'};
+ const h=harness(),expected={2:'午晚',3:'午晚',5:'早午晚',7:'晚',8:'早',9:'午晚',10:'晚',13:'晚',14:'早午晚',15:'晚',16:'晚',20:'晚'};
  for(const day of h.trip.days)assert.equal(Array.from(h.api.mealsForDay(day),meal=>meal.short).join(''),expected[day.dayNumber]||'','Day '+day.dayNumber);
 });
 await check('empty meal summaries render no blank or invented meal paragraph',()=>{

@@ -124,8 +124,8 @@
     },
     {
       "dayNumber": 9,
-      "startPlaceId": "ntu_hive",
-      "distanceKm": 17.9,
+      "startPlaceId": "sheng_siong_649486",
+      "distanceKm": 15.7,
       "transitMinutes": [
         75,
         110
@@ -134,7 +134,7 @@
         30,
         50
       ],
-      "note": "前往云南校区需计入地铁转巴士与校内步行；此为人工规划宽区间，非实时查询。"
+      "note": "当天首站改为649486的Jalan Bahar升菘，购物后去648361公寓午饭；公共交通含地铁转巴士与步行缓冲，车程均为人工估计，非实时导航。"
     },
     {
       "dayNumber": 10,

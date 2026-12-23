@@ -1254,7 +1254,7 @@
         }
       ],
       "tips": [
-        "夜间园区入口和步道／游园车启动时间不同，按19:00开始主要游览安排。翌日Day 9安排10:00开始的南洋理工大学参观，给晚归后保留休息，不紧接清晨长徒步。",
+        "夜间园区入口和步道／游园车启动时间不同，按19:00开始主要游览安排。翌日Day 9从09:30升菘购物开始，不紧接清晨长徒步；晚归后按体力调整起床与出发时间。",
         "Springleaf印度抛饼安排在万礼游览日前段，使用787431的Springleaf Garden原店；早餐后转往飞禽公园，避免误选其他分店。"
       ],
       "dining": [],
@@ -1264,17 +1264,109 @@
       "dayNumber": 9,
       "date": null,
       "weekday": "",
-      "theme": "南洋理工大学与诺维娜叻沙",
-      "region": "南洋理工大学 · 诺维娜",
+      "theme": "升菘购物、公寓午饭、南洋CC与NTU",
+      "region": "裕廊西 · 南洋理工大学 · 诺维娜",
       "kind": "city",
       "effort": "适中",
-      "distanceNote": "校园外观与公共区域自助散步；下午返城休息，傍晚在诺维娜用餐",
+      "distanceNote": "上午购物与公寓午饭，下午先南洋CC再到NTU；16:15左右返城，保留18:00叻沙晚餐。",
       "slots": [
+        {
+          "id": "d19-sheng-siong-shopping",
+          "name": "升菘超市（649486）· 购物",
+          "time": "09:30–11:00",
+          "period": "morning",
+          "review": "前往Jalan Bahar升菘，地址7 Jurong West Avenue 5、#01-01/08，按你的购物清单采购。",
+          "mapRole": "poi",
+          "placeIds": [
+            "sheng_siong_649486"
+          ],
+          "photo": null,
+          "rating": null,
+          "needsBooking": false,
+          "leadDays": 0,
+          "lat": 1.3489753,
+          "lng": 103.7035427
+        },
+        {
+          "id": "d19-to-floravale",
+          "name": "从升菘前往648361公寓",
+          "time": "11:00–11:30",
+          "period": "morning",
+          "review": "购物后前往The Floravale、234 Westwood Avenue，预留步行或短途乘车及寻找实际入口的时间。",
+          "mapRole": "event",
+          "placeIds": [],
+          "photo": null,
+          "rating": null,
+          "needsBooking": false,
+          "leadDays": 0
+        },
+        {
+          "id": "d19-floravale-lunch",
+          "name": "648361公寓 · 午餐",
+          "time": "11:30–13:00",
+          "period": "noon",
+          "review": "按你的安排到234 Westwood Avenue、邮编648361的公寓吃午饭，餐后休息，再前往南洋CC。地图标注楼栋参考点，具体到访入口提前确认。",
+          "mapRole": "poi",
+          "placeIds": [
+            "floravale_lunch_648361"
+          ],
+          "photo": null,
+          "rating": null,
+          "needsBooking": false,
+          "leadDays": 0,
+          "lat": 1.3507768,
+          "lng": 103.6961267,
+          "meal": "lunch",
+          "mealLocation": "residence"
+        },
+        {
+          "id": "d19-to-nanyang-cc",
+          "name": "从公寓前往南洋CC",
+          "time": "13:00–13:30",
+          "period": "noon",
+          "review": "前往60 Jurong West Street 91的Nanyang Community Club；转场按当天导航与现场入口调整。",
+          "mapRole": "event",
+          "placeIds": [],
+          "photo": null,
+          "rating": null,
+          "needsBooking": false,
+          "leadDays": 0
+        },
+        {
+          "id": "d19-nanyang-cc",
+          "name": "南洋CC Nanyang Community Club",
+          "time": "13:30–14:15",
+          "period": "noon",
+          "review": "到南洋CC停留，参观当天开放公共空间；如果要办理柜台事项，官网列柜台服务为10:00–18:00，各设施及活动时段另行确认。",
+          "mapRole": "poi",
+          "placeIds": [
+            "nanyang_cc"
+          ],
+          "photo": null,
+          "rating": null,
+          "needsBooking": false,
+          "leadDays": 0,
+          "lat": 1.3426352,
+          "lng": 103.6923014
+        },
+        {
+          "id": "d19-cc-to-ntu",
+          "name": "从南洋CC前往南洋理工大学",
+          "time": "14:15–14:45",
+          "period": "noon",
+          "review": "从南洋CC转往NTU云南校区蜂巢一带，按当天公交、出租车与校内步行路线安排，预留30分钟。",
+          "mapRole": "event",
+          "placeIds": [],
+          "photo": null,
+          "rating": null,
+          "needsBooking": false,
+          "leadDays": 0
+        },
         {
           "id": "d19-s1",
           "name": "南洋理工大学 · The Hive／UOB Innovation Hub",
-          "time": "10:00–11:30",
-          "period": "morning",
+          "time": "14:45–15:45",
+          "period": "noon",
           "review": "参观NTU标志性蜂巢建筑外观及当天开放公共区域，沿官方校园自助路线散步；教学、实验与受控楼层不默认开放。",
           "mapRole": "poi",
           "placeIds": [
@@ -1290,9 +1382,9 @@
         {
           "id": "d19-s2",
           "name": "校园公共空间慢逛",
-          "time": "11:30–13:00",
+          "time": "15:45–16:15",
           "period": "noon",
-          "review": "按体力选择周边公共道路或云南园一带散步，适当休息；不影响校园教学，之后从容返程。",
+          "review": "参观蜂巢后按体力选择周边开放公共空间短走，16:15左右离开校园返城，为18:00叻沙晚餐保留交通时间。",
           "mapRole": "event",
           "placeIds": [],
           "photo": null,
@@ -1302,10 +1394,10 @@
         },
         {
           "id": "d19-return-and-rest",
-          "name": "返城并回酒店休息",
-          "time": "13:00–17:15",
+          "name": "从NTU返城，转往诺维娜",
+          "time": "16:15–17:30",
           "period": "noon",
-          "review": "保留从NTU云南校区返回市区、回酒店及下午休息的时间，不在返程后追加长距离游览。",
+          "review": "从云南校区离开，按当天导航乘公共交通或出租车返回诺维娜方向；此段与下一段合计预留1小时45分钟转场，交通时间为人工估计。",
           "mapRole": "event",
           "placeIds": [],
           "photo": null,
@@ -1316,9 +1408,9 @@
         {
           "id": "d19-to-united-square",
           "name": "前往United Square",
-          "time": "17:15–18:00",
-          "period": "noon",
-          "review": "从酒店前往诺维娜附近的United Square，留出步行或公共交通与寻找#01-K1店铺的缓冲。",
+          "time": "17:30–18:00",
+          "period": "evening",
+          "review": "继续前往United Square、101 Thomson Road #01-K1，留出到商场后寻找328叻沙分店的缓冲；如公共交通延误，按当日导航调整返城方式。",
           "mapRole": "event",
           "placeIds": [],
           "photo": null,
@@ -1346,11 +1438,12 @@
         }
       ],
       "tips": [
-        "南洋理工大学在西部，校园参观保留半天，下午返城休息后再去诺维娜早点吃晚餐。校园建筑内是否可进入以现场开放范围为准，尊重上课、办公及拍摄限制。",
-        "328安排的是United Square #01-K1分店。品牌与商场关门时间表述略有差异，计划18:00–19:00用餐，避免临近最后点单才到店。"
+        "升菘使用649486的Jalan Bahar分店；公寓使用648361对应的234 Westwood Avenue楼栋。购物后带好物品，按实际到访入口前往公寓午饭。",
+        "南洋CC先于NTU：13:30–14:15到CC，14:45–16:15游览NTU蜂巢及公共空间。校园教学、办公、实验室及受控楼层按现场限制。",
+        "16:15左右从NTU离开，预留至18:00的返城时间，晚上保留United Square #01-K1的328叻沙。交通是人工规划估计，实际按当天导航；不要拖到门店最后点单才抵达。"
       ],
       "dining": [],
-      "mealStatus": "晚餐：United Square的328加东叻沙（101 Thomson Road，#01-K1）。",
+      "mealStatus": "午餐：648361公寓（234 Westwood Avenue），11:30–13:00；晚餐：原United Square的328加东叻沙（101 Thomson Road，#01-K1），18:00–19:00。",
       "categoryLabel": "小当的一天"
     },
     {
@@ -4226,6 +4319,70 @@
       "accuracy": "poi_reference",
       "coordinateNote": "同名餐厅OSM点位；到店入口以地址门牌及现场招牌为准。",
       "checkedAt": "2026-12-23"
+    },
+    "sheng_siong_649486": {
+      "name": "升菘超市（Jalan Bahar · 649486）",
+      "lat": 1.3489753,
+      "lng": 103.7035427,
+      "kind": "shopping",
+      "address": "7 Jurong West Avenue 5, #01-01/08, Singapore 649486",
+      "postalCode": "649486",
+      "sourceUrl": "https://www.openstreetmap.org/node/6326830475",
+      "coordinateSourceUrl": "https://api.openstreetmap.org/api/0.6/node/6326830475.json",
+      "sourceType": "OpenStreetMap supermarket POI",
+      "sourceName": "Sheng Siong",
+      "accuracy": "poi_reference",
+      "coordinateNote": "同名升菘超市OSM点，门牌与邮编匹配；实际入口按商场指引。",
+      "officialUrl": "https://corporate.shengsiong.com.sg/stores/jalan-bahar-jurong-west-ave-5/",
+      "openingNote": "官网列07:00–00:00，实际日期以门店公告为准。",
+      "names": [
+        "升菘649486",
+        "Sheng Siong Jalan Bahar",
+        "Sheng Siong Jurong West Avenue 5"
+      ],
+      "checkedAt": "2026-12-23"
+    },
+    "floravale_lunch_648361": {
+      "name": "648361公寓（The Floravale）",
+      "lat": 1.3507768,
+      "lng": 103.6961267,
+      "kind": "residential",
+      "address": "234 Westwood Avenue, The Floravale, Singapore 648361",
+      "postalCode": "648361",
+      "sourceUrl": "https://www.openstreetmap.org/way/256159945",
+      "coordinateSourceUrl": "https://api.openstreetmap.org/api/0.6/way/256159945/full.json",
+      "sourceType": "OpenStreetMap building polygon",
+      "sourceName": "The Floravale",
+      "accuracy": "building_reference",
+      "coordinateNote": "邮编648361对应楼栋的建筑多边形中心，非公寓门口；到访前确认实际门禁入口。",
+      "names": [
+        "648361公寓",
+        "The Floravale 234 Westwood Avenue"
+      ],
+      "checkedAt": "2026-12-23"
+    },
+    "nanyang_cc": {
+      "name": "南洋CC Nanyang Community Club",
+      "lat": 1.3426352,
+      "lng": 103.6923014,
+      "kind": "attraction",
+      "address": "60 Jurong West Street 91, Singapore 649040",
+      "postalCode": "649040",
+      "sourceUrl": "https://www.onepa.gov.sg/cc/nanyang-cc",
+      "coordinateSourceUrl": "https://www.onepa.gov.sg/cc/nanyang-cc",
+      "sourceType": "onePA official venue map",
+      "sourceName": "Nanyang CC",
+      "accuracy": "venue_reference",
+      "coordinateNote": "onePA官方场所地图参考点，非已核实入口；到场按设施指引。",
+      "officialUrl": "https://www.onepa.gov.sg/cc/nanyang-cc",
+      "openingNote": "官方列柜台服务10:00–18:00，各设施及活动时段另行确认。",
+      "names": [
+        "Nanyang CC",
+        "Nanyang Community Club",
+        "南洋民众俱乐部",
+        "南洋CC"
+      ],
+      "checkedAt": "2026-12-23"
     }
   },
   "dataSources": [
@@ -4631,6 +4788,14 @@
     {
       "name": "大食家官方门店信息",
       "url": "https://dashijiabigprawnmee.oddle.me/en_SG/stores"
+    },
+    {
+      "name": "升菘Jalan Bahar官方门店",
+      "url": "https://corporate.shengsiong.com.sg/stores/jalan-bahar-jurong-west-ave-5/"
+    },
+    {
+      "name": "南洋CC官方资料",
+      "url": "https://www.onepa.gov.sg/cc/nanyang-cc"
     }
   ],
   "progress": {
