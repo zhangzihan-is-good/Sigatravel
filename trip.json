@@ -2357,11 +2357,42 @@
           "lng": 103.7824654
         },
         {
-          "id": "d14-s2",
-          "name": "室内休息及转场",
-          "time": "12:00–15:30",
+          "id": "d14-to-tiong-bahru",
+          "name": "从虎豹别墅前往中峇鲁酿豆腐",
+          "time": "12:00–12:45",
           "period": "noon",
-          "review": "预留室内休息及转场，不在正午追加长徒步。",
+          "review": "离开虎豹别墅后前往56 Eng Hoon Street、#01-46，按当天导航选择公共交通或出租车，预留交通及找店时间。",
+          "mapRole": "event",
+          "placeIds": [],
+          "photo": null,
+          "rating": null,
+          "needsBooking": false,
+          "leadDays": 0
+        },
+        {
+          "id": "d14-yong-tao-hu-lunch",
+          "name": "中峇鲁酿豆腐（Eng Hoon Street）· 午餐",
+          "time": "12:45–13:45",
+          "period": "noon",
+          "review": "到截图中的中峇鲁原店吃酿豆腐午餐，按当天菜单选择；用餐后休息，再前往拉柏多。",
+          "mapRole": "poi",
+          "placeIds": [
+            "tiong_bahru_yong_tao_hu"
+          ],
+          "photo": null,
+          "rating": null,
+          "needsBooking": false,
+          "leadDays": 0,
+          "lat": 1.2839675,
+          "lng": 103.8340337,
+          "meal": "lunch"
+        },
+        {
+          "id": "d14-s2",
+          "name": "餐后休息并转往拉柏多",
+          "time": "13:45–15:30",
+          "period": "noon",
+          "review": "午餐后在中峇鲁一带降温休息，再按当天导航前往拉柏多；保留交通及找开放入口的缓冲，不在正午追加长徒步。",
           "mapRole": "event",
           "placeIds": [],
           "photo": null,
@@ -2420,10 +2451,11 @@
       ],
       "tips": [
         "虎豹别墅普通园区目前维护，无法保证完整免费雕塑园参观。Berlayar Creek栈道维护预计至2027-03-31，不安排穿越封闭栈道；仍保留拉柏多海滨和历史体验。",
-        "琼荣记安排晚餐，不赶午餐最后点单。日期确定后通过官方入口选择Alexandra Village店订位；当前尚未预订。"
+        "琼荣记安排晚餐，不赶午餐最后点单。日期确定后通过官方入口选择Alexandra Village店订位；当前尚未预订。",
+        "中峇鲁酿豆腐使用Eng Hoon Street原店，单位号#01-46、邮编160056。官网列周一至周日07:00–16:30，安排12:45午餐；从虎豹别墅前往餐厅及餐后去拉柏多的车程按当天导航调整。"
       ],
       "dining": [],
-      "mealStatus": "晚餐安排在琼荣记海鲜Alexandra Village店（124 Bukit Merah Lane 1，#01-136）。"
+      "mealStatus": "午餐：中峇鲁酿豆腐原店（56 Eng Hoon Street，#01-46，160056），12:45–13:45；晚餐保留琼荣记海鲜Alexandra Village店（124 Bukit Merah Lane 1，#01-136），18:45–20:15。"
     },
     {
       "dayNumber": 17,
@@ -4383,6 +4415,29 @@
         "南洋CC"
       ],
       "checkedAt": "2026-12-23"
+    },
+    "tiong_bahru_yong_tao_hu": {
+      "name": "中峇鲁酿豆腐 Tiong Bahru Yong Tao Hu（Eng Hoon Street）",
+      "lat": 1.2839675,
+      "lng": 103.8340337,
+      "kind": "restaurant",
+      "address": "56 Eng Hoon Street, #01-46, Singapore 160056",
+      "postalCode": "160056",
+      "sourceUrl": "https://www.openstreetmap.org/node/7180368665",
+      "coordinateSourceUrl": "https://api.openstreetmap.org/api/0.6/node/7180368665.json",
+      "sourceType": "OpenStreetMap restaurant POI",
+      "sourceName": "Tiong Bahru Yong Tao Hu",
+      "accuracy": "poi_reference",
+      "coordinateNote": "中峇鲁原店同名OSM餐厅点，非已核实入口；按56 Eng Hoon Street、#01-46招牌找店。",
+      "officialUrl": "https://tiongbahruyongtaohu.com/outlets/",
+      "openingNote": "商家官网列周一至周日07:00–16:30；实际出游日期再复核门店公告。",
+      "checkedAt": "2026-12-23",
+      "names": [
+        "中峇鲁酿豆腐",
+        "中峇魯釀豆腐",
+        "Tiong Bahru Yong Tao Hu",
+        "Tiong Bahru Yong Tau Fu Eng Hoon"
+      ]
     }
   },
   "dataSources": [
@@ -4796,6 +4851,10 @@
     {
       "name": "南洋CC官方资料",
       "url": "https://www.onepa.gov.sg/cc/nanyang-cc"
+    },
+    {
+      "name": "中峇鲁酿豆腐官方分店",
+      "url": "https://tiongbahruyongtaohu.com/outlets/"
     }
   ],
   "progress": {

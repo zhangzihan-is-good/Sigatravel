@@ -1359,6 +1359,21 @@
           "url": "https://www.onepa.gov.sg/cc/nanyang-cc"
         }
       ]
+    },
+    {
+      "id": "tiong_bahru_yong_tao_hu_visit",
+      "title": "中峇鲁酿豆腐（Eng Hoon Street原店）",
+      "placeIds": [
+        "tiong_bahru_yong_tao_hu"
+      ],
+      "tag": "#01-46原店 · 午餐",
+      "note": "Day 16安排12:45–13:45午餐，地址56 Eng Hoon Street、#01-46、160056。官网列周一至周日07:00–16:30，出发前复核当日营业；不要误选其他分店。餐前从虎豹别墅转来，餐后休息再去拉柏多，晚餐仍为琼荣记。",
+      "sources": [
+        {
+          "label": "中峇鲁酿豆腐官方分店与时段",
+          "url": "https://tiongbahruyongtaohu.com/outlets/"
+        }
+      ]
     }
   ]
 }

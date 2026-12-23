@@ -132,7 +132,7 @@ await check('a scheduled apartment meal shows lunch only with a confirmed reside
  h.trip.places.floravale_lunch_648361.postalCode='';assert.equal(h.api.scheduledMeal(meal),null);
 });
 await check('actual itinerary badges include only named restaurant meals on their assigned days',()=>{
- const h=harness(),expected={2:'午晚',3:'午晚',5:'早午晚',7:'晚',8:'早',9:'午晚',10:'晚',13:'晚',14:'早午晚',15:'晚',16:'晚',20:'晚'};
+ const h=harness(),expected={2:'午晚',3:'午晚',5:'早午晚',7:'晚',8:'早',9:'午晚',10:'晚',13:'晚',14:'早午晚',15:'晚',16:'午晚',20:'晚'};
  for(const day of h.trip.days)assert.equal(Array.from(h.api.mealsForDay(day),meal=>meal.short).join(''),expected[day.dayNumber]||'','Day '+day.dayNumber);
 });
 await check('empty meal summaries render no blank or invented meal paragraph',()=>{
