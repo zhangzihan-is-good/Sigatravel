@@ -5,7 +5,7 @@
   "startDate": null,
   "colorScheme": "forest-cream-coral",
   "sourceName": "新加坡20天共享旅行计划",
-  "sourceVerifiedAt": "2026-12-22",
+  "sourceVerifiedAt": "2026-12-23",
   "coordinateSystem": "WGS-84",
   "summary": {
     "totalDays": 20,
@@ -1169,11 +1169,42 @@
       "date": null,
       "weekday": "",
       "theme": "飞禽公园与夜间动物园",
-      "region": "万礼",
+      "region": "Springleaf · 万礼",
       "kind": "wildlife",
       "effort": "适中，晚归",
       "distanceNote": "",
       "slots": [
+        {
+          "id": "d13-springleaf-breakfast",
+          "name": "Springleaf Garden 印度抛饼 · 早餐",
+          "time": "10:00–11:00",
+          "period": "morning",
+          "review": "到邮编787431的原店吃印度抛饼早餐，地址1 Thong Soon Avenue，靠近Springleaf地铁站；请勿导航至其他分店。",
+          "mapRole": "poi",
+          "placeIds": [
+            "springleaf_prata_garden"
+          ],
+          "photo": null,
+          "rating": null,
+          "needsBooking": false,
+          "leadDays": 0,
+          "lat": 1.3970687,
+          "lng": 103.8187665,
+          "meal": "breakfast"
+        },
+        {
+          "id": "d13-springleaf-to-mandai",
+          "name": "从Springleaf前往万礼飞禽公园",
+          "time": "11:00–12:30",
+          "period": "noon",
+          "review": "用餐后按当天导航乘公共交通或出租车前往万礼WEST的飞禽公园；此段包含候车、接驳及入场准备缓冲，保留13:00开始游园。",
+          "mapRole": "event",
+          "placeIds": [],
+          "photo": null,
+          "rating": null,
+          "needsBooking": false,
+          "leadDays": 0
+        },
         {
           "id": "d13-s1",
           "name": "Bird Paradise",
@@ -1223,10 +1254,11 @@
         }
       ],
       "tips": [
-        "夜间园区入口和步道／游园车启动时间不同，按19:00开始主要游览安排。翌日Day 9安排10:00开始的南洋理工大学参观，给晚归后保留休息，不紧接清晨长徒步。"
+        "夜间园区入口和步道／游园车启动时间不同，按19:00开始主要游览安排。翌日Day 9安排10:00开始的南洋理工大学参观，给晚归后保留休息，不紧接清晨长徒步。",
+        "Springleaf印度抛饼安排在万礼游览日前段，使用787431的Springleaf Garden原店；早餐后转往飞禽公园，避免误选其他分店。"
       ],
       "dining": [],
-      "mealStatus": ""
+      "mealStatus": "早餐：Springleaf Prata Place的Springleaf Garden原店（1 Thong Soon Avenue，787431），10:00–11:00；之后前往万礼飞禽公园。"
     },
     {
       "dayNumber": 9,
@@ -1446,14 +1478,46 @@
           "leadDays": 0,
           "lat": 1.303807,
           "lng": 103.8335805
+        },
+        {
+          "id": "d6-to-da-shi-jia",
+          "name": "从乌节路步行前往Killiney Road大食家",
+          "time": "17:00–17:30",
+          "period": "evening",
+          "review": "从乌节路商场一带前往89 Killiney Road，预留步行与到店等候时间。",
+          "mapRole": "event",
+          "placeIds": [],
+          "photo": null,
+          "rating": null,
+          "needsBooking": false,
+          "leadDays": 0
+        },
+        {
+          "id": "d6-da-shi-jia-dinner",
+          "name": "大食家大大大虾面 · 晚餐",
+          "time": "17:30–18:30",
+          "period": "evening",
+          "review": "到89 Killiney Road原店吃虾面，也可按当天菜单选择炒大虾白米粉；堂食营业时段出发前向店方确认。",
+          "mapRole": "poi",
+          "placeIds": [
+            "da_shi_jia_killiney"
+          ],
+          "photo": null,
+          "rating": null,
+          "needsBooking": false,
+          "leadDays": 0,
+          "lat": 1.2984644,
+          "lng": 103.8390932,
+          "meal": "dinner"
         }
       ],
       "tips": [
         "植物园主园免费，截图中的收费不能理解为整座植物园门票。",
-        "截图中的豐富台湾小吃对应高岛屋B2 Food Hall的Feng Food Express；按招牌找档口，地图仅定位到百货商场参考点。当前到店报道营业时段须临行复核；这里作为下午加餐，不计作早、午或晚正餐。"
+        "截图中的豐富台湾小吃对应高岛屋B2 Food Hall的Feng Food Express；按招牌找档口，地图仅定位到百货商场参考点。当前到店报道营业时段须临行复核；这里作为下午加餐，不计作早、午或晚正餐。",
+        "大食家安排在乌节路和Design Orchard之后，下午甜品可少量品尝，为17:30晚餐留胃口；堂食时段请临行向店方复核。"
       ],
       "dining": [],
-      "mealStatus": "下午加餐：高岛屋B2 Food Hall的豐富 Feng Food Express。"
+      "mealStatus": "下午加餐：高岛屋B2 Food Hall的豐富 Feng Food Express；晚餐：大食家大大大虾面（89 Killiney Road，239534），17:30–18:30。"
     },
     {
       "dayNumber": 11,
@@ -4117,6 +4181,51 @@
         "金沙空中花园观景台"
       ],
       "openingNote": "实际营业时间、可售入场时段及临时关闭以出行日期的官方公告为准。"
+    },
+    "da_shi_jia_killiney": {
+      "name": "大食家大大大虾面 Da Shi Jia Big Prawn Mee",
+      "lat": 1.2984644,
+      "lng": 103.8390932,
+      "address": "89 Killiney Road, Singapore 239534",
+      "postalCode": "239534",
+      "sourceName": "Da Shi Jia Big Prawn Mee",
+      "officialUrl": "https://dashijiabigprawnmee.oddle.me/en_SG/stores",
+      "names": [
+        "大食家大大大虾面",
+        "大食家大大大蝦麵",
+        "Da Shi Jia Big Prawn Mee"
+      ],
+      "openingNote": "官方订餐页的12:00–21:00为外带时段；堂食时间请出发前联系店方确认，行程安排17:30–18:30。",
+      "kind": "restaurant",
+      "sourceUrl": "https://www.openstreetmap.org/node/14078135601",
+      "coordinateSourceUrl": "https://api.openstreetmap.org/api/0.6/node/14078135601.json",
+      "sourceType": "OpenStreetMap restaurant POI",
+      "accuracy": "poi_reference",
+      "coordinateNote": "同名餐厅OSM点位；到店入口以地址门牌及现场招牌为准。",
+      "checkedAt": "2026-12-23"
+    },
+    "springleaf_prata_garden": {
+      "name": "Springleaf Prata Place（Springleaf Garden）印度抛饼",
+      "lat": 1.3970687,
+      "lng": 103.8187665,
+      "address": "1 Thong Soon Avenue, Singapore 787431",
+      "postalCode": "787431",
+      "sourceName": "Springleaf Prata Place",
+      "officialUrl": "https://www.spplace.com/outlet",
+      "names": [
+        "Springleaf Prata Place",
+        "Springleaf Garden",
+        "spring leaf印度抛饼",
+        "Springleaf印度抛饼787431"
+      ],
+      "openingNote": "官网列每日08:00–23:00，最后点单22:30–22:45；实际到访日期再确认。",
+      "kind": "restaurant",
+      "sourceUrl": "https://www.openstreetmap.org/node/8150833898",
+      "coordinateSourceUrl": "https://api.openstreetmap.org/api/0.6/node/8150833898.json",
+      "sourceType": "OpenStreetMap restaurant POI",
+      "accuracy": "poi_reference",
+      "coordinateNote": "同名餐厅OSM点位；到店入口以地址门牌及现场招牌为准。",
+      "checkedAt": "2026-12-23"
     }
   },
   "dataSources": [
@@ -4514,6 +4623,14 @@
     {
       "name": "金沙官方到达指引",
       "url": "https://www.marinabaysands.com/company-information/directions-to-marina-bay-sands.html"
+    },
+    {
+      "name": "Springleaf官方分店信息",
+      "url": "https://www.spplace.com/outlet"
+    },
+    {
+      "name": "大食家官方门店信息",
+      "url": "https://dashijiabigprawnmee.oddle.me/en_SG/stores"
     }
   ],
   "progress": {

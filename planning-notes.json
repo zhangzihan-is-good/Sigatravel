@@ -1,5 +1,5 @@
 {
-  "verifiedAt": "2026-12-22",
+  "verifiedAt": "2026-12-23",
   "booking": [
     {
       "id": "mandai_admission_dates",
@@ -1282,6 +1282,36 @@
         {
           "label": "金沙官方交通指引",
           "url": "https://www.marinabaysands.com/company-information/directions-to-marina-bay-sands.html"
+        }
+      ]
+    },
+    {
+      "id": "springleaf_prata_visit",
+      "title": "Springleaf Garden 印度抛饼",
+      "placeIds": [
+        "springleaf_prata_garden"
+      ],
+      "tag": "787431原店 · 早餐后去万礼",
+      "note": "地址为1 Thong Soon Avenue，Singapore 787431，靠近Springleaf地铁站。官网列每日08:00–23:00、最后点单22:30–22:45；Day 8安排10:00–11:00早餐，之后前往万礼。导航时确认邮编，避免选成Rail Mall等分店。",
+      "sources": [
+        {
+          "label": "Springleaf官方分店与营业时段",
+          "url": "https://www.spplace.com/outlet"
+        }
+      ]
+    },
+    {
+      "id": "da_shi_jia_visit",
+      "title": "大食家大大大虾面（Killiney Road）",
+      "placeIds": [
+        "da_shi_jia_killiney"
+      ],
+      "tag": "乌节路晚餐 · 堂食时段复核",
+      "note": "安排Day 10的17:30–18:30晚餐，地址89 Killiney Road，Singapore 239534。官方订餐页列的12:00–21:00是Pickup外带时段，不能直接视为堂食营业时间；出发前向店方确认。下午已有Feng Food Express加餐，可少量品尝。",
+      "sources": [
+        {
+          "label": "大食家官方订餐与门店地址",
+          "url": "https://dashijiabigprawnmee.oddle.me/en_SG/stores"
         }
       ]
     }

@@ -6,7 +6,7 @@
   "lng": 103.8427199,
   "sourceUrl": "https://www.wyndhamhotels.com/days-inn/singapore-singapore/days-inn-singapore-novena",
   "coordinateSourceUrl": "https://www.openstreetmap.org/node/4302906610",
-  "verifiedAt": "2026-12-21",
+  "verifiedAt": "2026-12-23",
   "distanceMethod": "straight_line",
   "timeEstimateNote": "交通时间为人工规划估计，未查询实时导航。公共交通含步行、候车与接驳缓冲；出租车按一般交通状况估计，早晚高峰可能超出范围。距离为酒店到首站地图参考点的直线距离，并非道路里程；出发前请按实际入口和当天导航复核。",
   "transfers": [
@@ -110,17 +110,17 @@
     },
     {
       "dayNumber": 8,
-      "startPlaceId": "bird_paradise",
-      "distanceKm": 11.1,
+      "startPlaceId": "springleaf_prata_garden",
+      "distanceKm": 8.2,
       "transitMinutes": [
-        60,
-        90
+        50,
+        75
       ],
       "taxiMinutes": [
-        25,
-        40
+        20,
+        35
       ],
-      "note": "当天先去万礼WEST的飞禽公园，晚间转Night Safari另计。"
+      "note": "当天先到Springleaf Garden原店（787431）吃早餐，再前往万礼WEST飞禽公园；餐厅至万礼的交通另计。公共交通和车程均为人工估计，请按当天导航复核。"
     },
     {
       "dayNumber": 9,
