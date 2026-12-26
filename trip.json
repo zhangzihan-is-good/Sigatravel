@@ -46,22 +46,22 @@
     {
       "item": "核对万礼动物园与河川生态园门票、展示和亚马孙河探索条件",
       "leadDays": 7,
-      "dayNumber": 10
+      "dayNumber": 8
     },
     {
       "item": "确认雨林探险园东西两区开放与选做活动条件",
       "leadDays": 7,
-      "dayNumber": 11
+      "dayNumber": 9
     },
     {
       "item": "确认飞禽公园、夜间动物园票务与游园时段",
       "leadDays": 7,
-      "dayNumber": 12
+      "dayNumber": 10
     },
     {
       "item": "核对Future World时段票、双温室维护日与夜间活动封区",
       "leadDays": 7,
-      "dayNumber": 6
+      "dayNumber": 13
     },
     {
       "item": "核对环球影城营业时间、门票与项目维护",
@@ -76,7 +76,7 @@
     {
       "item": "匹配海洋馆营业日历、心之音与时光之翼场次",
       "leadDays": 7,
-      "dayNumber": 4
+      "dayNumber": 12
     },
     {
       "item": "复核铁路走廊、南部山脊、拉柏多和东海岸施工公告",
@@ -89,7 +89,7 @@
     {
       "item": "确认金沙SkyPark观景台门票、入场时段与指定入口",
       "leadDays": 0,
-      "dayNumber": 6
+      "dayNumber": 13
     }
   ],
   "days": [
@@ -612,7 +612,7 @@
         }
       ],
       "tips": [
-        "实际营业时间、项目维护与排队影响很大，10:00–18:00仅为全天游玩窗口。当天不再赶海洋馆；海滩和夜间演出放在Day 4。",
+        "实际营业时间、项目维护与排队影响很大，10:00–18:00仅为全天游玩窗口。当天不再赶海洋馆；海滩和夜间演出放在Day 12。",
         "早餐先在怡丰城亚坤吃，环球影城结束后再回怡丰城吃咖喱饭；不为用餐中途离岛再返园。若离园较晚，晚餐窗口相应顺延，并先确认餐厅当天营业。",
         "12:15–13:30留给失落的世界区两家午餐，园内就餐后继续游玩。餐厅营业和菜单到园后查看官方App或现场公告，排队时间计入午餐窗口。Discovery地图使用食阁建筑范围点，Fossil Fuels使用失落的世界区参考点，按园内地图和招牌寻找实际入口。"
       ],
@@ -623,125 +623,84 @@
       "dayNumber": 4,
       "date": null,
       "weekday": "",
-      "theme": "天际滑车、海洋馆与双沙滩夜景",
-      "region": "圣淘沙",
-      "kind": "themepark",
-      "effort": "偏累，晚归",
+      "theme": "文化街区",
+      "region": "多元文化街区",
+      "kind": "city",
+      "effort": "适中",
       "distanceNote": "",
       "slots": [
         {
-          "id": "d16-s4",
-          "name": "前往天际滑车入口与入场准备",
-          "time": "09:30–10:00",
+          "id": "d4-tai-wah-breakfast",
+          "name": "芳林巴刹与大华肉脞面 · 早餐",
+          "time": "07:30–08:20",
           "period": "morning",
-          "review": "按最终选定入口安排岛内交通、步行和入场准备；本计划优先按Beach Station／Siloso Beach下端入口找店，从下端先乘Skyride上山再滑下。30分钟是到岛后找入口与准备的规划缓冲，酒店至岛内的完整交通另留。",
-          "mapRole": "event",
-          "placeIds": [],
+          "review": "在芳林巴刹与熟食中心吃大华肉脞面早餐，并看看中心摊档；大华位于531A Upper Cross Street二楼#02-16。大华周一休息，售罄可能提早收档；中心各摊位的营业并不统一。芳林与18 Raffles Quay的老巴刹是两处不同的熟食中心。",
+          "mapRole": "poi",
+          "placeIds": [
+            "tai_wah_hong_lim",
+            "hong_lim_food_centre"
+          ],
           "photo": null,
           "rating": null,
           "needsBooking": false,
-          "leadDays": 0
+          "leadDays": 0,
+          "meal": "breakfast",
+          "lat": 1.2853893,
+          "lng": 103.8458276
         },
         {
-          "id": "d16-luge",
-          "name": "圣淘沙天际滑车与Skyride",
-          "time": "10:00–12:00",
+          "id": "d4-hong-lim-to-chinatown",
+          "name": "从芳林步行前往牛车水",
+          "time": "08:20–08:30",
           "period": "morning",
-          "review": "上午体验Skyline Luge与Skyride，约两小时包含安全讲解、所选乘坐趟数及排队缓冲。日期未定，先核对所选日的开门时间与上午可售场次，再按实际出票时段入场。",
-          "mapRole": "poi",
-          "placeIds": [
-            "custom_way_478355767"
-          ],
+          "review": "早餐后步行前往牛车水街区；十分钟为规划预留，按实际街区入口和路口调整。",
+          "mapRole": "event",
+          "placeIds": [],
           "photo": null,
           "rating": null,
-          "needsBooking": true,
-          "leadDays": 7,
-          "lat": 1.2550506,
-          "lng": 103.8173489
+          "needsBooking": false,
+          "leadDays": 0
         },
         {
-          "id": "d16-s5",
-          "name": "西乐索沙滩",
-          "time": "12:00–12:30",
-          "period": "noon",
-          "review": "滑车结束后在附近西乐索沙滩短暂停留与散步；若上午排队延长，可缩短这一段，优先保证后续海洋馆的已确认入场时段。",
+          "id": "d4-s1",
+          "name": "牛车水",
+          "time": "08:30–10:00",
+          "period": "morning",
+          "review": "牛车水，街巷与传统店屋。",
           "mapRole": "poi",
           "placeIds": [
-            "siloso_beach"
+            "chinatown"
           ],
           "photo": null,
           "rating": null,
           "needsBooking": false,
           "leadDays": 0,
-          "lat": 1.2542956,
-          "lng": 103.8129954
+          "lat": 1.2799695,
+          "lng": 103.8436879
         },
         {
-          "id": "d16-s2",
-          "name": "从西乐索转往新加坡海洋生态馆",
-          "time": "12:30–13:15",
-          "period": "noon",
-          "review": "从西乐索一带转往名胜世界的新加坡海洋生态馆，预留岛内交通、步行和找入口的缓冲；具体按当日开放线路安排。",
-          "mapRole": "event",
-          "placeIds": [],
-          "photo": null,
-          "rating": null,
-          "needsBooking": false,
-          "leadDays": 0
-        },
-        {
-          "id": "d16-s1",
-          "name": "Singapore Oceanarium新加坡海洋生态馆",
-          "time": "13:15–16:45",
-          "period": "noon",
-          "review": "下午游览Singapore Oceanarium新加坡海洋生态馆，原S.E.A.海洋馆的升级项目，保留约3.5小时。须先确认所选日期营业至16:45之后，并按票面预约入场时段到场；提前闭馆日需另行调整日期或全日顺序。",
+          "id": "d4-s2",
+          "name": "佛牙寺",
+          "time": "10:00–11:00",
+          "period": "morning",
+          "review": "佛牙寺，按当日对游客开放的楼层参观。",
           "mapRole": "poi",
           "placeIds": [
-            "oceanarium"
-          ],
-          "photo": null,
-          "rating": null,
-          "needsBooking": true,
-          "leadDays": 7,
-          "lat": 1.2583449,
-          "lng": 103.8204563
-        },
-        {
-          "id": "d18-oceanarium-to-palawan",
-          "name": "从海洋馆转往巴拉湾沙滩",
-          "time": "16:45–17:15",
-          "period": "noon",
-          "review": "离开海洋馆后，按开放步行线或岛内交通前往巴拉湾沙滩，预留换乘、步行和找出口的缓冲。",
-          "mapRole": "event",
-          "placeIds": [],
-          "photo": null,
-          "rating": null,
-          "needsBooking": false,
-          "leadDays": 0
-        },
-        {
-          "id": "d16-s3",
-          "name": "巴拉湾沙滩",
-          "time": "17:15–17:45",
-          "period": "noon",
-          "review": "巴拉湾沙滩短暂停留与散步；按体力和天气决定停留范围，为随后休息及夜间活动保留缓冲。",
-          "mapRole": "poi",
-          "placeIds": [
-            "palawan_beach"
+            "buddha_tooth"
           ],
           "photo": null,
           "rating": null,
           "needsBooking": false,
           "leadDays": 0,
-          "lat": 1.2485543,
-          "lng": 103.8220033
+          "lat": 1.2814954,
+          "lng": 103.8442306
         },
         {
-          "id": "d16-s6",
-          "name": "休息并前往心之音",
-          "time": "17:45–19:15",
-          "period": "evening",
-          "review": "沙滩散步后休息、补水，再前往Sentosa Sensoryscape心之音，保留岛内交通、找入口与夜间活动开始前的缓冲。",
+          "id": "d4-to-little-india",
+          "name": "从佛牙寺一带转往小印度",
+          "time": "11:00–11:45",
+          "period": "morning",
+          "review": "佛牙寺参观后前往小印度，留出公共交通、候车和步行时间；本日午餐改在后续Beach Road的白兰阁街虾面。",
           "mapRole": "event",
           "placeIds": [],
           "photo": null,
@@ -750,28 +709,28 @@
           "leadDays": 0
         },
         {
-          "id": "d16-s7",
-          "name": "Sentosa Sensoryscape心之音",
-          "time": "19:30–20:00",
-          "period": "evening",
-          "review": "Sentosa Sensoryscape心之音，ImagiNite夜间体验。",
+          "id": "d4-s3",
+          "name": "小印度",
+          "time": "11:45–12:45",
+          "period": "noon",
+          "review": "小印度，街区步行与建筑观察。",
           "mapRole": "poi",
           "placeIds": [
-            "sensoryscape"
+            "little_india"
           ],
           "photo": null,
           "rating": null,
           "needsBooking": false,
           "leadDays": 0,
-          "lat": 1.2532145,
-          "lng": 103.8185886
+          "lat": 1.3080457,
+          "lng": 103.8517708
         },
         {
-          "id": "d16-s8",
-          "name": "前往时光之翼",
-          "time": "20:00–20:30",
-          "period": "evening",
-          "review": "前往时光之翼，检票候场。",
+          "id": "d4-s4",
+          "name": "前往Beach Road白兰阁街虾面",
+          "time": "12:45–13:15",
+          "period": "noon",
+          "review": "从小印度前往243 Beach Road，预留公共交通或步行、过街及找店缓冲。",
           "mapRole": "event",
           "placeIds": [],
           "photo": null,
@@ -780,30 +739,127 @@
           "leadDays": 0
         },
         {
-          "id": "d16-s9",
-          "name": "Wings of Time时光之翼",
-          "time": "20:40–21:00",
-          "period": "evening",
-          "review": "Wings of Time时光之翼，场次须按实际日期购票。",
+          "id": "d4-blanco-prawn-lunch",
+          "name": "白兰阁街虾面 · 午餐",
+          "time": "13:15–14:15",
+          "period": "noon",
+          "review": "到243 Beach Road #01-01的Blanco Court Prawn Mee吃虾面，可按当天菜单选择汤面、干面或配料。店铺参考资料列周二休息，实际营业与供应出发前复核；餐后步行接苏丹回教堂与甘榜格南。",
           "mapRole": "poi",
           "placeIds": [
-            "wings_of_time"
+            "blanco_court_prawn_mee"
           ],
           "photo": null,
           "rating": null,
-          "needsBooking": true,
-          "leadDays": 7,
-          "lat": 1.2512811,
-          "lng": 103.8170551
+          "needsBooking": false,
+          "leadDays": 0,
+          "meal": "lunch",
+          "lat": 1.3001978,
+          "lng": 103.8595808
+        },
+        {
+          "id": "d4-blanco-to-sultan",
+          "name": "步行前往苏丹回教堂",
+          "time": "14:15–14:30",
+          "period": "noon",
+          "review": "午餐后前往苏丹回教堂一带；十五分钟为含过街和找入口的规划缓冲。",
+          "mapRole": "event",
+          "placeIds": [],
+          "photo": null,
+          "rating": null,
+          "needsBooking": false,
+          "leadDays": 0
+        },
+        {
+          "id": "d4-s5",
+          "name": "苏丹回教堂",
+          "time": "14:30–15:15",
+          "period": "noon",
+          "review": "苏丹回教堂，按游客时段参观；周五改为外观或调换整天。",
+          "mapRole": "poi",
+          "placeIds": [
+            "sultan_mosque"
+          ],
+          "photo": null,
+          "rating": null,
+          "needsBooking": false,
+          "leadDays": 0,
+          "lat": 1.3022207,
+          "lng": 103.8590037
+        },
+        {
+          "id": "d4-s6",
+          "name": "甘榜格南店屋街区",
+          "time": "15:15–17:00",
+          "period": "noon",
+          "review": "甘榜格南店屋街区。",
+          "mapRole": "poi",
+          "placeIds": [
+            "kampong_glam"
+          ],
+          "photo": null,
+          "rating": null,
+          "needsBooking": false,
+          "leadDays": 0,
+          "lat": 1.3022629,
+          "lng": 103.8596908
+        },
+        {
+          "id": "d4-s7",
+          "name": "哈芝巷",
+          "time": "17:00–18:00",
+          "period": "noon",
+          "review": "哈芝巷，街景与小店。",
+          "mapRole": "poi",
+          "placeIds": [
+            "haji_lane"
+          ],
+          "photo": null,
+          "rating": null,
+          "needsBooking": false,
+          "leadDays": 0,
+          "lat": 1.3012267,
+          "lng": 103.8587337
+        },
+        {
+          "id": "d4-to-rangoon",
+          "name": "前往仰光路黄亚细",
+          "time": "18:00–18:45",
+          "period": "evening",
+          "review": "哈芝巷游览后，留出前往208 Rangoon Road的交通和步行缓冲。",
+          "mapRole": "event",
+          "placeIds": [],
+          "photo": null,
+          "rating": null,
+          "needsBooking": false,
+          "leadDays": 0
+        },
+        {
+          "id": "d4-ng-ah-sio-dinner",
+          "name": "黄亚细肉骨茶（仰光路）· 晚餐",
+          "time": "18:45–19:45",
+          "period": "evening",
+          "review": "在208 Rangoon Road的黄亚细吃潮州胡椒肉骨茶晚餐；选择仰光路店，按当日菜单用餐。",
+          "mapRole": "poi",
+          "placeIds": [
+            "ng_ah_sio_rangoon"
+          ],
+          "photo": null,
+          "rating": null,
+          "needsBooking": false,
+          "leadDays": 0,
+          "lat": 1.3176252,
+          "lng": 103.8528521,
+          "meal": "dinner"
         }
       ],
       "tips": [
-        "上午先玩天际滑车，再顺路短逛西乐索沙滩；下午转往海洋馆，之后到巴拉湾沙滩及夜间演出。10:00–12:00为规划窗口，先核对所选日期的滑车营业日历和可选场次，再确认票型与入场时段。",
-        "海洋馆有特殊闭馆／提前闭馆日，先匹配营业日历，再确认这一天。13:15–16:45的约3.5小时安排只适用于当日营业时间允许的日期；如提前闭馆，应另换适用日期或调整全日顺序。原S.E.A.与新海洋馆不重复购票。",
-        "天际滑车与Skyride预留约1.5–2小时，排队或雷暴可能影响游玩；出现延误时优先缩短沙滩停留，保留海洋馆入场、心之音与时光之翼的候场缓冲。"
+        "这是街区较集中的一天，若更喜欢慢逛，可另加休整日拆成两天。",
+        "黄亚细晚餐安排在18:45，官网当前最后点单20:30；若街区游览延误，先确认能否及时抵店。",
+        "大华早餐安排在07:30–08:20，选择531A Upper Cross Street二楼#02-16的芳林店；官网列周一休息。日期确定后若Day 4为周一，单独调换这顿早餐到营业日，并同步重排首站交通。酒店到芳林的时间为人工规划估计，需比原牛车水安排更早出发。",
+        "芳林巴刹（531A Upper Cross Street）与老巴刹（18 Raffles Quay）不同；本日保留芳林与大华早餐，老巴刹晚餐已安排在Day 7。白兰阁街虾面参考资料列周二休息，日期确定后核对该餐的营业日。"
       ],
       "dining": [],
-      "mealStatus": ""
+      "mealStatus": "早餐：芳林巴刹内大华肉脞面；午餐：白兰阁街虾面（243 Beach Road）；晚餐：黄亚细肉骨茶仰光路店（208 Rangoon Road）。"
     },
     {
       "dayNumber": 5,
@@ -1051,7 +1107,7 @@
         }
       ],
       "tips": [
-        "Jigger & Pony安排在克拉码头与松发晚餐之后，计划19:00–20:30；具体日期确定后通过官方入口订位，当前尚未预订。翌日Day 6于09:30从艺术科学博物馆开始，晚间适时回酒店休息。",
+        "Jigger & Pony安排在克拉码头与松发晚餐之后，计划19:00–20:30；具体日期确定后通过官方入口订位，当前尚未预订。翌日Day 6于07:30从植物园开始，晚间适时回酒店休息。",
         "午餐选90 Stamford Road #01-73的SMU Ayam Taliwang分店，随后到Fortune Centre二楼#02-08吃一家人甜品。甜品是下午加餐，不替代正餐；周二休息，确定日期后若Day 5为周二，应把甜品移到有空档的非周二城市日，并复核门店当日公告。各段步行时间为规划预留，排队较长时优先保证后续转场。",
         "松发选择11 New Bridge Road #01-01店。17:30–18:30是计划用餐窗口，现场可能排队；若等位较长，优先保证后续酒吧已确认的订位时间，必要时提前结束河畔散步。"
       ],
@@ -1062,150 +1118,86 @@
       "dayNumber": 6,
       "date": null,
       "weekday": "",
-      "theme": "金沙观景台、双温室与两场夜景",
-      "region": "金沙 · 滨海湾花园",
+      "theme": "植物园、乌节路与本土设计",
+      "region": "植物园 · 乌节路",
       "kind": "city",
-      "effort": "适中，晚归",
+      "effort": "适中",
       "distanceNote": "",
       "slots": [
         {
-          "id": "d8-s1",
-          "name": "艺术科学博物馆teamLab Future World",
-          "time": "09:30–11:30",
+          "id": "d6-s1",
+          "name": "新加坡植物园主园",
+          "time": "07:30–09:00",
           "period": "morning",
-          "review": "艺术科学博物馆teamLab Future World，入场时段须预约匹配。",
+          "review": "新加坡植物园主园，湖泊、林荫与草坪。",
           "mapRole": "poi",
           "placeIds": [
-            "artscience_museum"
+            "botanic_gardens"
           ],
           "photo": null,
           "rating": null,
-          "needsBooking": true,
-          "leadDays": 7,
-          "lat": 1.2860633,
-          "lng": 103.8592603
+          "needsBooking": false,
+          "leadDays": 0,
+          "lat": 1.3146697,
+          "lng": 103.8160569
         },
         {
-          "id": "d8-s2",
-          "name": "金沙建筑、商场与观景台入场准备",
-          "time": "11:30–12:00",
+          "id": "d6-s2",
+          "name": "国家兰花园",
+          "time": "09:00–11:00",
           "period": "morning",
-          "review": "从艺术科学博物馆一带前往金沙观景台指定入口，沿途看建筑或短逛商场，预留找入口及等候入场的时间。",
+          "review": "国家兰花园；属于独立收费区域，可按兴趣决定是否购票。",
           "mapRole": "poi",
           "placeIds": [
-            "marina_bay_sands"
+            "orchid_garden"
           ],
           "photo": null,
           "rating": null,
           "needsBooking": false,
           "leadDays": 0,
-          "lat": 1.2836965,
-          "lng": 103.8607226
+          "lat": 1.3116261,
+          "lng": 103.814778
         },
         {
-          "photo": null,
-          "rating": null,
-          "leadDays": 0,
-          "id": "d8-skypark",
-          "name": "滨海湾金沙 SkyPark 空中花园观景台",
-          "time": "12:00–13:00",
+          "id": "d6-s3",
+          "name": "乌节路逛街与室内休息",
+          "time": "14:00–15:00",
           "period": "noon",
-          "review": "到金沙酒店Tower 3的56层公共观景台俯瞰滨海湾与市区；约一小时含电梯及观景时间，按实际购买的入场时段微调。",
+          "review": "保留乌节路街景、商场与室内休息时间。",
           "mapRole": "poi",
           "placeIds": [
-            "mbs_skypark_observation_deck"
-          ],
-          "needsBooking": true,
-          "lat": 1.2849182,
-          "lng": 103.861157
-        },
-        {
-          "photo": null,
-          "rating": null,
-          "leadDays": 0,
-          "id": "d8-skypark-to-cloud-forest",
-          "name": "下楼并前往云雾林",
-          "time": "13:00–13:30",
-          "period": "noon",
-          "review": "从观景台下楼，按开放连通路线前往滨海湾花园云雾林，预留步行与寻找入口的缓冲。",
-          "mapRole": "event",
-          "placeIds": [],
-          "needsBooking": false
-        },
-        {
-          "id": "d8-s3",
-          "name": "云雾林Cloud Forest",
-          "time": "13:30–15:00",
-          "period": "noon",
-          "review": "云雾林Cloud Forest，瀑布与山体步道；特展按出游日期选择。",
-          "mapRole": "poi",
-          "placeIds": [
-            "cloud_forest"
-          ],
-          "photo": null,
-          "rating": null,
-          "needsBooking": true,
-          "leadDays": 7,
-          "lat": 1.2838749,
-          "lng": 103.8660378
-        },
-        {
-          "id": "d8-s4",
-          "name": "花穹Flower Dome",
-          "time": "15:15–16:45",
-          "period": "noon",
-          "review": "花穹Flower Dome，常设植物与当期花展。",
-          "mapRole": "poi",
-          "placeIds": [
-            "flower_dome"
-          ],
-          "photo": null,
-          "rating": null,
-          "needsBooking": true,
-          "leadDays": 7,
-          "lat": 1.2845255,
-          "lng": 103.8646877
-        },
-        {
-          "id": "d8-s5",
-          "name": "滨海湾花园户外区域、擎天树日景",
-          "time": "17:00–18:00",
-          "period": "noon",
-          "review": "滨海湾花园户外区域、擎天树日景，随后留出休息空档。",
-          "mapRole": "poi",
-          "placeIds": [
-            "supertree_grove"
+            "orchard"
           ],
           "photo": null,
           "rating": null,
           "needsBooking": false,
           "leadDays": 0,
-          "lat": 1.2820667,
-          "lng": 103.8640021
+          "lat": 1.303807,
+          "lng": 103.8335805
         },
         {
-          "id": "d8-s6",
-          "name": "Garden Rhapsody灯光秀",
-          "time": "19:45–20:00",
-          "period": "evening",
-          "review": "Garden Rhapsody灯光秀，观看位置按活动封区调整。",
+          "id": "d6-s4",
+          "name": "Design Orchard · DORS本土设计集合店",
+          "time": "15:00–16:00",
+          "period": "noon",
+          "review": "前往250 Orchard Road的Design Orchard L1，逛DORS本土设计、服饰与生活方式品牌集合店；免费入店浏览，购物自选。",
           "mapRole": "poi",
           "placeIds": [
-            "supertree_grove"
+            "design_orchard"
           ],
           "photo": null,
           "rating": null,
           "needsBooking": false,
           "leadDays": 0,
-          "lat": 1.2820667,
-          "lng": 103.8640021
+          "lat": 1.3020646,
+          "lng": 103.8379316
         },
         {
-          "id": "d8-s7",
-          "name": "步行转往金沙Event Plaza",
-          "time": "20:00–20:45",
-          "period": "evening",
-          "review": "步行转往金沙Event Plaza，保留过桥和人流缓冲。",
+          "id": "d6-to-feng-food",
+          "name": "步行前往高岛屋B2 Food Hall",
+          "time": "16:00–16:15",
+          "period": "noon",
+          "review": "从Design Orchard前往391 Orchard Road高岛屋，进入B2 Food Hall寻找Feng Food Express招牌；地图定位为百货商场参考点。",
           "mapRole": "event",
           "placeIds": [],
           "photo": null,
@@ -1214,29 +1206,79 @@
           "leadDays": 0
         },
         {
-          "id": "d8-s8",
-          "name": "Spectra水幕灯光秀",
-          "time": "21:00–21:15",
-          "period": "evening",
-          "review": "Spectra水幕灯光秀。",
+          "id": "d6-feng-food-snack",
+          "name": "豐富 Feng Food Express（高岛屋）· 下午加餐",
+          "time": "16:15–16:45",
+          "period": "noon",
+          "review": "在高岛屋B2 Food Hall的Feng Food Express外带档口吃下午加餐，可按当天供应选择截图中的花生冰淇淋卷；现做甜品拿到后及时吃。",
           "mapRole": "poi",
           "placeIds": [
-            "marina_bay_sands"
+            "feng_food_express_takashimaya"
           ],
           "photo": null,
           "rating": null,
           "needsBooking": false,
           "leadDays": 0,
-          "lat": 1.2836965,
-          "lng": 103.8607226
+          "meal": "afternoon-tea",
+          "lat": 1.3025211,
+          "lng": 103.8353202
+        },
+        {
+          "id": "d6-s5",
+          "name": "继续乌节路散步与休息",
+          "time": "16:45–17:00",
+          "period": "noon",
+          "review": "按兴趣继续周边街区或商场，给次日徒步保留体力。",
+          "mapRole": "poi",
+          "placeIds": [
+            "orchard"
+          ],
+          "photo": null,
+          "rating": null,
+          "needsBooking": false,
+          "leadDays": 0,
+          "lat": 1.303807,
+          "lng": 103.8335805
+        },
+        {
+          "id": "d6-to-da-shi-jia",
+          "name": "从乌节路步行前往Killiney Road大食家",
+          "time": "17:00–17:30",
+          "period": "evening",
+          "review": "从乌节路商场一带前往89 Killiney Road，预留步行与到店等候时间。",
+          "mapRole": "event",
+          "placeIds": [],
+          "photo": null,
+          "rating": null,
+          "needsBooking": false,
+          "leadDays": 0
+        },
+        {
+          "id": "d6-da-shi-jia-dinner",
+          "name": "大食家大大大虾面 · 晚餐",
+          "time": "17:30–18:30",
+          "period": "evening",
+          "review": "到89 Killiney Road原店吃虾面，也可按当天菜单选择炒大虾白米粉；堂食营业时段出发前向店方确认。",
+          "mapRole": "poi",
+          "placeIds": [
+            "da_shi_jia_killiney"
+          ],
+          "photo": null,
+          "rating": null,
+          "needsBooking": false,
+          "leadDays": 0,
+          "lat": 1.2984644,
+          "lng": 103.8390932,
+          "meal": "dinner"
         }
       ],
       "tips": [
-        "2026-11-27至2027-01-03，擎天树区与Meadow每日17:30–23:00有Christmas Wonderland限制；无活动票可按官网提示从World of Plants看灯光秀。若不在此期间出行，按届时规则处理。",
-        "SkyPark安排12:00–13:00，日期确定后确认对应入场时段。入口可能因施工绕行，预留11:30后的步行与入场准备时间。"
+        "植物园主园免费，截图中的收费不能理解为整座植物园门票。",
+        "截图中的豐富台湾小吃对应高岛屋B2 Food Hall的Feng Food Express；按招牌找档口，地图仅定位到百货商场参考点。当前到店报道营业时段须临行复核；这里作为下午加餐，不计作早、午或晚正餐。",
+        "大食家安排在乌节路和Design Orchard之后，下午甜品可少量品尝，为17:30晚餐留胃口；堂食时段请临行向店方复核。"
       ],
       "dining": [],
-      "mealStatus": ""
+      "mealStatus": "下午加餐：高岛屋B2 Food Hall的豐富 Feng Food Express；晚餐：大食家大大大虾面（89 Killiney Road，239534），17:30–18:30。"
     },
     {
       "dayNumber": 7,
@@ -1439,332 +1481,6 @@
       "dayNumber": 8,
       "date": null,
       "weekday": "",
-      "theme": "跨岛步道西半程",
-      "region": "西部 → 中部",
-      "kind": "hike",
-      "effort": "最累",
-      "distanceNote": "跨岛步道西段 · 全天窗口约10–11小时",
-      "slots": [
-        {
-          "id": "d3-s1",
-          "name": "裕廊湖花园",
-          "time": "07:00–08:00",
-          "period": "morning",
-          "review": "裕廊湖花园，湖畔景观与CP1；园内大范围绕行会增加当天里程。",
-          "mapRole": "poi",
-          "placeIds": [
-            "jurong_lake_gardens"
-          ],
-          "photo": null,
-          "rating": null,
-          "needsBooking": false,
-          "leadDays": 0,
-          "lat": 1.3357656,
-          "lng": 103.7276385
-        },
-        {
-          "id": "d3-s2",
-          "name": "沿官方C2C主线经过武吉巴督自然公园、Hindhede一带",
-          "time": "08:00–12:00",
-          "period": "morning",
-          "review": "沿官方C2C主线经过武吉巴督自然公园、Hindhede一带。",
-          "mapRole": "poi",
-          "placeIds": [
-            "bukit_batok_nature_park",
-            "hindhede"
-          ],
-          "photo": null,
-          "rating": null,
-          "needsBooking": false,
-          "leadDays": 0,
-          "lat": 1.3500119,
-          "lng": 103.7654752
-        },
-        {
-          "id": "d3-s3",
-          "name": "补水与遮阴休息",
-          "time": "12:00–13:00",
-          "period": "noon",
-          "review": "沿途选择开放的遮阴区域休息、补水。",
-          "mapRole": "event",
-          "placeIds": [],
-          "photo": null,
-          "rating": null,
-          "needsBooking": false,
-          "leadDays": 0
-        },
-        {
-          "id": "d3-s4",
-          "name": "Adam Road路段参考点",
-          "time": "13:00–17:30",
-          "period": "noon",
-          "review": "经Adam Road、Lornie一带走向Bishan–Ang Mo Kio Park，在CP5附近收尾。",
-          "mapRole": "poi",
-          "placeIds": [
-            "adam_road",
-            "bishan"
-          ],
-          "photo": null,
-          "rating": null,
-          "needsBooking": false,
-          "leadDays": 0,
-          "lat": 1.3317692,
-          "lng": 103.8180149
-        }
-      ],
-      "tips": [
-        "分界暂定碧山，方便第二段接续。这是两段中可能更长的一段，按约10–11小时的全天窗口准备；正式导航前需沿官方主线核算实际起终点和每日里程，不假定36公里刚好各半。当天不另上武吉知马山顶，也不额外绕麦里芝水库环线。"
-      ],
-      "dining": [],
-      "mealStatus": "",
-      "effortNote": "跨岛步道西段按全天约10–11小时准备，可能是两段中更长的一段，长时间户外行走的负担高。实际里程仍待确定起终点后核算。"
-    },
-    {
-      "dayNumber": 9,
-      "date": null,
-      "weekday": "",
-      "theme": "文化街区",
-      "region": "多元文化街区",
-      "kind": "city",
-      "effort": "适中",
-      "distanceNote": "",
-      "slots": [
-        {
-          "id": "d4-tai-wah-breakfast",
-          "name": "芳林巴刹与大华肉脞面 · 早餐",
-          "time": "07:30–08:20",
-          "period": "morning",
-          "review": "在芳林巴刹与熟食中心吃大华肉脞面早餐，并看看中心摊档；大华位于531A Upper Cross Street二楼#02-16。大华周一休息，售罄可能提早收档；中心各摊位的营业并不统一。芳林与18 Raffles Quay的老巴刹是两处不同的熟食中心。",
-          "mapRole": "poi",
-          "placeIds": [
-            "tai_wah_hong_lim",
-            "hong_lim_food_centre"
-          ],
-          "photo": null,
-          "rating": null,
-          "needsBooking": false,
-          "leadDays": 0,
-          "meal": "breakfast",
-          "lat": 1.2853893,
-          "lng": 103.8458276
-        },
-        {
-          "id": "d4-hong-lim-to-chinatown",
-          "name": "从芳林步行前往牛车水",
-          "time": "08:20–08:30",
-          "period": "morning",
-          "review": "早餐后步行前往牛车水街区；十分钟为规划预留，按实际街区入口和路口调整。",
-          "mapRole": "event",
-          "placeIds": [],
-          "photo": null,
-          "rating": null,
-          "needsBooking": false,
-          "leadDays": 0
-        },
-        {
-          "id": "d4-s1",
-          "name": "牛车水",
-          "time": "08:30–10:00",
-          "period": "morning",
-          "review": "牛车水，街巷与传统店屋。",
-          "mapRole": "poi",
-          "placeIds": [
-            "chinatown"
-          ],
-          "photo": null,
-          "rating": null,
-          "needsBooking": false,
-          "leadDays": 0,
-          "lat": 1.2799695,
-          "lng": 103.8436879
-        },
-        {
-          "id": "d4-s2",
-          "name": "佛牙寺",
-          "time": "10:00–11:00",
-          "period": "morning",
-          "review": "佛牙寺，按当日对游客开放的楼层参观。",
-          "mapRole": "poi",
-          "placeIds": [
-            "buddha_tooth"
-          ],
-          "photo": null,
-          "rating": null,
-          "needsBooking": false,
-          "leadDays": 0,
-          "lat": 1.2814954,
-          "lng": 103.8442306
-        },
-        {
-          "id": "d4-to-little-india",
-          "name": "从佛牙寺一带转往小印度",
-          "time": "11:00–11:45",
-          "period": "morning",
-          "review": "佛牙寺参观后前往小印度，留出公共交通、候车和步行时间；本日午餐改在后续Beach Road的白兰阁街虾面。",
-          "mapRole": "event",
-          "placeIds": [],
-          "photo": null,
-          "rating": null,
-          "needsBooking": false,
-          "leadDays": 0
-        },
-        {
-          "id": "d4-s3",
-          "name": "小印度",
-          "time": "11:45–12:45",
-          "period": "noon",
-          "review": "小印度，街区步行与建筑观察。",
-          "mapRole": "poi",
-          "placeIds": [
-            "little_india"
-          ],
-          "photo": null,
-          "rating": null,
-          "needsBooking": false,
-          "leadDays": 0,
-          "lat": 1.3080457,
-          "lng": 103.8517708
-        },
-        {
-          "id": "d4-s4",
-          "name": "前往Beach Road白兰阁街虾面",
-          "time": "12:45–13:15",
-          "period": "noon",
-          "review": "从小印度前往243 Beach Road，预留公共交通或步行、过街及找店缓冲。",
-          "mapRole": "event",
-          "placeIds": [],
-          "photo": null,
-          "rating": null,
-          "needsBooking": false,
-          "leadDays": 0
-        },
-        {
-          "id": "d4-blanco-prawn-lunch",
-          "name": "白兰阁街虾面 · 午餐",
-          "time": "13:15–14:15",
-          "period": "noon",
-          "review": "到243 Beach Road #01-01的Blanco Court Prawn Mee吃虾面，可按当天菜单选择汤面、干面或配料。店铺参考资料列周二休息，实际营业与供应出发前复核；餐后步行接苏丹回教堂与甘榜格南。",
-          "mapRole": "poi",
-          "placeIds": [
-            "blanco_court_prawn_mee"
-          ],
-          "photo": null,
-          "rating": null,
-          "needsBooking": false,
-          "leadDays": 0,
-          "meal": "lunch",
-          "lat": 1.3001978,
-          "lng": 103.8595808
-        },
-        {
-          "id": "d4-blanco-to-sultan",
-          "name": "步行前往苏丹回教堂",
-          "time": "14:15–14:30",
-          "period": "noon",
-          "review": "午餐后前往苏丹回教堂一带；十五分钟为含过街和找入口的规划缓冲。",
-          "mapRole": "event",
-          "placeIds": [],
-          "photo": null,
-          "rating": null,
-          "needsBooking": false,
-          "leadDays": 0
-        },
-        {
-          "id": "d4-s5",
-          "name": "苏丹回教堂",
-          "time": "14:30–15:15",
-          "period": "noon",
-          "review": "苏丹回教堂，按游客时段参观；周五改为外观或调换整天。",
-          "mapRole": "poi",
-          "placeIds": [
-            "sultan_mosque"
-          ],
-          "photo": null,
-          "rating": null,
-          "needsBooking": false,
-          "leadDays": 0,
-          "lat": 1.3022207,
-          "lng": 103.8590037
-        },
-        {
-          "id": "d4-s6",
-          "name": "甘榜格南店屋街区",
-          "time": "15:15–17:00",
-          "period": "noon",
-          "review": "甘榜格南店屋街区。",
-          "mapRole": "poi",
-          "placeIds": [
-            "kampong_glam"
-          ],
-          "photo": null,
-          "rating": null,
-          "needsBooking": false,
-          "leadDays": 0,
-          "lat": 1.3022629,
-          "lng": 103.8596908
-        },
-        {
-          "id": "d4-s7",
-          "name": "哈芝巷",
-          "time": "17:00–18:00",
-          "period": "noon",
-          "review": "哈芝巷，街景与小店。",
-          "mapRole": "poi",
-          "placeIds": [
-            "haji_lane"
-          ],
-          "photo": null,
-          "rating": null,
-          "needsBooking": false,
-          "leadDays": 0,
-          "lat": 1.3012267,
-          "lng": 103.8587337
-        },
-        {
-          "id": "d4-to-rangoon",
-          "name": "前往仰光路黄亚细",
-          "time": "18:00–18:45",
-          "period": "evening",
-          "review": "哈芝巷游览后，留出前往208 Rangoon Road的交通和步行缓冲。",
-          "mapRole": "event",
-          "placeIds": [],
-          "photo": null,
-          "rating": null,
-          "needsBooking": false,
-          "leadDays": 0
-        },
-        {
-          "id": "d4-ng-ah-sio-dinner",
-          "name": "黄亚细肉骨茶（仰光路）· 晚餐",
-          "time": "18:45–19:45",
-          "period": "evening",
-          "review": "在208 Rangoon Road的黄亚细吃潮州胡椒肉骨茶晚餐；选择仰光路店，按当日菜单用餐。",
-          "mapRole": "poi",
-          "placeIds": [
-            "ng_ah_sio_rangoon"
-          ],
-          "photo": null,
-          "rating": null,
-          "needsBooking": false,
-          "leadDays": 0,
-          "lat": 1.3176252,
-          "lng": 103.8528521,
-          "meal": "dinner"
-        }
-      ],
-      "tips": [
-        "这是街区较集中的一天，若更喜欢慢逛，可另加休整日拆成两天。",
-        "黄亚细晚餐安排在18:45，官网当前最后点单20:30；若街区游览延误，先确认能否及时抵店。",
-        "大华早餐安排在07:30–08:20，选择531A Upper Cross Street二楼#02-16的芳林店；官网列周一休息。日期确定后若Day 9为周一，单独调换这顿早餐到营业日，并同步重排首站交通。酒店到芳林的时间为人工规划估计，需比原牛车水安排更早出发。",
-        "芳林巴刹（531A Upper Cross Street）与老巴刹（18 Raffles Quay）不同；本日保留芳林与大华早餐，老巴刹晚餐已安排在Day 7。白兰阁街虾面参考资料列周二休息，日期确定后核对该餐的营业日。"
-      ],
-      "dining": [],
-      "mealStatus": "早餐：芳林巴刹内大华肉脞面；午餐：白兰阁街虾面（243 Beach Road）；晚餐：黄亚细肉骨茶仰光路店（208 Rangoon Road）。"
-    },
-    {
-      "dayNumber": 10,
-      "date": null,
-      "weekday": "",
       "theme": "动物园与河川生态园",
       "region": "万礼东区",
       "kind": "wildlife",
@@ -1820,13 +1536,13 @@
         }
       ],
       "tips": [
-        "亚马孙河探索是园内项目，受天气、身高与当日票务影响，不保证当日必能乘坐。夜间动物园安排在Day 12，避免从早玩到深夜。"
+        "亚马孙河探索是园内项目，受天气、身高与当日票务影响，不保证当日必能乘坐。夜间动物园安排在Day 10，避免从早玩到深夜。"
       ],
       "dining": [],
       "mealStatus": ""
     },
     {
-      "dayNumber": 11,
+      "dayNumber": 9,
       "date": null,
       "weekday": "",
       "theme": "雨林探险园",
@@ -1949,7 +1665,7 @@
       "effortNote": "雨林游览仍在15:30收尾，返城后留出酒店休息，再去芽笼吃晚餐；增加一次晚间转场，未叠加新的长距离徒步。"
     },
     {
-      "dayNumber": 12,
+      "dayNumber": 10,
       "date": null,
       "weekday": "",
       "theme": "飞禽公园与夜间动物园",
@@ -2038,96 +1754,63 @@
         }
       ],
       "tips": [
-        "夜间园区入口和步道／游园车启动时间不同，按19:00开始主要游览安排。翌日Day 13安排植物园，夜游后优先保证睡眠，早晨主园散步可按体力晚些开始，并核对国家兰花园游览时间。",
+        "夜间园区入口和步道／游园车启动时间不同，按19:00开始主要游览安排。翌日Day 11跨岛步道西半程从07:00开始，晚归后需早起；夜游按体力选择步道并适时回酒店，提前准备次日饮水和补给。",
         "Springleaf印度抛饼安排在万礼游览日前段，使用787431的Springleaf Garden原店；早餐后转往飞禽公园，避免误选其他分店。"
       ],
       "dining": [],
       "mealStatus": "早餐：Springleaf Prata Place的Springleaf Garden原店（1 Thong Soon Avenue，787431），10:00–11:00；之后前往万礼飞禽公园。"
     },
     {
-      "dayNumber": 13,
+      "dayNumber": 11,
       "date": null,
       "weekday": "",
-      "theme": "植物园、乌节路与本土设计",
-      "region": "植物园 · 乌节路",
-      "kind": "city",
-      "effort": "适中",
-      "distanceNote": "",
+      "theme": "跨岛步道西半程",
+      "region": "西部 → 中部",
+      "kind": "hike",
+      "effort": "最累",
+      "distanceNote": "跨岛步道西段 · 全天窗口约10–11小时",
       "slots": [
         {
-          "id": "d6-s1",
-          "name": "新加坡植物园主园",
-          "time": "07:30–09:00",
+          "id": "d3-s1",
+          "name": "裕廊湖花园",
+          "time": "07:00–08:00",
           "period": "morning",
-          "review": "新加坡植物园主园，湖泊、林荫与草坪。",
+          "review": "裕廊湖花园，湖畔景观与CP1；园内大范围绕行会增加当天里程。",
           "mapRole": "poi",
           "placeIds": [
-            "botanic_gardens"
+            "jurong_lake_gardens"
           ],
           "photo": null,
           "rating": null,
           "needsBooking": false,
           "leadDays": 0,
-          "lat": 1.3146697,
-          "lng": 103.8160569
+          "lat": 1.3357656,
+          "lng": 103.7276385
         },
         {
-          "id": "d6-s2",
-          "name": "国家兰花园",
-          "time": "09:00–11:00",
+          "id": "d3-s2",
+          "name": "沿官方C2C主线经过武吉巴督自然公园、Hindhede一带",
+          "time": "08:00–12:00",
           "period": "morning",
-          "review": "国家兰花园；属于独立收费区域，可按兴趣决定是否购票。",
+          "review": "沿官方C2C主线经过武吉巴督自然公园、Hindhede一带。",
           "mapRole": "poi",
           "placeIds": [
-            "orchid_garden"
+            "bukit_batok_nature_park",
+            "hindhede"
           ],
           "photo": null,
           "rating": null,
           "needsBooking": false,
           "leadDays": 0,
-          "lat": 1.3116261,
-          "lng": 103.814778
+          "lat": 1.3500119,
+          "lng": 103.7654752
         },
         {
-          "id": "d6-s3",
-          "name": "乌节路逛街与室内休息",
-          "time": "14:00–15:00",
+          "id": "d3-s3",
+          "name": "补水与遮阴休息",
+          "time": "12:00–13:00",
           "period": "noon",
-          "review": "保留乌节路街景、商场与室内休息时间。",
-          "mapRole": "poi",
-          "placeIds": [
-            "orchard"
-          ],
-          "photo": null,
-          "rating": null,
-          "needsBooking": false,
-          "leadDays": 0,
-          "lat": 1.303807,
-          "lng": 103.8335805
-        },
-        {
-          "id": "d6-s4",
-          "name": "Design Orchard · DORS本土设计集合店",
-          "time": "15:00–16:00",
-          "period": "noon",
-          "review": "前往250 Orchard Road的Design Orchard L1，逛DORS本土设计、服饰与生活方式品牌集合店；免费入店浏览，购物自选。",
-          "mapRole": "poi",
-          "placeIds": [
-            "design_orchard"
-          ],
-          "photo": null,
-          "rating": null,
-          "needsBooking": false,
-          "leadDays": 0,
-          "lat": 1.3020646,
-          "lng": 103.8379316
-        },
-        {
-          "id": "d6-to-feng-food",
-          "name": "步行前往高岛屋B2 Food Hall",
-          "time": "16:00–16:15",
-          "period": "noon",
-          "review": "从Design Orchard前往391 Orchard Road高岛屋，进入B2 Food Hall寻找Feng Food Express招牌；地图定位为百货商场参考点。",
+          "review": "沿途选择开放的遮阴区域休息、补水。",
           "mapRole": "event",
           "placeIds": [],
           "photo": null,
@@ -2136,79 +1819,396 @@
           "leadDays": 0
         },
         {
-          "id": "d6-feng-food-snack",
-          "name": "豐富 Feng Food Express（高岛屋）· 下午加餐",
-          "time": "16:15–16:45",
+          "id": "d3-s4",
+          "name": "Adam Road路段参考点",
+          "time": "13:00–17:30",
           "period": "noon",
-          "review": "在高岛屋B2 Food Hall的Feng Food Express外带档口吃下午加餐，可按当天供应选择截图中的花生冰淇淋卷；现做甜品拿到后及时吃。",
+          "review": "经Adam Road、Lornie一带走向Bishan–Ang Mo Kio Park，在CP5附近收尾。",
           "mapRole": "poi",
           "placeIds": [
-            "feng_food_express_takashimaya"
+            "adam_road",
+            "bishan"
           ],
           "photo": null,
           "rating": null,
           "needsBooking": false,
           "leadDays": 0,
-          "meal": "afternoon-tea",
-          "lat": 1.3025211,
-          "lng": 103.8353202
-        },
-        {
-          "id": "d6-s5",
-          "name": "继续乌节路散步与休息",
-          "time": "16:45–17:00",
-          "period": "noon",
-          "review": "按兴趣继续周边街区或商场，给次日徒步保留体力。",
-          "mapRole": "poi",
-          "placeIds": [
-            "orchard"
-          ],
-          "photo": null,
-          "rating": null,
-          "needsBooking": false,
-          "leadDays": 0,
-          "lat": 1.303807,
-          "lng": 103.8335805
-        },
-        {
-          "id": "d6-to-da-shi-jia",
-          "name": "从乌节路步行前往Killiney Road大食家",
-          "time": "17:00–17:30",
-          "period": "evening",
-          "review": "从乌节路商场一带前往89 Killiney Road，预留步行与到店等候时间。",
-          "mapRole": "event",
-          "placeIds": [],
-          "photo": null,
-          "rating": null,
-          "needsBooking": false,
-          "leadDays": 0
-        },
-        {
-          "id": "d6-da-shi-jia-dinner",
-          "name": "大食家大大大虾面 · 晚餐",
-          "time": "17:30–18:30",
-          "period": "evening",
-          "review": "到89 Killiney Road原店吃虾面，也可按当天菜单选择炒大虾白米粉；堂食营业时段出发前向店方确认。",
-          "mapRole": "poi",
-          "placeIds": [
-            "da_shi_jia_killiney"
-          ],
-          "photo": null,
-          "rating": null,
-          "needsBooking": false,
-          "leadDays": 0,
-          "lat": 1.2984644,
-          "lng": 103.8390932,
-          "meal": "dinner"
+          "lat": 1.3317692,
+          "lng": 103.8180149
         }
       ],
       "tips": [
-        "植物园主园免费，截图中的收费不能理解为整座植物园门票。",
-        "截图中的豐富台湾小吃对应高岛屋B2 Food Hall的Feng Food Express；按招牌找档口，地图仅定位到百货商场参考点。当前到店报道营业时段须临行复核；这里作为下午加餐，不计作早、午或晚正餐。",
-        "大食家安排在乌节路和Design Orchard之后，下午甜品可少量品尝，为17:30晚餐留胃口；堂食时段请临行向店方复核。"
+        "分界暂定碧山，方便第二段接续。这是两段中可能更长的一段，按约10–11小时的全天窗口准备；正式导航前需沿官方主线核算实际起终点和每日里程，不假定36公里刚好各半。当天不另上武吉知马山顶，也不额外绕麦里芝水库环线。"
       ],
       "dining": [],
-      "mealStatus": "下午加餐：高岛屋B2 Food Hall的豐富 Feng Food Express；晚餐：大食家大大大虾面（89 Killiney Road，239534），17:30–18:30。"
+      "mealStatus": "",
+      "effortNote": "跨岛步道西段按全天约10–11小时准备，可能是两段中更长的一段，长时间户外行走的负担高。实际里程仍待确定起终点后核算。"
+    },
+    {
+      "dayNumber": 12,
+      "date": null,
+      "weekday": "",
+      "theme": "天际滑车、海洋馆与双沙滩夜景",
+      "region": "圣淘沙",
+      "kind": "themepark",
+      "effort": "偏累，晚归",
+      "distanceNote": "",
+      "slots": [
+        {
+          "id": "d16-s4",
+          "name": "前往天际滑车入口与入场准备",
+          "time": "09:30–10:00",
+          "period": "morning",
+          "review": "按最终选定入口安排岛内交通、步行和入场准备；本计划优先按Beach Station／Siloso Beach下端入口找店，从下端先乘Skyride上山再滑下。30分钟是到岛后找入口与准备的规划缓冲，酒店至岛内的完整交通另留。",
+          "mapRole": "event",
+          "placeIds": [],
+          "photo": null,
+          "rating": null,
+          "needsBooking": false,
+          "leadDays": 0
+        },
+        {
+          "id": "d16-luge",
+          "name": "圣淘沙天际滑车与Skyride",
+          "time": "10:00–12:00",
+          "period": "morning",
+          "review": "上午体验Skyline Luge与Skyride，约两小时包含安全讲解、所选乘坐趟数及排队缓冲。日期未定，先核对所选日的开门时间与上午可售场次，再按实际出票时段入场。",
+          "mapRole": "poi",
+          "placeIds": [
+            "custom_way_478355767"
+          ],
+          "photo": null,
+          "rating": null,
+          "needsBooking": true,
+          "leadDays": 7,
+          "lat": 1.2550506,
+          "lng": 103.8173489
+        },
+        {
+          "id": "d16-s5",
+          "name": "西乐索沙滩",
+          "time": "12:00–12:30",
+          "period": "noon",
+          "review": "滑车结束后在附近西乐索沙滩短暂停留与散步；若上午排队延长，可缩短这一段，优先保证后续海洋馆的已确认入场时段。",
+          "mapRole": "poi",
+          "placeIds": [
+            "siloso_beach"
+          ],
+          "photo": null,
+          "rating": null,
+          "needsBooking": false,
+          "leadDays": 0,
+          "lat": 1.2542956,
+          "lng": 103.8129954
+        },
+        {
+          "id": "d16-s2",
+          "name": "从西乐索转往新加坡海洋生态馆",
+          "time": "12:30–13:15",
+          "period": "noon",
+          "review": "从西乐索一带转往名胜世界的新加坡海洋生态馆，预留岛内交通、步行和找入口的缓冲；具体按当日开放线路安排。",
+          "mapRole": "event",
+          "placeIds": [],
+          "photo": null,
+          "rating": null,
+          "needsBooking": false,
+          "leadDays": 0
+        },
+        {
+          "id": "d16-s1",
+          "name": "Singapore Oceanarium新加坡海洋生态馆",
+          "time": "13:15–16:45",
+          "period": "noon",
+          "review": "下午游览Singapore Oceanarium新加坡海洋生态馆，原S.E.A.海洋馆的升级项目，保留约3.5小时。须先确认所选日期营业至16:45之后，并按票面预约入场时段到场；提前闭馆日需另行调整日期或全日顺序。",
+          "mapRole": "poi",
+          "placeIds": [
+            "oceanarium"
+          ],
+          "photo": null,
+          "rating": null,
+          "needsBooking": true,
+          "leadDays": 7,
+          "lat": 1.2583449,
+          "lng": 103.8204563
+        },
+        {
+          "id": "d18-oceanarium-to-palawan",
+          "name": "从海洋馆转往巴拉湾沙滩",
+          "time": "16:45–17:15",
+          "period": "noon",
+          "review": "离开海洋馆后，按开放步行线或岛内交通前往巴拉湾沙滩，预留换乘、步行和找出口的缓冲。",
+          "mapRole": "event",
+          "placeIds": [],
+          "photo": null,
+          "rating": null,
+          "needsBooking": false,
+          "leadDays": 0
+        },
+        {
+          "id": "d16-s3",
+          "name": "巴拉湾沙滩",
+          "time": "17:15–17:45",
+          "period": "noon",
+          "review": "巴拉湾沙滩短暂停留与散步；按体力和天气决定停留范围，为随后休息及夜间活动保留缓冲。",
+          "mapRole": "poi",
+          "placeIds": [
+            "palawan_beach"
+          ],
+          "photo": null,
+          "rating": null,
+          "needsBooking": false,
+          "leadDays": 0,
+          "lat": 1.2485543,
+          "lng": 103.8220033
+        },
+        {
+          "id": "d16-s6",
+          "name": "休息并前往心之音",
+          "time": "17:45–19:15",
+          "period": "evening",
+          "review": "沙滩散步后休息、补水，再前往Sentosa Sensoryscape心之音，保留岛内交通、找入口与夜间活动开始前的缓冲。",
+          "mapRole": "event",
+          "placeIds": [],
+          "photo": null,
+          "rating": null,
+          "needsBooking": false,
+          "leadDays": 0
+        },
+        {
+          "id": "d16-s7",
+          "name": "Sentosa Sensoryscape心之音",
+          "time": "19:30–20:00",
+          "period": "evening",
+          "review": "Sentosa Sensoryscape心之音，ImagiNite夜间体验。",
+          "mapRole": "poi",
+          "placeIds": [
+            "sensoryscape"
+          ],
+          "photo": null,
+          "rating": null,
+          "needsBooking": false,
+          "leadDays": 0,
+          "lat": 1.2532145,
+          "lng": 103.8185886
+        },
+        {
+          "id": "d16-s8",
+          "name": "前往时光之翼",
+          "time": "20:00–20:30",
+          "period": "evening",
+          "review": "前往时光之翼，检票候场。",
+          "mapRole": "event",
+          "placeIds": [],
+          "photo": null,
+          "rating": null,
+          "needsBooking": false,
+          "leadDays": 0
+        },
+        {
+          "id": "d16-s9",
+          "name": "Wings of Time时光之翼",
+          "time": "20:40–21:00",
+          "period": "evening",
+          "review": "Wings of Time时光之翼，场次须按实际日期购票。",
+          "mapRole": "poi",
+          "placeIds": [
+            "wings_of_time"
+          ],
+          "photo": null,
+          "rating": null,
+          "needsBooking": true,
+          "leadDays": 7,
+          "lat": 1.2512811,
+          "lng": 103.8170551
+        }
+      ],
+      "tips": [
+        "上午先玩天际滑车，再顺路短逛西乐索沙滩；下午转往海洋馆，之后到巴拉湾沙滩及夜间演出。10:00–12:00为规划窗口，先核对所选日期的滑车营业日历和可选场次，再确认票型与入场时段。",
+        "海洋馆有特殊闭馆／提前闭馆日，先匹配营业日历，再确认这一天。13:15–16:45的约3.5小时安排只适用于当日营业时间允许的日期；如提前闭馆，应另换适用日期或调整全日顺序。原S.E.A.与新海洋馆不重复购票。",
+        "天际滑车与Skyride预留约1.5–2小时，排队或雷暴可能影响游玩；出现延误时优先缩短沙滩停留，保留海洋馆入场、心之音与时光之翼的候场缓冲。"
+      ],
+      "dining": [],
+      "mealStatus": ""
+    },
+    {
+      "dayNumber": 13,
+      "date": null,
+      "weekday": "",
+      "theme": "金沙观景台、双温室与两场夜景",
+      "region": "金沙 · 滨海湾花园",
+      "kind": "city",
+      "effort": "适中，晚归",
+      "distanceNote": "",
+      "slots": [
+        {
+          "id": "d8-s1",
+          "name": "艺术科学博物馆teamLab Future World",
+          "time": "09:30–11:30",
+          "period": "morning",
+          "review": "艺术科学博物馆teamLab Future World，入场时段须预约匹配。",
+          "mapRole": "poi",
+          "placeIds": [
+            "artscience_museum"
+          ],
+          "photo": null,
+          "rating": null,
+          "needsBooking": true,
+          "leadDays": 7,
+          "lat": 1.2860633,
+          "lng": 103.8592603
+        },
+        {
+          "id": "d8-s2",
+          "name": "金沙建筑、商场与观景台入场准备",
+          "time": "11:30–12:00",
+          "period": "morning",
+          "review": "从艺术科学博物馆一带前往金沙观景台指定入口，沿途看建筑或短逛商场，预留找入口及等候入场的时间。",
+          "mapRole": "poi",
+          "placeIds": [
+            "marina_bay_sands"
+          ],
+          "photo": null,
+          "rating": null,
+          "needsBooking": false,
+          "leadDays": 0,
+          "lat": 1.2836965,
+          "lng": 103.8607226
+        },
+        {
+          "photo": null,
+          "rating": null,
+          "leadDays": 0,
+          "id": "d8-skypark",
+          "name": "滨海湾金沙 SkyPark 空中花园观景台",
+          "time": "12:00–13:00",
+          "period": "noon",
+          "review": "到金沙酒店Tower 3的56层公共观景台俯瞰滨海湾与市区；约一小时含电梯及观景时间，按实际购买的入场时段微调。",
+          "mapRole": "poi",
+          "placeIds": [
+            "mbs_skypark_observation_deck"
+          ],
+          "needsBooking": true,
+          "lat": 1.2849182,
+          "lng": 103.861157
+        },
+        {
+          "photo": null,
+          "rating": null,
+          "leadDays": 0,
+          "id": "d8-skypark-to-cloud-forest",
+          "name": "下楼并前往云雾林",
+          "time": "13:00–13:30",
+          "period": "noon",
+          "review": "从观景台下楼，按开放连通路线前往滨海湾花园云雾林，预留步行与寻找入口的缓冲。",
+          "mapRole": "event",
+          "placeIds": [],
+          "needsBooking": false
+        },
+        {
+          "id": "d8-s3",
+          "name": "云雾林Cloud Forest",
+          "time": "13:30–15:00",
+          "period": "noon",
+          "review": "云雾林Cloud Forest，瀑布与山体步道；特展按出游日期选择。",
+          "mapRole": "poi",
+          "placeIds": [
+            "cloud_forest"
+          ],
+          "photo": null,
+          "rating": null,
+          "needsBooking": true,
+          "leadDays": 7,
+          "lat": 1.2838749,
+          "lng": 103.8660378
+        },
+        {
+          "id": "d8-s4",
+          "name": "花穹Flower Dome",
+          "time": "15:15–16:45",
+          "period": "noon",
+          "review": "花穹Flower Dome，常设植物与当期花展。",
+          "mapRole": "poi",
+          "placeIds": [
+            "flower_dome"
+          ],
+          "photo": null,
+          "rating": null,
+          "needsBooking": true,
+          "leadDays": 7,
+          "lat": 1.2845255,
+          "lng": 103.8646877
+        },
+        {
+          "id": "d8-s5",
+          "name": "滨海湾花园户外区域、擎天树日景",
+          "time": "17:00–18:00",
+          "period": "noon",
+          "review": "滨海湾花园户外区域、擎天树日景，随后留出休息空档。",
+          "mapRole": "poi",
+          "placeIds": [
+            "supertree_grove"
+          ],
+          "photo": null,
+          "rating": null,
+          "needsBooking": false,
+          "leadDays": 0,
+          "lat": 1.2820667,
+          "lng": 103.8640021
+        },
+        {
+          "id": "d8-s6",
+          "name": "Garden Rhapsody灯光秀",
+          "time": "19:45–20:00",
+          "period": "evening",
+          "review": "Garden Rhapsody灯光秀，观看位置按活动封区调整。",
+          "mapRole": "poi",
+          "placeIds": [
+            "supertree_grove"
+          ],
+          "photo": null,
+          "rating": null,
+          "needsBooking": false,
+          "leadDays": 0,
+          "lat": 1.2820667,
+          "lng": 103.8640021
+        },
+        {
+          "id": "d8-s7",
+          "name": "步行转往金沙Event Plaza",
+          "time": "20:00–20:45",
+          "period": "evening",
+          "review": "步行转往金沙Event Plaza，保留过桥和人流缓冲。",
+          "mapRole": "event",
+          "placeIds": [],
+          "photo": null,
+          "rating": null,
+          "needsBooking": false,
+          "leadDays": 0
+        },
+        {
+          "id": "d8-s8",
+          "name": "Spectra水幕灯光秀",
+          "time": "21:00–21:15",
+          "period": "evening",
+          "review": "Spectra水幕灯光秀。",
+          "mapRole": "poi",
+          "placeIds": [
+            "marina_bay_sands"
+          ],
+          "photo": null,
+          "rating": null,
+          "needsBooking": false,
+          "leadDays": 0,
+          "lat": 1.2836965,
+          "lng": 103.8607226
+        }
+      ],
+      "tips": [
+        "2026-11-27至2027-01-03，擎天树区与Meadow每日17:30–23:00有Christmas Wonderland限制；无活动票可按官网提示从World of Plants看灯光秀。若不在此期间出行，按届时规则处理。",
+        "SkyPark安排12:00–13:00，日期确定后确认对应入场时段。入口可能因施工绕行，预留11:30后的步行与入场准备时间。"
+      ],
+      "dining": [],
+      "mealStatus": ""
     },
     {
       "dayNumber": 14,
@@ -2848,14 +2848,14 @@
       "region": "中部 → 东北",
       "kind": "hike",
       "effort": "最累",
-      "distanceNote": "跨岛步道东段，与Day 8合计官方36公里主线",
+      "distanceNote": "跨岛步道东段，与Day 11合计官方36公里主线",
       "slots": [
         {
           "id": "d17-s1",
-          "name": "从Day 8结束的Bishan–Ang Mo Kio Park接续",
+          "name": "从Day 11结束的Bishan–Ang Mo Kio Park接续",
           "time": "07:30–10:30",
           "period": "morning",
-          "review": "从Day 8结束的Bishan–Ang Mo Kio Park接续，沿C2C主线向Luxus Hills方向。",
+          "review": "从Day 11结束的Bishan–Ang Mo Kio Park接续，沿C2C主线向Luxus Hills方向。",
           "mapRole": "poi",
           "placeIds": [
             "bishan",

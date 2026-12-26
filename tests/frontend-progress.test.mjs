@@ -45,15 +45,16 @@ function harness(){
 const checks=[];
 async function check(name,run){await run();checks.push(name)}
 
-await check('nineteen undated days retain every place and slot while merging the airport and east coast and keeping Mandai adjacent',()=>{
+await check('nineteen undated days retain every place and slot through swaps and a shifted Mandai block',()=>{
  const h=harness();assert.equal(h.trip.days.length,19);assert.ok(h.trip.days.every((d,i)=>d.dayNumber===i+1&&d.date===null&&d.kind!=='rest'));
  assert.equal(mappedPlaceIds.size,105);assert.deepEqual([...h.api.allPlaceIds].sort(),[...originalPlaceIds].sort());
  const allSlots=h.trip.days.flatMap(day=>day.slots),slotIds=new Set(allSlots.map(slot=>slot.id));
  assert.equal(slotIds.size,allSlots.length,'slot IDs remain unique');
  for(const id of preMergeSlotIds)assert.ok(slotIds.has(id),'pre-merge slot '+id+' stays in the route');
  assert.equal(allSlots.length,preMergeSlotIds.length+1,'only the airport-to-east-coast transfer is added');
+ assert.ok(slotIds.has('d1-airport-to-east-coast'),'the existing merged-day transfer stays in the route');
  const anchors=h.trip.days.map(day=>day.slots.find(slot=>slot.placeIds?.length).placeIds[0]);
- assert.deepEqual(anchors,['jewel','sheng_siong_649486','ya_kun_vivocity','custom_way_478355767','fort_canning','artscience_museum','marina_south_pier','jurong_lake_gardens','tai_wah_hong_lim','singapore_zoo','rainforest_east','springleaf_prata_garden','botanic_gardens','kranji_rail_entry','kent_ridge','macritchie_start','haw_par_villa','bukit_timah_visitor','bishan']);
+ assert.deepEqual(anchors,['jewel','sheng_siong_649486','ya_kun_vivocity','tai_wah_hong_lim','fort_canning','botanic_gardens','marina_south_pier','singapore_zoo','rainforest_east','springleaf_prata_garden','jurong_lake_gardens','custom_way_478355767','artscience_museum','kranji_rail_entry','kent_ridge','macritchie_start','haw_par_villa','bukit_timah_visitor','bishan']);
  const first=h.trip.days[0];assert.equal(first.slots.length,12);assert.equal(first.effort,'偏累，晚归');
  const minutes=value=>value.split(':').reduce((hours,part,index)=>index===0?Number(part)*60:hours+Number(part),0);
  const firstWindows=first.slots.map(slot=>slot.time.split(/[–—-]/).map(minutes));
@@ -62,8 +63,8 @@ await check('nineteen undated days retain every place and slot while merging the
  for(const id of ['jewel','slide_t3','east_coast_east_reference','east_coast','marine_cove','east_coast_west_reference','katong','joo_chiat','eminent_frog_porridge'])assert.ok(h.api.dayPlaceIds(first).includes(id),'merged first day keeps '+id);
  const coast=first.slots.find(slot=>slot.id==='d18-s1');assert.match(coast.name+' '+coast.review,/骑行|分段/);
  const mandaiDays=['singapore_zoo','rainforest_east','bird_paradise'].map(id=>h.trip.days.find(day=>day.slots.some(slot=>slot.placeIds.includes(id))).dayNumber);
- assert.deepEqual(mandaiDays,[10,11,12]);
- assert.ok(h.trip.days[7].slots.some(slot=>slot.placeIds.includes('jurong_lake_gardens')));
+ assert.deepEqual(mandaiDays,[8,9,10]);
+ assert.ok(h.trip.days[10].slots.some(slot=>slot.placeIds.includes('jurong_lake_gardens')));
  assert.ok(h.trip.days[18].slots.some(slot=>slot.placeIds.includes('coney_west_entrance')));
  assert.ok(html.includes('可点“标记已看过”或“取消已看过”，更改会公开同步'));
 });
@@ -146,7 +147,7 @@ await check('a scheduled apartment meal shows lunch only with a confirmed reside
  h.trip.places.floravale_lunch_648361.postalCode='';assert.equal(h.api.scheduledMeal(meal),null);
 });
 await check('actual itinerary badges include only named restaurant meals on their assigned days',()=>{
- const h=harness(),expected={1:'晚',2:'午晚',3:'早午晚',5:'午晚',7:'午晚',9:'早午晚',11:'晚',12:'早',13:'晚',15:'晚',16:'晚',17:'午晚'};
+ const h=harness(),expected={1:'晚',2:'午晚',3:'早午晚',4:'早午晚',5:'午晚',6:'晚',7:'午晚',9:'晚',10:'早',15:'晚',16:'晚',17:'午晚'};
  for(const day of h.trip.days)assert.equal(Array.from(h.api.mealsForDay(day),meal=>meal.short).join(''),expected[day.dayNumber]||'','Day '+day.dayNumber);
 });
 await check('empty meal summaries render no blank or invented meal paragraph',()=>{

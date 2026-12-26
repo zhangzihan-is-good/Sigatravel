@@ -54,17 +54,17 @@
     },
     {
       "dayNumber": 4,
-      "startPlaceId": "custom_way_478355767",
-      "distanceKm": 8.5,
+      "startPlaceId": "tai_wah_hong_lim",
+      "distanceKm": 4.6,
       "transitMinutes": [
-        60,
-        90
+        30,
+        50
       ],
       "taxiMinutes": [
-        30,
-        45
+        15,
+        25
       ],
-      "note": "按Beach Station／Siloso Beach下端入口规划：公共交通含HarbourFront／VivoCity转乘Sentosa Express及末段步行或接驳；出租车需按选定落客点再步行找入口。交通时间为人工规划估计，非实时导航。直线距离沿用滑车景区范围参考点，并非道路里程或精确入口距离；如改选Imbiah Lookout上端，应重新核对到达路线。"
+      "note": "首站改为芳林熟食中心二楼#02-16；需预留找摊位和排队时间，按07:30早餐计划较早离开酒店。时间为人工规划估计，非实时导航。"
     },
     {
       "dayNumber": 5,
@@ -82,17 +82,17 @@
     },
     {
       "dayNumber": 6,
-      "startPlaceId": "artscience_museum",
-      "distanceKm": 4.9,
+      "startPlaceId": "botanic_gardens",
+      "distanceKm": 3.3,
       "transitMinutes": [
-        35,
-        60
+        25,
+        45
       ],
       "taxiMinutes": [
-        15,
-        30
+        10,
+        20
       ],
-      "note": "海湾站或商场至博物馆仍需步行。"
+      "note": "植物园内步行与入口选择会影响实际抵达时间。"
     },
     {
       "dayNumber": 7,
@@ -110,34 +110,6 @@
     },
     {
       "dayNumber": 8,
-      "startPlaceId": "jurong_lake_gardens",
-      "distanceKm": 12.8,
-      "transitMinutes": [
-        55,
-        85
-      ],
-      "taxiMinutes": [
-        25,
-        45
-      ],
-      "note": "花园地图点位不是指定入口；出发前选好C2C主线起点。"
-    },
-    {
-      "dayNumber": 9,
-      "startPlaceId": "tai_wah_hong_lim",
-      "distanceKm": 4.6,
-      "transitMinutes": [
-        30,
-        50
-      ],
-      "taxiMinutes": [
-        15,
-        25
-      ],
-      "note": "首站改为芳林熟食中心二楼#02-16；需预留找摊位和排队时间，按07:30早餐计划较早离开酒店。时间为人工规划估计，非实时导航。"
-    },
-    {
-      "dayNumber": 10,
       "startPlaceId": "singapore_zoo",
       "distanceKm": 10.4,
       "transitMinutes": [
@@ -151,7 +123,7 @@
       "note": "公共交通需计入前往万礼的巴士或园区接驳等候。"
     },
     {
-      "dayNumber": 11,
+      "dayNumber": 9,
       "startPlaceId": "rainforest_east",
       "distanceKm": 10.7,
       "transitMinutes": [
@@ -165,7 +137,7 @@
       "note": "注意EAST与WEST分区；此处是当天首站EAST。"
     },
     {
-      "dayNumber": 12,
+      "dayNumber": 10,
       "startPlaceId": "springleaf_prata_garden",
       "distanceKm": 8.2,
       "transitMinutes": [
@@ -179,18 +151,46 @@
       "note": "当天先到Springleaf Garden原店（787431）吃早餐，再前往万礼WEST飞禽公园；餐厅至万礼的交通另计。公共交通和车程均为人工估计，请按当天导航复核。"
     },
     {
-      "dayNumber": 13,
-      "startPlaceId": "botanic_gardens",
-      "distanceKm": 3.3,
+      "dayNumber": 11,
+      "startPlaceId": "jurong_lake_gardens",
+      "distanceKm": 12.8,
       "transitMinutes": [
+        55,
+        85
+      ],
+      "taxiMinutes": [
         25,
         45
       ],
-      "taxiMinutes": [
-        10,
-        20
+      "note": "花园地图点位不是指定入口；出发前选好C2C主线起点。"
+    },
+    {
+      "dayNumber": 12,
+      "startPlaceId": "custom_way_478355767",
+      "distanceKm": 8.5,
+      "transitMinutes": [
+        60,
+        90
       ],
-      "note": "植物园内步行与入口选择会影响实际抵达时间。"
+      "taxiMinutes": [
+        30,
+        45
+      ],
+      "note": "按Beach Station／Siloso Beach下端入口规划：公共交通含HarbourFront／VivoCity转乘Sentosa Express及末段步行或接驳；出租车需按选定落客点再步行找入口。交通时间为人工规划估计，非实时导航。直线距离沿用滑车景区范围参考点，并非道路里程或精确入口距离；如改选Imbiah Lookout上端，应重新核对到达路线。"
+    },
+    {
+      "dayNumber": 13,
+      "startPlaceId": "artscience_museum",
+      "distanceKm": 4.9,
+      "transitMinutes": [
+        35,
+        60
+      ],
+      "taxiMinutes": [
+        15,
+        30
+      ],
+      "note": "海湾站或商场至博物馆仍需步行。"
     },
     {
       "dayNumber": 14,

@@ -68,7 +68,9 @@ try {
     assert.deepEqual([...planDays], Array.from({ length: 19 }, (_, index) => index + 1));
     const firstDay = testing.PLAN.days[0];
     for (const placeId of ['jewel', 'slide_t3', 'east_coast', 'katong', 'joo_chiat', 'eminent_frog_porridge']) assert.ok(firstDay.placeIds.includes(placeId), placeId + ' stays in the combined first day');
-    assert.deepEqual(['sheng_siong_649486', 'universal_studios', 'custom_way_478355767', 'fort_canning', 'artscience_museum', 'marina_south_pier'].map(id => testing.PLAN.days.find(day => day.placeIds.includes(id)).dayNumber), [2, 3, 4, 5, 6, 7]);
+    const orderedAnchors = ['jewel', 'sheng_siong_649486', 'ya_kun_vivocity', 'tai_wah_hong_lim', 'fort_canning', 'botanic_gardens', 'marina_south_pier', 'singapore_zoo', 'rainforest_east', 'springleaf_prata_garden', 'jurong_lake_gardens', 'custom_way_478355767', 'artscience_museum', 'kranji_rail_entry', 'kent_ridge', 'macritchie_start', 'haw_par_villa', 'bukit_timah_visitor', 'bishan'];
+    assert.deepEqual(testing.PLAN.days.map(day => day.placeIds[0]), orderedAnchors);
+    assert.deepEqual(['singapore_zoo', 'rainforest_east', 'bird_paradise'].map(id => testing.PLAN.days.find(day => day.placeIds.includes(id)).dayNumber), [8, 9, 10]);
   });
   await test('the twenty-day migration preserves saved places, visits and revision while moving the old airport day', async () => {
     const fixture = new DatabaseSync(':memory:');
@@ -314,6 +316,72 @@ try {
       assert.deepEqual(fixture.prepare('PRAGMA foreign_key_check').all(), []);
       const insert = fixture.prepare('INSERT INTO custom_places (id, name, lat, lng, kind, day_number, after_place_id, source_url, osm_type, osm_id, added_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)');
       assert.throws(() => insert.run('custom_node_99000001', 'Invalid Day 20', 1.3, 103.9, 'restaurant', 20, null, 'https://www.openstreetmap.org/node/99000001', 'node', '99000001', '2026-12-26T00:00:00.000Z'), /CHECK constraint failed/);
+    } finally { fixture.close(); }
+  });
+  await test('swap-and-shift migration moves all nineteen days once and retains chains, metadata and visits', async () => {
+    const fixture = new DatabaseSync(':memory:');
+    try {
+      fixture.exec('PRAGMA foreign_keys = ON');
+      const migration = '0011_swap_and_shift_days.sql';
+      assert.ok(migrationNames.includes(migration), 'the swap-and-shift migration is appended');
+      for (const name of migrationNames.filter(name => name < migration)) fixture.exec(readFileSync(resolve(root, 'drizzle', name), 'utf8'));
+      const newDayByOld = new Map([[1, 1], [2, 2], [3, 3], [4, 12], [5, 5], [6, 13], [7, 7], [8, 11], [9, 4], [10, 8], [11, 9], [12, 10], [13, 6], [14, 14], [15, 15], [16, 16], [17, 17], [18, 18], [19, 19]]);
+      const oldAnchors = ['jewel', 'sheng_siong_649486', 'ya_kun_vivocity', 'custom_way_478355767', 'fort_canning', 'artscience_museum', 'marina_south_pier', 'jurong_lake_gardens', 'tai_wah_hong_lim', 'singapore_zoo', 'rainforest_east', 'springleaf_prata_garden', 'botanic_gardens', 'kranji_rail_entry', 'kent_ridge', 'macritchie_start', 'haw_par_villa', 'bukit_timah_visitor', 'bishan'];
+      const timestamp = '2026-12-23T01:02:03.000Z';
+      const insert = fixture.prepare('INSERT INTO custom_places (id, name, lat, lng, kind, day_number, after_place_id, source_url, osm_type, osm_id, added_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)');
+      for (let oldDay = 1; oldDay <= 19; oldDay++) {
+        const nodeId = String(110000000 + oldDay), wayId = String(120000000 + oldDay), firstId = 'custom_node_' + nodeId;
+        insert.run(firstId, 'Saved meal on preceding day ' + oldDay, 1.25 + oldDay / 1000, 103.8 + oldDay / 1000, 'restaurant', oldDay, oldAnchors[oldDay - 1], 'https://www.openstreetmap.org/node/' + nodeId, 'node', nodeId, timestamp);
+        insert.run('custom_way_' + wayId, 'Chained stop on preceding day ' + oldDay, 1.26 + oldDay / 1000, 103.81 + oldDay / 1000, 'attraction', oldDay, firstId, 'https://www.openstreetmap.org/way/' + wayId, 'way', wayId, `2026-12-23T01:03:${String(oldDay).padStart(2, '0')}.000Z`);
+        fixture.prepare('INSERT INTO visits (place_id, visited_at) VALUES (?, ?)').run(firstId, `2026-12-23T02:00:${String(oldDay).padStart(2, '0')}.000Z`);
+      }
+      insert.run('custom_relation_130000001', 'Deep chained Mandai stop', 1.405, 103.78, 'attraction', 12, 'custom_way_120000012', 'https://www.openstreetmap.org/relation/130000001', 'relation', '130000001', timestamp);
+      insert.run('custom_node_130000002', 'Unanchored moved city stop', 1.30, 103.83, 'restaurant', 13, null, 'https://www.openstreetmap.org/node/130000002', 'node', '130000002', timestamp);
+      for (const placeId of ['jewel', 'singapore_zoo', 'artscience_museum', 'custom_relation_130000001']) fixture.prepare('INSERT INTO visits (place_id, visited_at) VALUES (?, ?)').run(placeId, timestamp);
+      fixture.prepare('INSERT INTO progress_state (id, revision, updated_at) VALUES (1, ?, ?)').run(73, timestamp);
+      fixture.prepare('INSERT INTO search_cache (cache_key, payload, expires_at) VALUES (?, ?, ?)').run('preceding_day_order', '{"suggestedDay":12}', now + 100000);
+      fixture.prepare('INSERT INTO search_results (id, query_key, kind, payload, expires_at, created_at) VALUES (?, ?, ?, ?, ?, ?)').run('preceding_day_result', 'preceding_day_order', 'restaurant', '{"suggestedDay":12}', now + 100000, timestamp);
+      const before = fixture.prepare('SELECT * FROM custom_places ORDER BY id').all();
+      const visits = fixture.prepare('SELECT * FROM visits ORDER BY place_id').all();
+      const columns = fixture.prepare('PRAGMA table_info(custom_places)').all();
+      const indexes = fixture.prepare('PRAGMA index_list(custom_places)').all();
+      fixture.exec(readFileSync(resolve(root, 'drizzle', migration), 'utf8'));
+      const after = fixture.prepare('SELECT * FROM custom_places ORDER BY id').all();
+      assert.deepEqual(after.map(row => ({ ...row })), before.map(row => ({ ...row, day_number: newDayByOld.get(row.day_number) })));
+      assert.equal(after.length, 40, 'every old day, both chain levels and the unanchored stop survive');
+      assert.equal(new Set(after.map(row => row.day_number)).size, 19, 'the remap stays bijective');
+      for (let oldDay = 1; oldDay <= 19; oldDay++) {
+        const first = after.find(row => row.id === 'custom_node_' + (110000000 + oldDay));
+        const chained = after.find(row => row.id === 'custom_way_' + (120000000 + oldDay));
+        assert.equal(first.after_place_id, oldAnchors[oldDay - 1]);
+        assert.equal(chained.after_place_id, first.id); assert.equal(chained.day_number, first.day_number);
+      }
+      assert.equal(after.find(row => row.id === 'custom_relation_130000001').day_number, 10);
+      assert.equal(after.find(row => row.id === 'custom_relation_130000001').after_place_id, 'custom_way_120000012');
+      assert.deepEqual(['singapore_zoo', 'rainforest_east', 'springleaf_prata_garden'].map(anchor => after.find(row => row.after_place_id === anchor).day_number), [8, 9, 10]);
+      assert.deepEqual(fixture.prepare('SELECT * FROM visits ORDER BY place_id').all(), visits);
+      assert.deepEqual(fixture.prepare('PRAGMA table_info(custom_places)').all(), columns);
+      assert.deepEqual(fixture.prepare('PRAGMA index_list(custom_places)').all(), indexes);
+      assert.deepEqual(fixture.prepare('PRAGMA foreign_key_check').all(), []);
+      assert.equal(fixture.prepare('PRAGMA integrity_check').get().integrity_check, 'ok');
+      const revision = fixture.prepare('SELECT * FROM progress_state').get();
+      assert.equal(revision.revision, 74); assert.notEqual(revision.updated_at, timestamp);
+      assert.match(revision.updated_at, /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}\.\d{3}Z$/);
+      for (const table of ['search_cache', 'search_results']) assert.equal(fixture.prepare('SELECT COUNT(*) AS c FROM ' + table).get().c, 0);
+    } finally { fixture.close(); }
+  });
+  await test('swap-and-shift migration leaves unused storage empty and keeps the nineteen-day constraint', async () => {
+    const fixture = new DatabaseSync(':memory:');
+    try {
+      fixture.exec('PRAGMA foreign_keys = ON');
+      const migration = '0011_swap_and_shift_days.sql';
+      for (const name of migrationNames.filter(name => name < migration)) fixture.exec(readFileSync(resolve(root, 'drizzle', name), 'utf8'));
+      fixture.exec(readFileSync(resolve(root, 'drizzle', migration), 'utf8'));
+      for (const table of ['custom_places', 'visits', 'progress_state', 'search_cache', 'search_results']) assert.equal(fixture.prepare('SELECT COUNT(*) AS c FROM ' + table).get().c, 0, table + ' remains empty');
+      assert.deepEqual(fixture.prepare('PRAGMA foreign_key_check').all(), []);
+      const insert = fixture.prepare('INSERT INTO custom_places (id, name, lat, lng, kind, day_number, after_place_id, source_url, osm_type, osm_id, added_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)');
+      assert.throws(() => insert.run('custom_node_130000003', 'Invalid Day 20', 1.3, 103.9, 'restaurant', 20, null, 'https://www.openstreetmap.org/node/130000003', 'node', '130000003', '2026-12-26T00:00:00.000Z'), /CHECK constraint failed/);
+      assert.throws(() => insert.run('custom_node_130000004', 'Invalid Day 0', 1.3, 103.9, 'restaurant', 0, null, 'https://www.openstreetmap.org/node/130000004', 'node', '130000004', '2026-12-26T00:00:00.000Z'), /CHECK constraint failed/);
     } finally { fixture.close(); }
   });
   await test('promoted formal stops retain their original place IDs for shared marking without candidate rows', async () => {
