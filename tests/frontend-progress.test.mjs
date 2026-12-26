@@ -9,7 +9,8 @@ const originalTrip=JSON.parse(fs.readFileSync(root+'/trip.json','utf8'));
 const originalNotes=JSON.parse(fs.readFileSync(root+'/planning-notes.json','utf8'));
 const hotel=JSON.parse(fs.readFileSync(root+'/hotel.json','utf8'));
 const mappedPlaceIds=new Set(originalTrip.days.flatMap(day=>day.slots.flatMap(slot=>slot.placeIds||[])));
-const originalPlaceIds='adam_road alexandra_arch artscience_museum bird_paradise bishan botanic_gardens buddha_tooth bukit_batok_nature_park bukit_timah_station bukit_timah_summit bukit_timah_visitor buona_vista_rail chijmes chinatown clarke_quay cloud_forest coney_west_entrance east_coast east_coast_east_reference east_coast_west_reference esplanade flower_dome forest_walk fort_canning haji_lane haw_par_villa helix_bridge henderson_rail_exit henderson_waves hillview_truss_bridge hindhede hortpark jewel joo_chiat jurong_lake_gardens kampong_glam katong kent_ridge kent_ridge_canopy kranji_rail_entry labrador little_india luxus_hills macritchie_start marina_bay_sands marine_cove merlion mount_faber national_gallery national_museum night_safari oceanarium old_hill_street_police orchard orchid_garden palawan_beach punggol_waterway rainforest_east rainforest_west river_wonders sengkang_wetland sensoryscape siloso_beach singapore_flyer singapore_zoo st_andrews sultan_mosque supertree_grove treetop_walk universal_studios wings_of_time'.split(' ');
+const originalPlaceIds='adam_road alexandra_arch artscience_museum bird_paradise bishan blanco_court_prawn_mee botanic_gardens buddha_tooth bukit_batok_nature_park bukit_timah_station bukit_timah_summit bukit_timah_visitor buona_vista_rail chijmes chin_chin_eating_house chinatown clarke_quay cloud_forest coney_west_entrance custom_way_45098520 custom_way_478355767 da_shi_jia_killiney design_orchard discovery_food_court east_coast east_coast_east_reference east_coast_west_reference eminent_frog_porridge esplanade feng_food_express_takashimaya floravale_lunch_648361 flower_dome forest_walk fort_canning fossil_fuels haji_lane haw_par_villa helix_bridge henderson_rail_exit henderson_waves hillview_truss_bridge hindhede hong_lim_food_centre hortpark jewel jigger_pony joo_chiat jurong_lake_gardens kampong_glam katong keng_eng_kee_alexandra kent_ridge kent_ridge_canopy kranji_rail_entry labrador laksa328_united_square little_india luxus_hills macritchie_start marina_bay_sands marina_south_pier marine_cove mbs_skypark_observation_deck merlion mount_faber nanyang_cc nasi_lemak_taliwang_smu national_gallery national_museum ng_ah_sio_rangoon night_safari ntu_hive nutmeg_clove oceanarium old_hill_street_police orchard orchid_garden palawan_beach punggol_waterway rainforest_east rainforest_west river_wonders scissors_cut_vivocity sengkang_wetland sensoryscape sheng_siong_649486 siloso_beach singapore_flyer singapore_zoo slide_t3 song_fa_new_bridge springleaf_prata_garden st_andrews sultan_mosque supertree_grove tai_wah_hong_lim tan_ser_seng_geylang tanjong_beach_club tiong_bahru_yong_tao_hu treetop_walk universal_studios wings_of_time ya_kun_vivocity yat_ka_yan_fortune yy_kafei_dian'.split(' ');
+const preMergeSlotIds='d20-s1 d20-s2 d20-s3 d20-s4 d20-s5 d20-s6 d1-s1 d1-s2 d1-s3 d1-to-smu d1-taliwang-lunch d1-to-fortune d1-yat-dessert d1-to-chijmes d1-s4 d1-s5 d1-s6 d1-to-song-fa d1-song-fa-dinner d1-s7 d1-s8 d2-marina-south-pier d2-pier-to-city-hall d2-s1 d2-s2 d2-s3 d2-s4 d2-s5 d2-s6 d2-s7 d4-to-lau-pa-sat d4-lau-pa-sat d3-s1 d3-s2 d3-s3 d3-s4 d4-tai-wah-breakfast d4-hong-lim-to-chinatown d4-s1 d4-s2 d4-to-little-india d4-s3 d4-s4 d4-blanco-prawn-lunch d4-blanco-to-sultan d4-s5 d4-s6 d4-s7 d4-to-rangoon d4-ng-ah-sio-dinner d5-s1 d5-s2 d5-s3 d9-s1 d9-s2 d9-s3 d9-return-hotel d9-hotel-rest d9-to-tan-ser-seng d9-tan-ser-seng-dinner d13-springleaf-breakfast d13-springleaf-to-mandai d13-s1 d13-s2 d13-s3 d19-sheng-siong-shopping d19-to-floravale d19-floravale-lunch d19-to-nanyang-cc d19-nanyang-cc d19-cc-to-ntu d19-s1 d19-s2 d19-return-and-rest d19-to-united-square d19-laksa-dinner d6-s1 d6-s2 d6-s3 d6-s4 d6-to-feng-food d6-feng-food-snack d6-s5 d6-to-da-shi-jia d6-da-shi-jia-dinner d7-s1 d7-s2 d7-s3 d8-s1 d8-s2 d8-skypark d8-skypark-to-cloud-forest d8-s3 d8-s4 d8-s5 d8-s6 d8-s7 d8-s8 d10-s1 d10-s2 d10-s3 d10-s4 d10-lunch-rest d10-to-tanjong d10-tanjong-rest d10-tanjong-dinner d11-ya-kun-breakfast d11-to-sentosa d11-s1 d11-lost-world-lunch d11-uss-afternoon d11-return-vivocity d11-scissors-curry-dinner d12-s1 d12-s2 d12-s3 d12-s4 d12-s5 d12-to-purvis d12-yy-kafei-tea d12-yy-to-chin-chin d12-chin-chin-dinner d12-to-nutmeg d12-s6 d14-s1 d14-to-tiong-bahru d14-yong-tao-hu-lunch d14-s2 d14-s3 d14-to-kek d14-kek-dinner d15-s1 d15-s2 d15-s3 d15-s4 d15-s5 d16-s4 d16-luge d16-s5 d16-s2 d16-s1 d18-oceanarium-to-palawan d16-s3 d16-s6 d16-s7 d16-s8 d16-s9 d17-s1 d17-s2 d17-s3 d17-s4 d18-s1 d18-s2 d18-s3 d18-to-geylang d18-eminent-dinner'.split(' ');
 const app=[...html.matchAll(/<script>([\s\S]*?)<\/script>/g)].at(-1)?.[1];
 assert.equal(typeof app,'string','the inline itinerary application is present');
 new vm.Script(app,{filename:'Sigatravel/index.html'});
@@ -44,23 +45,36 @@ function harness(){
 const checks=[];
 async function check(name,run){await run();checks.push(name)}
 
-await check('undated consecutive days preserve the original attractions with the airport first and Mandai days adjacent',()=>{
- const h=harness();assert.ok(h.trip.days.every((d,i)=>d.dayNumber===i+1&&d.date===null&&d.kind!=='rest'));
- assert.deepEqual([...h.api.allPlaceIds].sort(),[...mappedPlaceIds].sort());
- for(const id of originalPlaceIds)assert.ok(h.api.allPlaceIds.has(id),'original attraction '+id+' stays in the route');
- assert.ok(h.trip.days[0].slots.some(slot=>slot.placeIds.includes('jewel')));
+await check('nineteen undated days retain every place and slot while merging the airport and east coast and keeping Mandai adjacent',()=>{
+ const h=harness();assert.equal(h.trip.days.length,19);assert.ok(h.trip.days.every((d,i)=>d.dayNumber===i+1&&d.date===null&&d.kind!=='rest'));
+ assert.equal(mappedPlaceIds.size,105);assert.deepEqual([...h.api.allPlaceIds].sort(),[...originalPlaceIds].sort());
+ const allSlots=h.trip.days.flatMap(day=>day.slots),slotIds=new Set(allSlots.map(slot=>slot.id));
+ assert.equal(slotIds.size,allSlots.length,'slot IDs remain unique');
+ for(const id of preMergeSlotIds)assert.ok(slotIds.has(id),'pre-merge slot '+id+' stays in the route');
+ assert.equal(allSlots.length,preMergeSlotIds.length+1,'only the airport-to-east-coast transfer is added');
+ const anchors=h.trip.days.map(day=>day.slots.find(slot=>slot.placeIds?.length).placeIds[0]);
+ assert.deepEqual(anchors,['jewel','sheng_siong_649486','ya_kun_vivocity','custom_way_478355767','fort_canning','artscience_museum','marina_south_pier','jurong_lake_gardens','tai_wah_hong_lim','singapore_zoo','rainforest_east','springleaf_prata_garden','botanic_gardens','kranji_rail_entry','kent_ridge','macritchie_start','haw_par_villa','bukit_timah_visitor','bishan']);
+ const first=h.trip.days[0];assert.equal(first.slots.length,12);assert.equal(first.effort,'偏累，晚归');
+ const minutes=value=>value.split(':').reduce((hours,part,index)=>index===0?Number(part)*60:hours+Number(part),0);
+ const firstWindows=first.slots.map(slot=>slot.time.split(/[–—-]/).map(minutes));
+ for(let i=0;i<firstWindows.length;i++){assert.ok(firstWindows[i][1]>firstWindows[i][0],'merged first-day activity has positive duration');if(i)assert.ok(firstWindows[i][0]>=firstWindows[i-1][1],'merged first-day activities do not overlap');}
+ assert.equal(first.slots.find(slot=>slot.id==='d18-eminent-dinner').time,'19:15–20:30');
+ for(const id of ['jewel','slide_t3','east_coast_east_reference','east_coast','marine_cove','east_coast_west_reference','katong','joo_chiat','eminent_frog_porridge'])assert.ok(h.api.dayPlaceIds(first).includes(id),'merged first day keeps '+id);
+ const coast=first.slots.find(slot=>slot.id==='d18-s1');assert.match(coast.name+' '+coast.review,/骑行|分段/);
  const mandaiDays=['singapore_zoo','rainforest_east','bird_paradise'].map(id=>h.trip.days.find(day=>day.slots.some(slot=>slot.placeIds.includes(id))).dayNumber);
- assert.deepEqual(mandaiDays,[6,7,8]);
+ assert.deepEqual(mandaiDays,[10,11,12]);
+ assert.ok(h.trip.days[7].slots.some(slot=>slot.placeIds.includes('jurong_lake_gardens')));
+ assert.ok(h.trip.days[18].slots.some(slot=>slot.placeIds.includes('coney_west_entrance')));
  assert.ok(html.includes('可点“标记已看过”或“取消已看过”，更改会公开同步'));
 });
-await check('amusement and the Day 9 custom label render consistently while geographic names and city filtering stay intact',()=>{
- const h=harness(),day9=h.trip.days.find(day=>day.dayNumber===9),originalDay9=originalTrip.days.find(day=>day.dayNumber===9);
- day9.categoryLabel='小当的一天';
+await check('amusement and the Day 2 custom label render consistently while geographic names and city filtering stay intact',()=>{
+ const h=harness(),day2=h.trip.days.find(day=>day.dayNumber===2),originalDay2=originalTrip.days.find(day=>day.dayNumber===2);
+ assert.equal(day2.categoryLabel,'小当的一天');
  const buttonFor=(nav,n)=>nav.match(new RegExp('<button[^>]*data-day="'+n+'"[\\s\\S]*?<\\/button>'))[0];
- h.api.renderNav();let nav=h.getNode('dayNav').innerHTML,button=buttonFor(nav,9);
+ h.api.renderNav();let nav=h.getNode('dayNav').innerHTML,button=buttonFor(nav,2);
  assert.match(button,/<span class="day-category">小当的一天<\/span>/);
  assert.match(button,/title="[^"]*小当的一天/);assert.match(button,/aria-label="[^"]*小当的一天/);
- assert.equal(day9.kind,'city');assert.equal(day9.theme,originalDay9.theme);assert.equal(day9.region,originalDay9.region);
+ assert.equal(day2.kind,'city');assert.equal(day2.theme,originalDay2.theme);assert.equal(day2.region,originalDay2.region);
  assert.match(html,/data-category="themepark">游乐<\/button>/);
  const amusementDays=h.trip.days.filter(day=>day.kind==='themepark');assert.ok(amusementDays.length);
  for(const day of amusementDays){button=buttonFor(nav,day.dayNumber);assert.match(button,/<span class="day-category">游乐<\/span>/);assert.equal(day.region,originalTrip.days.find(item=>item.dayNumber===day.dayNumber).region)}
@@ -68,9 +82,9 @@ await check('amusement and the Day 9 custom label render consistently while geog
  h.sandbox.state.day='all';h.sandbox.state.category='themepark';h.api.renderTimeline();
  assert.match(h.getNode('timelineHead').innerHTML,/<h2>游乐<\/h2>/);
  assert.deepEqual(Array.from(h.sandbox.visibleDays(),day=>day.dayNumber),amusementDays.map(day=>day.dayNumber));
- h.sandbox.state.category='city';h.api.renderNav();nav=h.getNode('dayNav').innerHTML;button=buttonFor(nav,9);
- assert.ok(h.sandbox.visibleDays().some(day=>day.dayNumber===9));assert.doesNotMatch(button,/class="day-button [^"]*dimmed/);
- h.sandbox.state.query='小当的一天';assert.deepEqual(Array.from(h.sandbox.visibleDays(),day=>day.dayNumber),[9]);
+ h.sandbox.state.category='city';h.api.renderNav();nav=h.getNode('dayNav').innerHTML;button=buttonFor(nav,2);
+ assert.ok(h.sandbox.visibleDays().some(day=>day.dayNumber===2));assert.doesNotMatch(button,/class="day-button [^"]*dimmed/);
+ h.sandbox.state.query='小当的一天';assert.deepEqual(Array.from(h.sandbox.visibleDays(),day=>day.dayNumber),[2]);
 });
 await check('meal badges show named restaurant meals in breakfast-lunch-dinner order and remain accessible',()=>{
  const h=harness(),day=h.trip.days[0];
@@ -124,15 +138,15 @@ await check('explicit named dining references support unmapped restaurant recomm
  ])assert.equal(h.api.scheduledMeal(changed),null);
 });
 await check('a scheduled apartment meal shows lunch only with a confirmed residential address and explicit meal',()=>{
- const h=harness(),day=h.trip.days.find(d=>d.dayNumber===9),meal=day.slots.find(s=>s.mealLocation==='residence');
- assert.equal(h.api.scheduledMeal(meal),'lunch');h.sandbox.state.day=9;h.api.renderNav();
- const button=h.getNode('dayNav').innerHTML.match(/<button[^>]*data-day="9"[\s\S]*?<\/button>/)[0];
+ const h=harness(),day=h.trip.days.find(d=>d.dayNumber===2),meal=day.slots.find(s=>s.mealLocation==='residence');
+ assert.equal(h.api.scheduledMeal(meal),'lunch');h.sandbox.state.day=2;h.api.renderNav();
+ const button=h.getNode('dayNav').innerHTML.match(/<button[^>]*data-day="2"[\s\S]*?<\/button>/)[0];
  assert.match(button,/<span class="day-meals"[^>]*><span>午<\/span><span>晚<\/span>/);
  for(const changed of [{...meal,mealLocation:undefined},{...meal,meal:undefined},{...meal,meal:'afternoon-tea'},{...meal,placeIds:[]},{...meal,placeIds:['nanyang_cc']},{...meal,time:'时间待安排'},{...meal,dynamic:true}])assert.equal(h.api.scheduledMeal(changed),null);
  h.trip.places.floravale_lunch_648361.postalCode='';assert.equal(h.api.scheduledMeal(meal),null);
 });
 await check('actual itinerary badges include only named restaurant meals on their assigned days',()=>{
- const h=harness(),expected={2:'午晚',3:'午晚',5:'早午晚',7:'晚',8:'早',9:'午晚',10:'晚',13:'晚',14:'早午晚',15:'晚',16:'午晚',20:'晚'};
+ const h=harness(),expected={1:'晚',2:'午晚',3:'早午晚',5:'午晚',7:'午晚',9:'早午晚',11:'晚',12:'早',13:'晚',15:'晚',16:'晚',17:'午晚'};
  for(const day of h.trip.days)assert.equal(Array.from(h.api.mealsForDay(day),meal=>meal.short).join(''),expected[day.dayNumber]||'','Day '+day.dayNumber);
 });
 await check('empty meal summaries render no blank or invented meal paragraph',()=>{

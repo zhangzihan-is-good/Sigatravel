@@ -65,6 +65,10 @@ try {
   await test('initial progress is empty and the static allowlist matches the current itinerary', async () => {
     const result = await api('/api/progress'); assert.equal(result.status, 200); assert.equal(result.body.totalPlaces, expectedStatic); assert.deepEqual(result.body.visited, []);
     assert.equal(result.headers.get('cache-control'), 'no-store'); assert.equal(result.body.revision, 0);
+    assert.deepEqual([...planDays], Array.from({ length: 19 }, (_, index) => index + 1));
+    const firstDay = testing.PLAN.days[0];
+    for (const placeId of ['jewel', 'slide_t3', 'east_coast', 'katong', 'joo_chiat', 'eminent_frog_porridge']) assert.ok(firstDay.placeIds.includes(placeId), placeId + ' stays in the combined first day');
+    assert.deepEqual(['sheng_siong_649486', 'universal_studios', 'custom_way_478355767', 'fort_canning', 'artscience_museum', 'marina_south_pier'].map(id => testing.PLAN.days.find(day => day.placeIds.includes(id)).dayNumber), [2, 3, 4, 5, 6, 7]);
   });
   await test('the twenty-day migration preserves saved places, visits and revision while moving the old airport day', async () => {
     const fixture = new DatabaseSync(':memory:');
@@ -240,6 +244,78 @@ try {
       for (const table of ['custom_places', 'visits', 'progress_state']) assert.equal(fixture.prepare('SELECT COUNT(*) AS c FROM ' + table).get().c, 0, table + ' remains empty');
     } finally { fixture.close(); }
   });
+  await test('nineteen-day order merges both first-day routes and preserves all saved places, chains and visit timestamps', async () => {
+    const fixture = new DatabaseSync(':memory:');
+    try {
+      fixture.exec('PRAGMA foreign_keys = ON');
+      const migration = '0010_nineteen_day_order.sql';
+      assert.ok(migrationNames.includes(migration), 'the nineteen-day order migration is appended');
+      for (const name of migrationNames.filter(name => name < migration)) fixture.exec(readFileSync(resolve(root, 'drizzle', name), 'utf8'));
+      const newDayByOld = new Map([[1, 1], [2, 5], [3, 7], [4, 8], [5, 9], [6, 10], [7, 11], [8, 12], [9, 2], [10, 13], [11, 14], [12, 6], [13, 15], [14, 3], [15, 16], [16, 17], [17, 18], [18, 4], [19, 19], [20, 1]]);
+      const originalAnchors = ['jewel', 'fort_canning', 'custom_way_45098520', 'jurong_lake_gardens', 'tai_wah_hong_lim', 'singapore_zoo', 'rainforest_east', 'bird_paradise', 'sheng_siong_649486', 'orchard', 'kranji_rail_entry', 'artscience_museum', 'kent_ridge', 'universal_studios', 'macritchie_start', 'tiong_bahru_yong_tao_hu', 'bukit_timah_visitor', 'custom_way_478355767', 'bishan', 'eminent_frog_porridge'];
+      const timestamp = '2026-12-26T01:02:03.000Z';
+      const insertSql = 'INSERT INTO custom_places (id, name, lat, lng, kind, day_number, after_place_id, source_url, osm_type, osm_id, added_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)';
+      const insert = fixture.prepare(insertSql);
+      for (let oldDay = 1; oldDay <= 20; oldDay++) {
+        const nodeId = String(96000000 + oldDay), wayId = String(97000000 + oldDay), savedId = 'custom_node_' + nodeId;
+        insert.run(savedId, 'Saved restaurant on old day ' + oldDay, 1.25 + oldDay / 1000, 103.8 + oldDay / 1000, 'restaurant', oldDay, originalAnchors[oldDay - 1], 'https://www.openstreetmap.org/node/' + nodeId, 'node', nodeId, timestamp);
+        insert.run('custom_way_' + wayId, 'Chained stop on old day ' + oldDay, 1.26 + oldDay / 1000, 103.81 + oldDay / 1000, 'attraction', oldDay, savedId, 'https://www.openstreetmap.org/way/' + wayId, 'way', wayId, `2026-12-26T01:03:${String(oldDay).padStart(2, '0')}.000Z`);
+        fixture.prepare('INSERT INTO visits (place_id, visited_at) VALUES (?, ?)').run(savedId, `2026-12-26T02:00:${String(oldDay).padStart(2, '0')}.000Z`);
+      }
+      insert.run('custom_relation_98000001', 'Deep chained airport stop', 1.36, 103.99, 'attraction', 1, 'custom_way_97000001', 'https://www.openstreetmap.org/relation/98000001', 'relation', '98000001', timestamp);
+      insert.run('custom_node_98000002', 'Unanchored East Coast stop', 1.30, 103.92, 'restaurant', 20, null, 'https://www.openstreetmap.org/node/98000002', 'node', '98000002', timestamp);
+      for (const placeId of ['jewel', 'eminent_frog_porridge', 'fort_canning', 'custom_relation_98000001']) fixture.prepare('INSERT INTO visits (place_id, visited_at) VALUES (?, ?)').run(placeId, timestamp);
+      fixture.prepare('INSERT INTO progress_state (id, revision, updated_at) VALUES (1, ?, ?)').run(53, timestamp);
+      fixture.prepare('INSERT INTO search_cache (cache_key, payload, expires_at) VALUES (?, ?, ?)').run('old_twenty_day_order', '{"suggestedDay":20}', now + 100000);
+      fixture.prepare('INSERT INTO search_results (id, query_key, kind, payload, expires_at, created_at) VALUES (?, ?, ?, ?, ?, ?)').run('old_twenty_day_result', 'old_twenty_day_order', 'restaurant', '{"suggestedDay":20}', now + 100000, timestamp);
+      const before = fixture.prepare('SELECT * FROM custom_places ORDER BY id').all();
+      const visits = fixture.prepare('SELECT * FROM visits ORDER BY place_id').all();
+      const columns = fixture.prepare('PRAGMA table_info(custom_places)').all();
+      fixture.exec(readFileSync(resolve(root, 'drizzle', migration), 'utf8'));
+      const after = fixture.prepare('SELECT * FROM custom_places ORDER BY id').all();
+      assert.deepEqual(after.map(row => ({ ...row })), before.map(row => ({ ...row, day_number: newDayByOld.get(row.day_number) })));
+      assert.equal(after.length, 42, 'every old day, chained row and unanchored row survives');
+      assert.equal(new Set(after.map(row => row.day_number)).size, 19, 'only the requested two days merge');
+      assert.equal(after.filter(row => row.day_number === 1).length, 6, 'saved airport and East Coast rows now share Day 1');
+      for (let oldDay = 1; oldDay <= 20; oldDay++) {
+        const first = after.find(row => row.id === 'custom_node_' + (96000000 + oldDay));
+        const chained = after.find(row => row.id === 'custom_way_' + (97000000 + oldDay));
+        assert.equal(first.after_place_id, originalAnchors[oldDay - 1]);
+        assert.equal(chained.after_place_id, first.id); assert.equal(chained.day_number, first.day_number);
+      }
+      assert.deepEqual(fixture.prepare('SELECT * FROM visits ORDER BY place_id').all(), visits);
+      assert.deepEqual(fixture.prepare('PRAGMA table_info(custom_places)').all(), columns);
+      assert.deepEqual(fixture.prepare('PRAGMA foreign_key_check').all(), []);
+      assert.equal(fixture.prepare('PRAGMA integrity_check').get().integrity_check, 'ok');
+      const indexes = fixture.prepare('PRAGMA index_list(custom_places)').all();
+      assert.equal(indexes.length, 1); assert.equal(indexes[0].unique, 1); assert.equal(indexes[0].origin, 'pk');
+      assert.equal(fixture.prepare("SELECT COUNT(*) AS c FROM sqlite_master WHERE type='table' AND name='custom_places_v3'").get().c, 0);
+      const revision = fixture.prepare('SELECT * FROM progress_state').get();
+      assert.equal(revision.revision, 54); assert.notEqual(revision.updated_at, timestamp);
+      assert.match(revision.updated_at, /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}\.\d{3}Z$/);
+      for (const table of ['search_cache', 'search_results']) assert.equal(fixture.prepare('SELECT COUNT(*) AS c FROM ' + table).get().c, 0);
+      const insertAfter = fixture.prepare(insertSql);
+      const extraRow = ['custom_node_98000003', 'Invalid new Day 20 stop', 1.30, 103.92, 'restaurant', 20, null, 'https://www.openstreetmap.org/node/98000003', 'node', '98000003', timestamp];
+      assert.throws(() => insertAfter.run(...extraRow), /CHECK constraint failed/);
+      extraRow[5] = 0; assert.throws(() => insertAfter.run(...extraRow), /CHECK constraint failed/);
+      extraRow[5] = 19; insertAfter.run(...extraRow);
+      assert.equal(fixture.prepare('SELECT day_number FROM custom_places WHERE id = ?').get(extraRow[0]).day_number, 19);
+      assert.throws(() => insertAfter.run(...extraRow), /UNIQUE constraint failed/);
+    } finally { fixture.close(); }
+  });
+  await test('nineteen-day migration leaves an unused database unseeded and enforces the nineteen-day limit', async () => {
+    const fixture = new DatabaseSync(':memory:');
+    try {
+      fixture.exec('PRAGMA foreign_keys = ON');
+      const migration = '0010_nineteen_day_order.sql';
+      for (const name of migrationNames.filter(name => name < migration)) fixture.exec(readFileSync(resolve(root, 'drizzle', name), 'utf8'));
+      fixture.exec(readFileSync(resolve(root, 'drizzle', migration), 'utf8'));
+      for (const table of ['custom_places', 'visits', 'progress_state', 'search_cache', 'search_results']) assert.equal(fixture.prepare('SELECT COUNT(*) AS c FROM ' + table).get().c, 0, table + ' remains empty');
+      assert.deepEqual(fixture.prepare('PRAGMA foreign_key_check').all(), []);
+      const insert = fixture.prepare('INSERT INTO custom_places (id, name, lat, lng, kind, day_number, after_place_id, source_url, osm_type, osm_id, added_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)');
+      assert.throws(() => insert.run('custom_node_99000001', 'Invalid Day 20', 1.3, 103.9, 'restaurant', 20, null, 'https://www.openstreetmap.org/node/99000001', 'node', '99000001', '2026-12-26T00:00:00.000Z'), /CHECK constraint failed/);
+    } finally { fixture.close(); }
+  });
   await test('promoted formal stops retain their original place IDs for shared marking without candidate rows', async () => {
     for (const placeId of ['custom_way_45098520', 'custom_way_478355767']) {
       assert.ok(testing.PLAN.places[placeId], placeId + ' is a formal itinerary place');
@@ -399,7 +475,7 @@ try {
     assert.ok((await api('/api/places')).body.places.some(place => place.id === placeId && place.dayNumber === airportDay));
     assert.equal((await api('/api/progress', { placeId })).status, 200);
     assert.equal((await api('/api/progress', { placeId }, undefined, 'DELETE')).status, 200);
-    assert.equal((await api('/api/places', { searchResultId: restaurantResult.id, kind: 'restaurant', dayNumber: 21, afterPlaceId: null })).status, 400);
+    assert.equal((await api('/api/places', { searchResultId: restaurantResult.id, kind: 'restaurant', dayNumber: 20, afterPlaceId: null })).status, 400);
   });
   await test('query validation rejects empty/oversized/type-invalid searches before upstream calls', async () => {
     assert.equal((await api('/api/search?q=x')).status, 400); assert.equal((await api('/api/search?q=' + 'x'.repeat(101))).status, 400);
