@@ -46,17 +46,17 @@
     {
       "item": "核对万礼动物园与河川生态园门票、展示和亚马孙河探索条件",
       "leadDays": 7,
-      "dayNumber": 8
+      "dayNumber": 7
     },
     {
       "item": "确认雨林探险园东西两区开放与选做活动条件",
       "leadDays": 7,
-      "dayNumber": 9
+      "dayNumber": 8
     },
     {
       "item": "确认飞禽公园、夜间动物园票务与游园时段",
       "leadDays": 7,
-      "dayNumber": 10
+      "dayNumber": 9
     },
     {
       "item": "核对Future World时段票、双温室维护日与夜间活动封区",
@@ -303,10 +303,10 @@
       "dayNumber": 2,
       "date": null,
       "weekday": "",
-      "theme": "升菘购物、公寓午饭、南洋CC与NTU",
-      "region": "裕廊西 · 南洋理工大学 · 诺维娜",
+      "theme": "升菘购物、公寓午饭、NTU与Nutmeg之夜",
+      "region": "裕廊西 · NTU · 诺维娜 · Purvis Street",
       "kind": "city",
-      "effort": "适中",
+      "effort": "适中，晚间安排",
       "distanceNote": "上午购物与公寓午饭，下午先南洋CC再到NTU；16:15左右返城，保留18:00叻沙晚餐。",
       "slots": [
         {
@@ -474,12 +474,43 @@
           "lat": 1.3171615,
           "lng": 103.8436059,
           "meal": "dinner"
+        },
+        {
+          "id": "d12-to-nutmeg",
+          "name": "从United Square前往Nutmeg & Clove",
+          "time": "19:00–19:45",
+          "period": "evening",
+          "review": "叻沙用餐结束后前往Purvis Street酒吧，预留公共交通或出租车、步行和找入口的缓冲。",
+          "mapRole": "event",
+          "placeIds": [],
+          "photo": null,
+          "rating": null,
+          "needsBooking": false,
+          "leadDays": 0
+        },
+        {
+          "id": "d12-s6",
+          "name": "Nutmeg & Clove · 酒吧之夜",
+          "time": "19:45–21:15",
+          "period": "evening",
+          "review": "叻沙晚餐后前往Purvis Street的Nutmeg & Clove，安排19:45–21:15；日期确定后通过官方入口核对订位。翌日仍有环球影城行程，适时回酒店休息。",
+          "mapRole": "poi",
+          "placeIds": [
+            "nutmeg_clove"
+          ],
+          "photo": null,
+          "rating": null,
+          "needsBooking": true,
+          "leadDays": 0,
+          "lat": 1.29674,
+          "lng": 103.8552
         }
       ],
       "tips": [
         "升菘使用649486的Jalan Bahar分店；公寓使用648361对应的234 Westwood Avenue楼栋。购物后带好物品，按实际到访入口前往公寓午饭。",
         "南洋CC先于NTU：13:30–14:15到CC，14:45–16:15游览NTU蜂巢及公共空间。校园教学、办公、实验室及受控楼层按现场限制。",
-        "16:15左右从NTU离开，预留至18:00的返城时间，晚上保留United Square #01-K1的328叻沙。交通是人工规划估计，实际按当天导航；不要拖到门店最后点单才抵达。"
+        "16:15左右从NTU离开，预留至18:00的返城时间，晚上保留United Square #01-K1的328叻沙。交通是人工规划估计，实际按当天导航；不要拖到门店最后点单才抵达。",
+        "叻沙晚餐后19:00–19:45前往Nutmeg & Clove，19:45–21:15慢饮；酒吧现从原Day 16移至本日。翌日Day 3有08:15怡丰城早餐和环球影城游玩，适时返酒店。"
       ],
       "dining": [],
       "mealStatus": "午餐：648361公寓（234 Westwood Avenue），11:30–13:00；晚餐：原United Square的328加东叻沙（101 Thomson Road，#01-K1），18:00–19:00。",
@@ -489,8 +520,8 @@
       "dayNumber": 3,
       "date": null,
       "weekday": "",
-      "theme": "环球影城与怡丰城美食",
-      "region": "怡丰城 · 圣淘沙",
+      "theme": "环球影城与丹戎海滩晚餐",
+      "region": "圣淘沙 · 怡丰城",
       "kind": "themepark",
       "effort": "偏累，晚归",
       "distanceNote": "",
@@ -567,7 +598,7 @@
           "name": "Universal Studios Singapore · 下午游玩",
           "time": "13:30–18:00",
           "period": "noon",
-          "review": "午餐后继续园内开放项目与主题区，按排队、天气和实际闭园时间安排，18:00左右预留离园返回怡丰城。",
+          "review": "下午继续在环球影城游玩；18:00离园后前往丹戎海滩的Tanjong Beach Club晚餐，按实际排队与已确认订位预留转场。",
           "mapRole": "poi",
           "placeIds": [
             "universal_studios"
@@ -581,10 +612,10 @@
         },
         {
           "id": "d11-return-vivocity",
-          "name": "离开环球影城，返回怡丰城",
+          "name": "从环球影城前往丹戎海滩餐厅",
           "time": "18:00–18:45",
           "period": "evening",
-          "review": "按实际离园时间返回VivoCity，留出岛内交通与找餐厅的缓冲。",
+          "review": "按当天岛内交通或出租车前往120 Tanjong Beach Walk，预留换乘、步行与找餐区的缓冲。",
           "mapRole": "event",
           "placeIds": [],
           "photo": null,
@@ -593,31 +624,31 @@
           "leadDays": 0
         },
         {
-          "id": "d11-scissors-curry-dinner",
-          "name": "怡丰城剪刀剪咖喱饭 · 晚餐",
+          "id": "d10-tanjong-dinner",
+          "name": "Tanjong Beach Club · 海滩晚餐",
           "time": "18:45–19:45",
           "period": "evening",
-          "review": "在VivoCity B2-23A的美芝律剪刀剪咖喱饭吃晚餐，按菜单自选咖喱饭与配菜；这是怡丰城分店。",
+          "review": "环球影城结束后前往Tanjong Beach Club普通餐饮区吃海滩晚餐；18:45–19:45保留约一小时，订位时确认厨房最后点单。周一至周四20:00闭店，按店方确认时段用餐。",
           "mapRole": "poi",
           "placeIds": [
-            "scissors_cut_vivocity"
+            "tanjong_beach_club"
           ],
           "photo": null,
           "rating": null,
-          "needsBooking": false,
+          "needsBooking": true,
           "leadDays": 0,
-          "lat": 1.2643743,
-          "lng": 103.8220879,
-          "meal": "dinner"
+          "meal": "dinner",
+          "lat": 1.2433821,
+          "lng": 103.8280275
         }
       ],
       "tips": [
         "实际营业时间、项目维护与排队影响很大，10:00–18:00仅为全天游玩窗口。当天不再赶海洋馆；海滩和夜间演出放在Day 12。",
-        "早餐先在怡丰城亚坤吃，环球影城结束后再回怡丰城吃咖喱饭；不为用餐中途离岛再返园。若离园较晚，晚餐窗口相应顺延，并先确认餐厅当天营业。",
+        "早餐先在怡丰城亚坤吃；全天在环球影城游玩，18:00离园后直接去丹戎海滩餐厅晚餐。怡丰城剪刀剪咖喱饭已改到Day 4午餐。Tanjong餐厅须提前确认席位、营业及最后点单，尤其周一至周四20:00闭店。",
         "12:15–13:30留给失落的世界区两家午餐，园内就餐后继续游玩。餐厅营业和菜单到园后查看官方App或现场公告，排队时间计入午餐窗口。Discovery地图使用食阁建筑范围点，Fossil Fuels使用失落的世界区参考点，按园内地图和招牌寻找实际入口。"
       ],
       "dining": [],
-      "mealStatus": "早餐：怡丰城亚坤（B2-K28）；午餐：失落的世界区Discovery Food Court＋Fossil Fuels热狗；晚餐：怡丰城美芝律剪刀剪咖喱饭（B2-23A）。"
+      "mealStatus": "早餐：怡丰城亚坤；午餐：园内Discovery Food Court＋Fossil Fuels；晚餐：Tanjong Beach Club，18:45–19:45。"
     },
     {
       "dayNumber": 4,
@@ -696,11 +727,42 @@
           "lng": 103.8442306
         },
         {
+          "id": "d4-to-vivocity-lunch",
+          "name": "从佛牙寺前往怡丰城",
+          "time": "11:00–11:30",
+          "period": "noon",
+          "review": "按当天地铁或出租车路线前往VivoCity，进入B2寻找B2-23A店铺。",
+          "mapRole": "event",
+          "placeIds": [],
+          "photo": null,
+          "rating": null,
+          "needsBooking": false,
+          "leadDays": 0
+        },
+        {
+          "id": "d11-scissors-curry-dinner",
+          "name": "怡丰城剪刀剪咖喱饭 · 午餐",
+          "time": "11:30–12:15",
+          "period": "noon",
+          "review": "从牛车水转来怡丰城B2-23A的美芝律剪刀剪咖喱饭吃午餐，确认分店与当天营业；下午还安排白兰阁街虾面，可少量分享。",
+          "mapRole": "poi",
+          "placeIds": [
+            "scissors_cut_vivocity"
+          ],
+          "photo": null,
+          "rating": null,
+          "needsBooking": false,
+          "leadDays": 0,
+          "lat": 1.2643743,
+          "lng": 103.8220879,
+          "meal": "lunch"
+        },
+        {
           "id": "d4-to-little-india",
-          "name": "从佛牙寺一带转往小印度",
-          "time": "11:00–11:45",
+          "name": "从怡丰城转往小印度",
+          "time": "12:15–13:00",
           "period": "morning",
-          "review": "佛牙寺参观后前往小印度，留出公共交通、候车和步行时间；本日午餐改在后续Beach Road的白兰阁街虾面。",
+          "review": "午餐后按当天导航转往小印度，预留地铁、步行和找出口时间。",
           "mapRole": "event",
           "placeIds": [],
           "photo": null,
@@ -711,7 +773,7 @@
         {
           "id": "d4-s3",
           "name": "小印度",
-          "time": "11:45–12:45",
+          "time": "13:00–14:00",
           "period": "noon",
           "review": "小印度，街区步行与建筑观察。",
           "mapRole": "poi",
@@ -728,7 +790,7 @@
         {
           "id": "d4-s4",
           "name": "前往Beach Road白兰阁街虾面",
-          "time": "12:45–13:15",
+          "time": "14:00–14:30",
           "period": "noon",
           "review": "从小印度前往243 Beach Road，预留公共交通或步行、过街及找店缓冲。",
           "mapRole": "event",
@@ -740,10 +802,10 @@
         },
         {
           "id": "d4-blanco-prawn-lunch",
-          "name": "白兰阁街虾面 · 午餐",
-          "time": "13:15–14:15",
+          "name": "白兰阁街虾面 · 下午加餐",
+          "time": "14:30–15:15",
           "period": "noon",
-          "review": "到243 Beach Road #01-01的Blanco Court Prawn Mee吃虾面，可按当天菜单选择汤面、干面或配料。店铺参考资料列周二休息，实际营业与供应出发前复核；餐后步行接苏丹回教堂与甘榜格南。",
+          "review": "在243 Beach Road原店吃虾面加餐，按食量选小份或分享；参考资料列周二休息，出发前核对。",
           "mapRole": "poi",
           "placeIds": [
             "blanco_court_prawn_mee"
@@ -752,16 +814,16 @@
           "rating": null,
           "needsBooking": false,
           "leadDays": 0,
-          "meal": "lunch",
+          "meal": "afternoon-tea",
           "lat": 1.3001978,
           "lng": 103.8595808
         },
         {
           "id": "d4-blanco-to-sultan",
           "name": "步行前往苏丹回教堂",
-          "time": "14:15–14:30",
+          "time": "15:15–15:30",
           "period": "noon",
-          "review": "午餐后前往苏丹回教堂一带；十五分钟为含过街和找入口的规划缓冲。",
+          "review": "加餐后前往苏丹回教堂一带；十五分钟为含过街和找入口的规划缓冲。",
           "mapRole": "event",
           "placeIds": [],
           "photo": null,
@@ -772,7 +834,7 @@
         {
           "id": "d4-s5",
           "name": "苏丹回教堂",
-          "time": "14:30–15:15",
+          "time": "15:30–16:15",
           "period": "noon",
           "review": "苏丹回教堂，按游客时段参观；周五改为外观或调换整天。",
           "mapRole": "poi",
@@ -789,7 +851,7 @@
         {
           "id": "d4-s6",
           "name": "甘榜格南店屋街区",
-          "time": "15:15–17:00",
+          "time": "16:15–17:00",
           "period": "noon",
           "review": "甘榜格南店屋街区。",
           "mapRole": "poi",
@@ -856,10 +918,11 @@
         "这是街区较集中的一天，若更喜欢慢逛，可另加休整日拆成两天。",
         "黄亚细晚餐安排在18:45，官网当前最后点单20:30；若街区游览延误，先确认能否及时抵店。",
         "大华早餐安排在07:30–08:20，选择531A Upper Cross Street二楼#02-16的芳林店；官网列周一休息。日期确定后若Day 4为周一，单独调换这顿早餐到营业日，并同步重排首站交通。酒店到芳林的时间为人工规划估计，需比原牛车水安排更早出发。",
-        "芳林巴刹（531A Upper Cross Street）与老巴刹（18 Raffles Quay）不同；本日保留芳林与大华早餐，老巴刹晚餐已安排在Day 7。白兰阁街虾面参考资料列周二休息，日期确定后核对该餐的营业日。"
+        "芳林巴刹（531A Upper Cross Street）与老巴刹（18 Raffles Quay）不同；本日保留芳林与大华早餐，老巴刹晚餐已安排在Day 6。白兰阁街虾面参考资料列周二休息，日期确定后核对该餐的营业日。",
+        "午餐安排怡丰城剪刀剪咖喱饭，再转往小印度；白兰阁街虾面改为下午加餐，按食量少量品尝，给晚餐留胃口。各段转场为规划估计，按实际交通调整。"
       ],
       "dining": [],
-      "mealStatus": "早餐：芳林巴刹内大华肉脞面；午餐：白兰阁街虾面（243 Beach Road）；晚餐：黄亚细肉骨茶仰光路店（208 Rangoon Road）。"
+      "mealStatus": "早餐：芳林巴刹内大华肉脞面；午餐：怡丰城剪刀剪咖喱饭11:30–12:15；下午加餐：白兰阁街虾面14:30–15:15，可小份分享；晚餐：仰光路黄亚细肉骨茶。"
     },
     {
       "dayNumber": 5,
@@ -1107,7 +1170,7 @@
         }
       ],
       "tips": [
-        "Jigger & Pony安排在克拉码头与松发晚餐之后，计划19:00–20:30；具体日期确定后通过官方入口订位，当前尚未预订。翌日Day 6于07:30从植物园开始，晚间适时回酒店休息。",
+        "Jigger & Pony安排在克拉码头与松发晚餐之后，计划19:00–20:30；具体日期确定后通过官方入口订位，当前尚未预订。翌日Day 6于07:00从中峇鲁酿豆腐早餐开始，晚间适时回酒店休息。",
         "午餐选90 Stamford Road #01-73的SMU Ayam Taliwang分店，随后到Fortune Centre二楼#02-08吃一家人甜品。甜品是下午加餐，不替代正餐；周二休息，确定日期后若Day 5为周二，应把甜品移到有空档的非周二城市日，并复核门店当日公告。各段步行时间为规划预留，排队较长时优先保证后续转场。",
         "松发选择11 New Bridge Road #01-01店。17:30–18:30是计划用餐窗口，现场可能排队；若等位较长，优先保证后续酒吧已确认的订位时间，必要时提前结束河畔散步。"
       ],
@@ -1118,178 +1181,43 @@
       "dayNumber": 6,
       "date": null,
       "weekday": "",
-      "theme": "植物园、乌节路与本土设计",
-      "region": "植物园 · 乌节路",
-      "kind": "city",
-      "effort": "适中",
-      "distanceNote": "",
-      "slots": [
-        {
-          "id": "d6-s1",
-          "name": "新加坡植物园主园",
-          "time": "07:30–09:00",
-          "period": "morning",
-          "review": "新加坡植物园主园，湖泊、林荫与草坪。",
-          "mapRole": "poi",
-          "placeIds": [
-            "botanic_gardens"
-          ],
-          "photo": null,
-          "rating": null,
-          "needsBooking": false,
-          "leadDays": 0,
-          "lat": 1.3146697,
-          "lng": 103.8160569
-        },
-        {
-          "id": "d6-s2",
-          "name": "国家兰花园",
-          "time": "09:00–11:00",
-          "period": "morning",
-          "review": "国家兰花园；属于独立收费区域，可按兴趣决定是否购票。",
-          "mapRole": "poi",
-          "placeIds": [
-            "orchid_garden"
-          ],
-          "photo": null,
-          "rating": null,
-          "needsBooking": false,
-          "leadDays": 0,
-          "lat": 1.3116261,
-          "lng": 103.814778
-        },
-        {
-          "id": "d6-s3",
-          "name": "乌节路逛街与室内休息",
-          "time": "14:00–15:00",
-          "period": "noon",
-          "review": "保留乌节路街景、商场与室内休息时间。",
-          "mapRole": "poi",
-          "placeIds": [
-            "orchard"
-          ],
-          "photo": null,
-          "rating": null,
-          "needsBooking": false,
-          "leadDays": 0,
-          "lat": 1.303807,
-          "lng": 103.8335805
-        },
-        {
-          "id": "d6-s4",
-          "name": "Design Orchard · DORS本土设计集合店",
-          "time": "15:00–16:00",
-          "period": "noon",
-          "review": "前往250 Orchard Road的Design Orchard L1，逛DORS本土设计、服饰与生活方式品牌集合店；免费入店浏览，购物自选。",
-          "mapRole": "poi",
-          "placeIds": [
-            "design_orchard"
-          ],
-          "photo": null,
-          "rating": null,
-          "needsBooking": false,
-          "leadDays": 0,
-          "lat": 1.3020646,
-          "lng": 103.8379316
-        },
-        {
-          "id": "d6-to-feng-food",
-          "name": "步行前往高岛屋B2 Food Hall",
-          "time": "16:00–16:15",
-          "period": "noon",
-          "review": "从Design Orchard前往391 Orchard Road高岛屋，进入B2 Food Hall寻找Feng Food Express招牌；地图定位为百货商场参考点。",
-          "mapRole": "event",
-          "placeIds": [],
-          "photo": null,
-          "rating": null,
-          "needsBooking": false,
-          "leadDays": 0
-        },
-        {
-          "id": "d6-feng-food-snack",
-          "name": "豐富 Feng Food Express（高岛屋）· 下午加餐",
-          "time": "16:15–16:45",
-          "period": "noon",
-          "review": "在高岛屋B2 Food Hall的Feng Food Express外带档口吃下午加餐，可按当天供应选择截图中的花生冰淇淋卷；现做甜品拿到后及时吃。",
-          "mapRole": "poi",
-          "placeIds": [
-            "feng_food_express_takashimaya"
-          ],
-          "photo": null,
-          "rating": null,
-          "needsBooking": false,
-          "leadDays": 0,
-          "meal": "afternoon-tea",
-          "lat": 1.3025211,
-          "lng": 103.8353202
-        },
-        {
-          "id": "d6-s5",
-          "name": "继续乌节路散步与休息",
-          "time": "16:45–17:00",
-          "period": "noon",
-          "review": "按兴趣继续周边街区或商场，给次日徒步保留体力。",
-          "mapRole": "poi",
-          "placeIds": [
-            "orchard"
-          ],
-          "photo": null,
-          "rating": null,
-          "needsBooking": false,
-          "leadDays": 0,
-          "lat": 1.303807,
-          "lng": 103.8335805
-        },
-        {
-          "id": "d6-to-da-shi-jia",
-          "name": "从乌节路步行前往Killiney Road大食家",
-          "time": "17:00–17:30",
-          "period": "evening",
-          "review": "从乌节路商场一带前往89 Killiney Road，预留步行与到店等候时间。",
-          "mapRole": "event",
-          "placeIds": [],
-          "photo": null,
-          "rating": null,
-          "needsBooking": false,
-          "leadDays": 0
-        },
-        {
-          "id": "d6-da-shi-jia-dinner",
-          "name": "大食家大大大虾面 · 晚餐",
-          "time": "17:30–18:30",
-          "period": "evening",
-          "review": "到89 Killiney Road原店吃虾面，也可按当天菜单选择炒大虾白米粉；堂食营业时段出发前向店方确认。",
-          "mapRole": "poi",
-          "placeIds": [
-            "da_shi_jia_killiney"
-          ],
-          "photo": null,
-          "rating": null,
-          "needsBooking": false,
-          "leadDays": 0,
-          "lat": 1.2984644,
-          "lng": 103.8390932,
-          "meal": "dinner"
-        }
-      ],
-      "tips": [
-        "植物园主园免费，截图中的收费不能理解为整座植物园门票。",
-        "截图中的豐富台湾小吃对应高岛屋B2 Food Hall的Feng Food Express；按招牌找档口，地图仅定位到百货商场参考点。当前到店报道营业时段须临行复核；这里作为下午加餐，不计作早、午或晚正餐。",
-        "大食家安排在乌节路和Design Orchard之后，下午甜品可少量品尝，为17:30晚餐留胃口；堂食时段请临行向店方复核。"
-      ],
-      "dining": [],
-      "mealStatus": "下午加餐：高岛屋B2 Food Hall的豐富 Feng Food Express；晚餐：大食家大大大虾面（89 Killiney Road，239534），17:30–18:30。"
-    },
-    {
-      "dayNumber": 7,
-      "date": null,
-      "weekday": "",
       "theme": "滨海南码头、市政区、海湾地标与老巴刹晚餐",
       "region": "滨海南码头 · 市政区 · 滨海湾 · 老巴刹",
       "kind": "city",
       "effort": "偏累，晚归",
       "distanceNote": "",
       "slots": [
+        {
+          "id": "d14-yong-tao-hu-lunch",
+          "name": "中峇鲁酿豆腐（Eng Hoon Street）· 早餐",
+          "time": "07:00–07:45",
+          "period": "morning",
+          "review": "到56 Eng Hoon Street #01-46中峇鲁原店吃酿豆腐早餐，官网列07:00开门；07:45后前往滨海南码头，建议按当天导航选择能及时抵达的交通。",
+          "mapRole": "poi",
+          "placeIds": [
+            "tiong_bahru_yong_tao_hu"
+          ],
+          "photo": null,
+          "rating": null,
+          "needsBooking": false,
+          "leadDays": 0,
+          "lat": 1.2839675,
+          "lng": 103.8340337,
+          "meal": "breakfast"
+        },
+        {
+          "id": "d14-to-tiong-bahru",
+          "name": "从中峇鲁前往滨海南码头",
+          "time": "07:45–08:30",
+          "period": "morning",
+          "review": "用餐后前往31 Marina Coastal Drive，45分钟含找入口缓冲；出租车较稳妥，公共交通需按当日导航确认。",
+          "mapRole": "event",
+          "placeIds": [],
+          "photo": null,
+          "rating": null,
+          "needsBooking": false,
+          "leadDays": 0
+        },
         {
           "id": "d2-marina-south-pier",
           "name": "滨海南码头 · 早晨看海",
@@ -1470,15 +1398,15 @@
         }
       ],
       "tips": [
-        "08:30先去滨海南码头看海，再按09:15–10:00预留的地铁和步行时间返回市政区。公共通行区域以现场指示为准；这段停留不包含离岛船程，二楼海事展览馆也有独立开放日历。",
+        "07:00先在中峇鲁酿豆腐吃早餐，再于07:45–08:30转往滨海南码头；码头看海仍保留08:30–09:15，之后返回市政区。公共通行区域按现场指示，码头停留不含离岛船程；海事展览馆另有开放日历。",
         "本日19:45在老巴刹吃晚餐，工作日也能衔接19:00开始的沙爹街；大厅营业不代表所有摊位全天营业，按现场摊位选餐。"
       ],
       "dining": [],
-      "mealStatus": "午餐可选National Kitchen by Violet Oon（国家美术馆内）；晚餐：老巴刹，19:45–20:45。",
-      "effortNote": "08:30从码头开始，白天含美术馆、海湾步行及观景轮，19:45再到老巴刹晚餐，整体时段较长；按体力利用室内参观和转场间隙休息。"
+      "mealStatus": "早餐：中峇鲁酿豆腐（56 Eng Hoon Street #01-46）07:00–07:45；午餐可选国家美术馆内National Kitchen by Violet Oon；晚餐：老巴刹19:45–20:45。",
+      "effortNote": "07:00从中峇鲁早餐开始，之后码头、市政区和海湾地标串联至20:45老巴刹晚餐，出门时间较长；公共交通含步行，按体力利用馆内休息时间。"
     },
     {
-      "dayNumber": 8,
+      "dayNumber": 7,
       "date": null,
       "weekday": "",
       "theme": "动物园与河川生态园",
@@ -1533,16 +1461,48 @@
           "leadDays": 7,
           "lat": 1.4038929,
           "lng": 103.7906369
+        },
+        {
+          "id": "d14-to-kek",
+          "name": "从万礼前往Alexandra Village琼荣记",
+          "time": "17:00–18:15",
+          "period": "evening",
+          "review": "按当天导航前往124 Bukit Merah Lane 1，预留75分钟交通与找店缓冲；公共交通较慢时可考虑出租车。",
+          "mapRole": "event",
+          "placeIds": [],
+          "photo": null,
+          "rating": null,
+          "needsBooking": false,
+          "leadDays": 0
+        },
+        {
+          "id": "d14-kek-dinner",
+          "name": "琼荣记海鲜（Alexandra Village）· 晚餐",
+          "time": "18:15–19:45",
+          "period": "evening",
+          "review": "万礼两园结束后前往Alexandra Village的琼荣记海鲜吃晚餐，18:15–19:45；日期确定后提前选择该分店订位。",
+          "mapRole": "poi",
+          "placeIds": [
+            "keng_eng_kee_alexandra"
+          ],
+          "photo": null,
+          "rating": null,
+          "needsBooking": true,
+          "leadDays": 0,
+          "lat": 1.285903,
+          "lng": 103.8037672,
+          "meal": "dinner"
         }
       ],
       "tips": [
-        "亚马孙河探索是园内项目，受天气、身高与当日票务影响，不保证当日必能乘坐。夜间动物园安排在Day 10，避免从早玩到深夜。"
+        "亚马孙河探索是园内项目，受天气、身高与当日票务影响，不保证当日必能乘坐。夜间动物园安排在Day 9，避免从早玩到深夜。",
+        "两园结束后去Alexandra Village琼荣记晚餐，按当天交通预留转场；晚餐官网17:00起营业，确认日期后提前订位。"
       ],
       "dining": [],
-      "mealStatus": ""
+      "mealStatus": "晚餐：琼荣记海鲜Alexandra Village店，18:15–19:45，日期确定后订位。"
     },
     {
-      "dayNumber": 9,
+      "dayNumber": 8,
       "date": null,
       "weekday": "",
       "theme": "雨林探险园",
@@ -1614,9 +1574,9 @@
         {
           "id": "d9-hotel-rest",
           "name": "回酒店休息与降温",
-          "time": "16:30–17:30",
+          "time": "16:30–17:00",
           "period": "noon",
-          "review": "预留一小时室内休息、补水与整理，恢复体力后再出发去芽笼吃晚餐。",
+          "review": "返城后在酒店留半小时降温、换洗和补水，再前往喜园咖啡店；交通延误时适当缩短加餐停留。",
           "mapRole": "event",
           "placeIds": [],
           "photo": null,
@@ -1625,11 +1585,42 @@
           "leadDays": 0
         },
         {
-          "id": "d9-to-tan-ser-seng",
-          "name": "前往芽笼陈生成",
-          "time": "17:30–18:15",
+          "id": "d12-to-purvis",
+          "name": "从酒店前往喜园咖啡店",
+          "time": "17:00–17:30",
           "period": "evening",
-          "review": "从诺维娜酒店一带前往29 Lorong Bachok，预留公共交通、步行与找店缓冲；时长为规划估计。",
+          "review": "按当天导航前往37 Beach Road，预留步行或短途乘车时间。",
+          "mapRole": "event",
+          "placeIds": [],
+          "photo": null,
+          "rating": null,
+          "needsBooking": false,
+          "leadDays": 0
+        },
+        {
+          "id": "d12-yy-kafei-tea",
+          "name": "喜园 YY Kafei Dian · 咖啡加餐",
+          "time": "17:30–18:00",
+          "period": "evening",
+          "review": "在37 Beach Road的喜园喝咖啡或少量分享吐司，之后去芽笼陈生成晚餐；资料列每月第二、第四个周一休息，日期确定后核对。",
+          "mapRole": "poi",
+          "placeIds": [
+            "yy_kafei_dian"
+          ],
+          "photo": null,
+          "rating": null,
+          "needsBooking": false,
+          "leadDays": 0,
+          "meal": "afternoon-tea",
+          "lat": 1.2961147,
+          "lng": 103.8558237
+        },
+        {
+          "id": "d9-to-tan-ser-seng",
+          "name": "从喜园前往芽笼陈生成",
+          "time": "18:00–18:45",
+          "period": "evening",
+          "review": "咖啡加餐后前往29 Lorong Bachok芽笼店，预留交通及找店缓冲。",
           "mapRole": "event",
           "placeIds": [],
           "photo": null,
@@ -1640,7 +1631,7 @@
         {
           "id": "d9-tan-ser-seng-dinner",
           "name": "陈生成山瑞补品（芽笼）· 晚餐",
-          "time": "18:15–19:15",
+          "time": "18:45–19:45",
           "period": "evening",
           "review": "选择29 Lorong Bachok的芽笼店，按口味点汤品及配餐。店方目前列最后点单20:00；堂食不接受订位，需现场排队。",
           "mapRole": "poi",
@@ -1658,14 +1649,15 @@
       ],
       "tips": [
         "截图中的Rainforest Wild ASIA现对应WEST，官网现为东西两区。Adventure+活动可按体力选择，未默认安排所有高空项目或额外付费体验；下午不再叠飞禽公园。",
-        "陈生成安排在返城休息后，选择29 Lorong Bachok的芽笼店。官网列每日11:00–20:30、最后点单20:00，春节休息；堂食不接受订位，请给现场排队留余地。交通预留不是实时车程，若返城较慢可顺延晚餐，并先核对最后点单时间。"
+        "陈生成安排在返城休息后，选择29 Lorong Bachok的芽笼店。官网列每日11:00–20:30、最后点单20:00，春节休息；堂食不接受订位，请给现场排队留余地。交通预留不是实时车程，若返城较慢可顺延晚餐，并先核对最后点单时间。",
+        "喜园只安排少量咖啡或吐司加餐；每月第二、第四个周一休息须核对。陈生成晚餐顺延到18:45，官网20:00最后点单，交通或排队较久时先确认能及时用餐。"
       ],
       "dining": [],
-      "mealStatus": "晚餐：陈生成山瑞补品芽笼店（29 Lorong Bachok）。",
+      "mealStatus": "下午加餐：喜园YY Kafei Dian，17:30–18:00；晚餐：陈生成山瑞补品芽笼店，18:45–19:45。",
       "effortNote": "雨林游览仍在15:30收尾，返城后留出酒店休息，再去芽笼吃晚餐；增加一次晚间转场，未叠加新的长距离徒步。"
     },
     {
-      "dayNumber": 10,
+      "dayNumber": 9,
       "date": null,
       "weekday": "",
       "theme": "飞禽公园与夜间动物园",
@@ -1754,11 +1746,222 @@
         }
       ],
       "tips": [
-        "夜间园区入口和步道／游园车启动时间不同，按19:00开始主要游览安排。翌日Day 11跨岛步道西半程从07:00开始，晚归后需早起；夜游按体力选择步道并适时回酒店，提前准备次日饮水和补给。",
+        "夜间园区入口和步道／游园车启动时间不同，按19:00开始主要游览安排。翌日Day 10安排07:30植物园主园散步，夜游后优先保证睡眠；早晨主园段可按体力晚些开始，并保留国家兰花园的游览时间。",
         "Springleaf印度抛饼安排在万礼游览日前段，使用787431的Springleaf Garden原店；早餐后转往飞禽公园，避免误选其他分店。"
       ],
       "dining": [],
       "mealStatus": "早餐：Springleaf Prata Place的Springleaf Garden原店（1 Thong Soon Avenue，787431），10:00–11:00；之后前往万礼飞禽公园。"
+    },
+    {
+      "dayNumber": 10,
+      "date": null,
+      "weekday": "",
+      "theme": "植物园、乌节路与本土设计",
+      "region": "植物园 · 乌节路",
+      "kind": "city",
+      "effort": "适中",
+      "distanceNote": "",
+      "slots": [
+        {
+          "id": "d6-s1",
+          "name": "新加坡植物园主园",
+          "time": "07:30–09:00",
+          "period": "morning",
+          "review": "新加坡植物园主园，湖泊、林荫与草坪。",
+          "mapRole": "poi",
+          "placeIds": [
+            "botanic_gardens"
+          ],
+          "photo": null,
+          "rating": null,
+          "needsBooking": false,
+          "leadDays": 0,
+          "lat": 1.3146697,
+          "lng": 103.8160569
+        },
+        {
+          "id": "d6-s2",
+          "name": "国家兰花园",
+          "time": "09:00–11:00",
+          "period": "morning",
+          "review": "国家兰花园；属于独立收费区域，可按兴趣决定是否购票。",
+          "mapRole": "poi",
+          "placeIds": [
+            "orchid_garden"
+          ],
+          "photo": null,
+          "rating": null,
+          "needsBooking": false,
+          "leadDays": 0,
+          "lat": 1.3116261,
+          "lng": 103.814778
+        },
+        {
+          "id": "d10-gardens-to-chin",
+          "name": "从植物园前往津津餐室",
+          "time": "11:00–12:00",
+          "period": "noon",
+          "review": "按当天公共交通或出租车路线前往Purvis Street，预留离园、换乘和步行找店时间。",
+          "mapRole": "event",
+          "placeIds": [],
+          "photo": null,
+          "rating": null,
+          "needsBooking": false,
+          "leadDays": 0
+        },
+        {
+          "id": "d12-chin-chin-dinner",
+          "name": "津津餐室 Chin Chin · 午餐",
+          "time": "12:00–13:00",
+          "period": "noon",
+          "review": "植物园游览后到19 Purvis Street的津津餐室吃午餐，餐后前往乌节路；近期到店报道列周一休息，实际日期确定后确认午市营业。",
+          "mapRole": "poi",
+          "placeIds": [
+            "chin_chin_eating_house"
+          ],
+          "photo": null,
+          "rating": null,
+          "needsBooking": false,
+          "leadDays": 0,
+          "lat": 1.296284,
+          "lng": 103.8555917,
+          "meal": "lunch"
+        },
+        {
+          "id": "d10-chin-to-orchard",
+          "name": "从津津餐室前往乌节路",
+          "time": "13:00–14:00",
+          "period": "noon",
+          "review": "午餐后转往乌节路商圈，保留交通与室内休息缓冲。",
+          "mapRole": "event",
+          "placeIds": [],
+          "photo": null,
+          "rating": null,
+          "needsBooking": false,
+          "leadDays": 0
+        },
+        {
+          "id": "d6-s3",
+          "name": "乌节路逛街与室内休息",
+          "time": "14:00–15:00",
+          "period": "noon",
+          "review": "保留乌节路街景、商场与室内休息时间。",
+          "mapRole": "poi",
+          "placeIds": [
+            "orchard"
+          ],
+          "photo": null,
+          "rating": null,
+          "needsBooking": false,
+          "leadDays": 0,
+          "lat": 1.303807,
+          "lng": 103.8335805
+        },
+        {
+          "id": "d6-s4",
+          "name": "Design Orchard · DORS本土设计集合店",
+          "time": "15:00–16:00",
+          "period": "noon",
+          "review": "前往250 Orchard Road的Design Orchard L1，逛DORS本土设计、服饰与生活方式品牌集合店；免费入店浏览，购物自选。",
+          "mapRole": "poi",
+          "placeIds": [
+            "design_orchard"
+          ],
+          "photo": null,
+          "rating": null,
+          "needsBooking": false,
+          "leadDays": 0,
+          "lat": 1.3020646,
+          "lng": 103.8379316
+        },
+        {
+          "id": "d6-to-feng-food",
+          "name": "步行前往高岛屋B2 Food Hall",
+          "time": "16:00–16:15",
+          "period": "noon",
+          "review": "从Design Orchard前往391 Orchard Road高岛屋，进入B2 Food Hall寻找Feng Food Express招牌；地图定位为百货商场参考点。",
+          "mapRole": "event",
+          "placeIds": [],
+          "photo": null,
+          "rating": null,
+          "needsBooking": false,
+          "leadDays": 0
+        },
+        {
+          "id": "d6-feng-food-snack",
+          "name": "豐富 Feng Food Express（高岛屋）· 下午加餐",
+          "time": "16:15–16:45",
+          "period": "noon",
+          "review": "在高岛屋B2 Food Hall的Feng Food Express外带档口吃下午加餐，可按当天供应选择截图中的花生冰淇淋卷；现做甜品拿到后及时吃。",
+          "mapRole": "poi",
+          "placeIds": [
+            "feng_food_express_takashimaya"
+          ],
+          "photo": null,
+          "rating": null,
+          "needsBooking": false,
+          "leadDays": 0,
+          "meal": "afternoon-tea",
+          "lat": 1.3025211,
+          "lng": 103.8353202
+        },
+        {
+          "id": "d6-s5",
+          "name": "继续乌节路散步与休息",
+          "time": "16:45–17:00",
+          "period": "noon",
+          "review": "按兴趣继续周边街区或商场，给次日徒步保留体力。",
+          "mapRole": "poi",
+          "placeIds": [
+            "orchard"
+          ],
+          "photo": null,
+          "rating": null,
+          "needsBooking": false,
+          "leadDays": 0,
+          "lat": 1.303807,
+          "lng": 103.8335805
+        },
+        {
+          "id": "d6-to-da-shi-jia",
+          "name": "从乌节路步行前往Killiney Road大食家",
+          "time": "17:00–17:30",
+          "period": "evening",
+          "review": "从乌节路商场一带前往89 Killiney Road，预留步行与到店等候时间。",
+          "mapRole": "event",
+          "placeIds": [],
+          "photo": null,
+          "rating": null,
+          "needsBooking": false,
+          "leadDays": 0
+        },
+        {
+          "id": "d6-da-shi-jia-dinner",
+          "name": "大食家大大大虾面 · 晚餐",
+          "time": "17:30–18:30",
+          "period": "evening",
+          "review": "到89 Killiney Road原店吃虾面，也可按当天菜单选择炒大虾白米粉；堂食营业时段出发前向店方确认。",
+          "mapRole": "poi",
+          "placeIds": [
+            "da_shi_jia_killiney"
+          ],
+          "photo": null,
+          "rating": null,
+          "needsBooking": false,
+          "leadDays": 0,
+          "lat": 1.2984644,
+          "lng": 103.8390932,
+          "meal": "dinner"
+        }
+      ],
+      "tips": [
+        "植物园主园免费，截图中的收费不能理解为整座植物园门票。",
+        "截图中的豐富台湾小吃对应高岛屋B2 Food Hall的Feng Food Express；按招牌找档口，地图仅定位到百货商场参考点。当前到店报道营业时段须临行复核；这里作为下午加餐，不计作早、午或晚正餐。",
+        "大食家安排在乌节路和Design Orchard之后，下午甜品可少量品尝，为17:30晚餐留胃口；堂食时段请临行向店方复核。",
+        "津津餐室安排午餐，近期到店报道列周一休息，确定日期后核对并调整至营业日。午餐后再去乌节路，下午甜品可少量分享。"
+      ],
+      "dining": [],
+      "mealStatus": "午餐：津津餐室（19 Purvis Street）12:00–13:00；下午加餐：高岛屋Feng Food Express；晚餐：大食家大大大虾面17:30–18:30。"
     },
     {
       "dayNumber": 11,
@@ -2278,8 +2481,8 @@
       "dayNumber": 15,
       "date": null,
       "weekday": "",
-      "theme": "南部山脊与丹戎海滩晚餐",
-      "region": "南部山脊 · 圣淘沙丹戎海滩",
+      "theme": "南部山脊",
+      "region": "南部山脊",
       "kind": "hike",
       "effort": "偏累",
       "distanceNote": "主要连接线约8–10公里",
@@ -2360,74 +2563,31 @@
           "name": "徒步后降温、补水与换洗休息",
           "time": "14:00–15:00",
           "period": "noon",
-          "review": "南部山脊收尾后，在花柏山或港湾一带休息、补水和降温，按需要整理衣物；给之后的圣淘沙转场和16:30晚餐保留体力。",
+          "review": "南部山脊徒步后降温、补水和换洗休息，按体力安排返程；海滩晚餐已移到Day 3。",
           "mapRole": "event",
           "placeIds": [],
           "photo": null,
           "rating": null,
           "needsBooking": false,
           "leadDays": 0
-        },
-        {
-          "id": "d10-to-tanjong",
-          "name": "前往圣淘沙丹戎海滩",
-          "time": "15:00–16:00",
-          "period": "noon",
-          "review": "从花柏山或港湾一带前往圣淘沙，再接驳至Tanjong Beach；可按当天交通选择地铁、岛内交通或打车，预留约一小时。此段未默认购买缆车票。",
-          "mapRole": "event",
-          "placeIds": [],
-          "photo": null,
-          "rating": null,
-          "needsBooking": false,
-          "leadDays": 0
-        },
-        {
-          "id": "d10-tanjong-rest",
-          "name": "丹戎海滩休息与降温",
-          "time": "16:00–16:30",
-          "period": "noon",
-          "review": "抵达后先休息、补水，按确认的餐区寻找Tanjong Beach Club；转场较慢时利用这段缓冲，不追加徒步。",
-          "mapRole": "event",
-          "placeIds": [],
-          "photo": null,
-          "rating": null,
-          "needsBooking": false,
-          "leadDays": 0
-        },
-        {
-          "id": "d10-tanjong-dinner",
-          "name": "Tanjong Beach Club · 海滩晚餐",
-          "time": "16:30–18:00",
-          "period": "noon",
-          "review": "在120 Tanjong Beach Walk安排一顿较早的晚餐，按预订确认的普通餐饮或Coastal Table席位和当天菜单用餐；当前仅安排时间，尚未订位。",
-          "mapRole": "poi",
-          "placeIds": [
-            "tanjong_beach_club"
-          ],
-          "photo": null,
-          "rating": null,
-          "needsBooking": true,
-          "leadDays": 0,
-          "meal": "dinner",
-          "lat": 1.2433821,
-          "lng": 103.8280275
         }
       ],
       "tips": [
         "整体按约8–10公里、5–6.5小时含停留准备。部分坡面工程需绕行，Forest Walk旧关闭公告不视为当前仍全部关闭的证据。花柏山缆车保留为可选体验，未计为已购票项目；如要乘坐，需按选择的线路重排收尾交通。",
-        "14:00后预留降温、补水和换洗休息时间，再于16:30–18:00到Tanjong Beach Club吃较早的晚餐。日期确定后建议通过官方入口预约普通餐饮或Coastal Table席位；沙滩床、躺椅及Cabana另有最低消费和时段政策。本计划不默认预约沙滩床，私人活动或天气变化时先核对店方公告。"
+        "丹戎海滩餐厅晚餐已移至Day 3环球影城之后，本日南部山脊徒步结束后保留降温和休息。"
       ],
       "dining": [],
-      "mealStatus": "晚餐：Tanjong Beach Club，16:30–18:00，日期确定后订位。"
+      "mealStatus": "",
+      "effortNote": "南部山脊约8–10公里，包含坡道和多段连接步道；14:00后保留降温和休息，不再叠加当天海滩餐饮转场。"
     },
     {
       "dayNumber": 16,
       "date": null,
       "weekday": "",
-      "theme": "麦里芝徒步与Nutmeg & Clove之夜",
+      "theme": "麦里芝水库与树顶吊桥",
       "region": "麦里芝水库",
       "kind": "hike",
-      "effort": "偏累，晚间安排",
+      "effort": "偏累",
       "distanceNote": "官方Route 3约10.3公里环线",
       "slots": [
         {
@@ -2503,115 +2663,22 @@
           "name": "回酒店休息",
           "time": "14:00–16:00",
           "period": "noon",
-          "review": "徒步后先回酒店休息、降温与整理，保留约两小时室内休息，再前往Beach Road喝咖啡。",
+          "review": "从水库返回酒店，补水、换洗和休息；本日不再追加市区餐厅或酒吧转场。",
           "mapRole": "event",
           "placeIds": [],
           "photo": null,
           "rating": null,
           "needsBooking": false,
           "leadDays": 0
-        },
-        {
-          "id": "d12-to-purvis",
-          "name": "前往Beach Road喜园咖啡店",
-          "time": "16:00–16:45",
-          "period": "noon",
-          "review": "从酒店前往37 Beach Road #01-01的喜园YY Kafei Dian，预留公共交通、步行和找店时间；此处为规划估计。",
-          "mapRole": "event",
-          "placeIds": [],
-          "photo": null,
-          "rating": null,
-          "needsBooking": false,
-          "leadDays": 0
-        },
-        {
-          "id": "d12-yy-kafei-tea",
-          "name": "喜园 YY Kafei Dian · 咖啡加餐",
-          "time": "16:45–17:15",
-          "period": "noon",
-          "review": "在37 Beach Road的喜园喝咖啡、茶或按口味分享咖椰吐司等轻食，给随后津津餐室晚餐保留胃口；实际菜单和营业出发前复核。",
-          "mapRole": "poi",
-          "placeIds": [
-            "yy_kafei_dian"
-          ],
-          "photo": null,
-          "rating": null,
-          "needsBooking": false,
-          "leadDays": 0,
-          "meal": "afternoon-tea",
-          "lat": 1.2961147,
-          "lng": 103.8558237
-        },
-        {
-          "id": "d12-yy-to-chin-chin",
-          "name": "步行前往津津餐室",
-          "time": "17:15–17:30",
-          "period": "noon",
-          "review": "从Beach Road喜园前往19 Purvis Street的津津餐室；两店在同一街区，十五分钟包含短步行、找店及等候缓冲。",
-          "mapRole": "event",
-          "placeIds": [],
-          "photo": null,
-          "rating": null,
-          "needsBooking": false,
-          "leadDays": 0
-        },
-        {
-          "id": "d12-chin-chin-dinner",
-          "name": "津津餐室 Chin Chin · 晚餐",
-          "time": "17:30–18:30",
-          "period": "evening",
-          "review": "到19 Purvis Street的津津餐室吃晚餐，可选海南鸡饭等菜品；营业时段出发前再次确认。",
-          "mapRole": "poi",
-          "placeIds": [
-            "chin_chin_eating_house"
-          ],
-          "photo": null,
-          "rating": null,
-          "needsBooking": false,
-          "leadDays": 0,
-          "lat": 1.296284,
-          "lng": 103.8555917,
-          "meal": "dinner"
-        },
-        {
-          "id": "d12-to-nutmeg",
-          "name": "餐后散步，前往Nutmeg & Clove",
-          "time": "18:30–19:00",
-          "period": "evening",
-          "review": "餐后在Purvis Street一带慢走，留出前往酒吧及等候入座的时间。",
-          "mapRole": "event",
-          "placeIds": [],
-          "photo": null,
-          "rating": null,
-          "needsBooking": false,
-          "leadDays": 0
-        },
-        {
-          "id": "d12-s6",
-          "name": "Nutmeg & Clove · 酒吧之夜",
-          "time": "19:00–20:30",
-          "period": "evening",
-          "review": "Nutmeg & Clove，2026年The 50 Best Bars第38名。下午先回酒店休息，再前往Purvis Street；建议日期确定后订位，计划19:00–20:30。",
-          "mapRole": "poi",
-          "placeIds": [
-            "nutmeg_clove"
-          ],
-          "photo": null,
-          "rating": null,
-          "needsBooking": true,
-          "leadDays": 0,
-          "lat": 1.29674,
-          "lng": 103.8552
         }
       ],
       "tips": [
         "完整环线约10.3公里，不能把吊桥250米当成整个项目距离。周一非公假吊桥关闭，这一天须与室内或街区日调换。若需减量，可改Windsor起终点约7公里路线，约3–4小时。",
-        "徒步后先回酒店休息至16:00，16:45到喜园喝咖啡，17:30到津津餐室吃晚餐，之后去Nutmeg & Clove；翌日Day 17从10:00开始游览虎豹别墅。本晚约20:30收尾，具体日期确定后再订位。",
-        "津津餐室近期到店报道列周一休息，营业时段资料有差异；确定日期时与树顶吊桥的闭桥日一并核对。",
-        "喜园加餐与津津晚餐位于同一街区，按食量少量分享；喜园的营业时间有不同资料，出发前核对37 Beach Road这家店的当日公告。"
+        "完整环线结束后返回酒店休息。喜园加餐已移至Day 8、津津午餐移至Day 10，Nutmeg & Clove移至Day 2；本日保留麦里芝水库与树顶吊桥游览。"
       ],
       "dining": [],
-      "mealStatus": "下午加餐：喜园YY Kafei Dian（37 Beach Road）；晚餐：津津餐室（19 Purvis Street），之后步行接Nutmeg & Clove。"
+      "mealStatus": "",
+      "effortNote": "按约10.3公里完整环线及树顶吊桥安排，包含较长林间步行，14:00后回酒店休息。"
     },
     {
       "dayNumber": 17,
@@ -2620,7 +2687,7 @@
       "theme": "虎豹别墅与拉柏多",
       "region": "西南部",
       "kind": "hike",
-      "effort": "适中，晚归",
+      "effort": "适中",
       "distanceNote": "拉柏多开放海滨与遗迹步道",
       "slots": [
         {
@@ -2641,42 +2708,11 @@
           "lng": 103.7824654
         },
         {
-          "id": "d14-to-tiong-bahru",
-          "name": "从虎豹别墅前往中峇鲁酿豆腐",
-          "time": "12:00–12:45",
-          "period": "noon",
-          "review": "离开虎豹别墅后前往56 Eng Hoon Street、#01-46，按当天导航选择公共交通或出租车，预留交通及找店时间。",
-          "mapRole": "event",
-          "placeIds": [],
-          "photo": null,
-          "rating": null,
-          "needsBooking": false,
-          "leadDays": 0
-        },
-        {
-          "id": "d14-yong-tao-hu-lunch",
-          "name": "中峇鲁酿豆腐（Eng Hoon Street）· 午餐",
-          "time": "12:45–13:45",
-          "period": "noon",
-          "review": "到截图中的中峇鲁原店吃酿豆腐午餐，按当天菜单选择；用餐后休息，再前往拉柏多。",
-          "mapRole": "poi",
-          "placeIds": [
-            "tiong_bahru_yong_tao_hu"
-          ],
-          "photo": null,
-          "rating": null,
-          "needsBooking": false,
-          "leadDays": 0,
-          "lat": 1.2839675,
-          "lng": 103.8340337,
-          "meal": "lunch"
-        },
-        {
           "id": "d14-s2",
-          "name": "餐后休息并转往拉柏多",
-          "time": "13:45–15:30",
+          "name": "休息并转往拉柏多",
+          "time": "12:00–15:30",
           "period": "noon",
-          "review": "午餐后在中峇鲁一带降温休息，再按当天导航前往拉柏多；保留交通及找开放入口的缓冲，不在正午追加长徒步。",
+          "review": "虎豹别墅游览结束后休息、降温并转往拉柏多，保留交通及开放入口缓冲。",
           "mapRole": "event",
           "placeIds": [],
           "photo": null,
@@ -2700,46 +2736,15 @@
           "leadDays": 0,
           "lat": 1.2662008,
           "lng": 103.8030518
-        },
-        {
-          "id": "d14-to-kek",
-          "name": "离开拉柏多，前往Alexandra Village",
-          "time": "18:00–18:45",
-          "period": "evening",
-          "review": "海滨行程结束后转往124 Bukit Merah Lane 1，留出交通、步行和找店缓冲。",
-          "mapRole": "event",
-          "placeIds": [],
-          "photo": null,
-          "rating": null,
-          "needsBooking": false,
-          "leadDays": 0
-        },
-        {
-          "id": "d14-kek-dinner",
-          "name": "琼荣记海鲜（Alexandra Village）· 晚餐",
-          "time": "18:45–20:15",
-          "period": "evening",
-          "review": "在Alexandra Village的琼荣记用晚餐；可按人数选月光河粉、咖啡排骨或海鲜等菜品。日期确定后建议提前订位，选择这家分店。",
-          "mapRole": "poi",
-          "placeIds": [
-            "keng_eng_kee_alexandra"
-          ],
-          "photo": null,
-          "rating": null,
-          "needsBooking": true,
-          "leadDays": 0,
-          "lat": 1.285903,
-          "lng": 103.8037672,
-          "meal": "dinner"
         }
       ],
       "tips": [
         "虎豹别墅普通园区目前维护，无法保证完整免费雕塑园参观。Berlayar Creek栈道维护预计至2027-03-31，不安排穿越封闭栈道；仍保留拉柏多海滨和历史体验。",
-        "琼荣记安排晚餐，不赶午餐最后点单。日期确定后通过官方入口选择Alexandra Village店订位；当前尚未预订。",
-        "中峇鲁酿豆腐使用Eng Hoon Street原店，单位号#01-46、邮编160056。官网列周一至周日07:00–16:30，安排12:45午餐；从虎豹别墅前往餐厅及餐后去拉柏多的车程按当天导航调整。"
+        "中峇鲁酿豆腐和琼荣记已分别移至Day 6早餐、Day 7晚餐，本日保留虎豹别墅和拉柏多游览。"
       ],
       "dining": [],
-      "mealStatus": "午餐：中峇鲁酿豆腐原店（56 Eng Hoon Street，#01-46，160056），12:45–13:45；晚餐保留琼荣记海鲜Alexandra Village店（124 Bukit Merah Lane 1，#01-136），18:45–20:15。"
+      "mealStatus": "",
+      "effortNote": "上午参观虎豹别墅，正午保留休息和转场，下午游览拉柏多海滨及开放步道，约18:00结束；两家餐厅已改到前十天。"
     },
     {
       "dayNumber": 18,

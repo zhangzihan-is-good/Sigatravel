@@ -30,14 +30,24 @@ for(const item of all){
  for(const source of item.sources)assert.equal(new URL(source.url).protocol,'https:');
 }
 assert.deepEqual([...context.planningNoteDays(notes.cautions.find(n=>n.id==='rail_corridor_daylight'))],[14,18]);
-assert.deepEqual([...context.planningNoteDays(notes.cautions.find(n=>n.id==='mandai_pass_validity'))],[8,9,10]);
+assert.deepEqual([...context.planningNoteDays(notes.cautions.find(n=>n.id==='mandai_pass_validity'))],[7,8,9]);
 assert.deepEqual([...context.planningNoteDays(notes.cautions.find(n=>n.id==='c2c_route_guide'))],[11,19]);
 // Textual cross-references must agree with the reordered route, alongside derived day buttons.
 assert.match(trip.days.find(day=>day.dayNumber===3).tips.join(' '),/海滩和夜间演出放在Day\s*12/);
 const jiggerNote=notes.cautions.find(item=>item.id==='jigger_pony_visit').note;
-assert.match(jiggerNote,/接Day\s*5克拉码头/);assert.match(jiggerNote,/翌日Day\s*6/);assert.match(jiggerNote,/07:30/);assert.match(jiggerNote,/植物园/);
-const nightSafariTip=trip.days.find(day=>day.dayNumber===10).tips.join(' ');
-assert.match(nightSafariTip,/翌日Day\s*11/);assert.match(nightSafariTip,/07:00/);assert.match(nightSafariTip,/跨岛/);
+assert.match(jiggerNote,/接Day\s*5克拉码头/);assert.match(jiggerNote,/翌日Day\s*6/);assert.match(jiggerNote,/07:00/);assert.match(jiggerNote,/中峇鲁酿豆腐早餐/);
+const relocatedNotes=[
+ ['tanjong_beach_club_reservation',3,'18:45–19:45'],['tanjong_beach_club_visit',3,'18:45–19:45'],
+ ['scissors_cut_vivocity_branch',4,'11:30–12:15'],['blanco_court_prawn_mee_visit',4,'14:30–15:15'],
+ ['tiong_bahru_yong_tao_hu_visit',6,'07:00–07:45'],['keng_eng_kee_reservation',7,'18:15–19:45'],['keng_eng_kee_alexandra_visit',7,'18:15–19:45'],
+ ['yy_kafei_dian_visit',8,'17:30–18:00'],['tan_ser_seng_geylang_visit',8,'18:45–19:45'],['chin_chin_visit',10,'12:00–13:00'],
+ ['nutmeg_clove_reservation',2,'19:45–21:15'],['nutmeg_clove_visit',2,'19:45–21:15']
+];
+for(const [id,day,time]of relocatedNotes){const item=all.find(note=>note.id===id);assert.ok(item,'relocated note '+id);assert.deepEqual([...context.planningNoteDays(item)],[day],id);assert.ok(item.note.includes(time),'new time in '+id);}
+const nutmegNote=notes.cautions.find(item=>item.id==='nutmeg_clove_visit');assert.match(nutmegNote.note,/Day\s*2/);assert.doesNotMatch(nutmegNote.note,/Day\s*16|19:00–20:30/);
+assert.doesNotMatch(notes.booking.find(item=>item.id==='nutmeg_clove_reservation').note,/19:00–20:30/);
+const nightSafariTip=trip.days.find(day=>day.dayNumber===9).tips.join(' ');
+assert.match(nightSafariTip,/翌日Day\s*10/);assert.match(nightSafariTip,/07:30/);assert.match(nightSafariTip,/植物园/);
 const eastC2c=trip.days.find(day=>day.dayNumber===19);
 assert.match(eastC2c.distanceNote,/Day\s*11.*36公里/);
 assert.match(eastC2c.slots[0].name,/从Day\s*11结束/);

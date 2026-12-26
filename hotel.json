@@ -82,34 +82,20 @@
     },
     {
       "dayNumber": 6,
-      "startPlaceId": "botanic_gardens",
-      "distanceKm": 3.3,
+      "startPlaceId": "tiong_bahru_yong_tao_hu",
+      "distanceKm": 4.9,
       "transitMinutes": [
-        25,
-        45
+        35,
+        55
       ],
       "taxiMinutes": [
-        10,
-        20
+        15,
+        25
       ],
-      "note": "植物园内步行与入口选择会影响实际抵达时间。"
+      "note": "当天首站改为07:00中峇鲁酿豆腐早餐，需相应提前离开酒店；早餐后前往码头的车程另计。时间均为人工规划估计，非实时导航。"
     },
     {
       "dayNumber": 7,
-      "startPlaceId": "marina_south_pier",
-      "distanceKm": 6.6,
-      "transitMinutes": [
-        45,
-        65
-      ],
-      "taxiMinutes": [
-        20,
-        35
-      ],
-      "note": "首站到31 Marina Coastal Drive的码头建筑参考点，非地铁站点；公共交通含出站步行。时间为人工规划估计，非实时导航。"
-    },
-    {
-      "dayNumber": 8,
       "startPlaceId": "singapore_zoo",
       "distanceKm": 10.4,
       "transitMinutes": [
@@ -123,7 +109,7 @@
       "note": "公共交通需计入前往万礼的巴士或园区接驳等候。"
     },
     {
-      "dayNumber": 9,
+      "dayNumber": 8,
       "startPlaceId": "rainforest_east",
       "distanceKm": 10.7,
       "transitMinutes": [
@@ -137,7 +123,7 @@
       "note": "注意EAST与WEST分区；此处是当天首站EAST。"
     },
     {
-      "dayNumber": 10,
+      "dayNumber": 9,
       "startPlaceId": "springleaf_prata_garden",
       "distanceKm": 8.2,
       "transitMinutes": [
@@ -149,6 +135,20 @@
         35
       ],
       "note": "当天先到Springleaf Garden原店（787431）吃早餐，再前往万礼WEST飞禽公园；餐厅至万礼的交通另计。公共交通和车程均为人工估计，请按当天导航复核。"
+    },
+    {
+      "dayNumber": 10,
+      "startPlaceId": "botanic_gardens",
+      "distanceKm": 3.3,
+      "transitMinutes": [
+        25,
+        45
+      ],
+      "taxiMinutes": [
+        10,
+        20
+      ],
+      "note": "植物园内步行与入口选择会影响实际抵达时间。"
     },
     {
       "dayNumber": 11,
